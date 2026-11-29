@@ -29,12 +29,20 @@ export function RoutesPage() {
   }, [load]);
 
   const term = q.trim().toLowerCase();
+  // "Siliguri to Malda" / "Siliguri → Malda" / "শিলিগুড়ি থেকে মালদা": both stops on the route, in that order
+  const pair = term.split(/\s+(?:to|থেকে)\s+|\s*(?:→|->)\s*/).map((x) => x.trim()).filter(Boolean);
   const filtered = (rows ?? []).filter((r) => {
     if (show === 'active' && !r.is_active) return false;
     if (show === 'inactive' && r.is_active) return false;
     if (show === 'featured' && !r.is_featured) return false;
     if (!term) return true;
-    return [r.name, r.name_bn, r.code, r.description].some((v) => v?.toLowerCase().includes(term));
+    const stops = (r.stop_names ?? '').toLowerCase().split(' · ');
+    if (pair.length === 2) {
+      const a = stops.findIndex((s) => s.includes(pair[0]!));
+      const b = stops.findIndex((s, i) => i > a && s.includes(pair[1]!));
+      if (a >= 0 && b > a) return true;
+    }
+    return [r.name, r.name_bn, r.code, r.description, r.stop_names].some((v) => v?.toLowerCase().includes(term));
   });
 
   return (
@@ -50,7 +58,18 @@ export function RoutesPage() {
       />
       <div className="card">
         <div className="toolbar">
-          <input className="search" placeholder="Search routes…" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input
+            className="search"
+            placeholder="Search route, code or any stop — e.g. “Siliguri to Malda”"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            aria-label="Search routes"
+          />
+          {rows && term ? (
+            <span className="muted small">
+              {filtered.length} of {rows.length}
+            </span>
+          ) : null}
           <select value={show} onChange={(e) => setShow(e.target.value as typeof show)}>
             <option value="all">All routes</option>
             <option value="active">Active</option>
@@ -83,6 +102,14 @@ export function RoutesPage() {
                     <td>
                       <strong>{r.name}</strong>
                       {r.name_bn && <div className="muted small" lang="bn">{r.name_bn}</div>}
+                      {r.stop_names && (
+                        <div className="muted small" style={{ maxWidth: 520 }}>
+                          {r.stop_names
+                            .split(' · ')
+                            .map((x) => x.replace(/\s+[\u0980-\u09FF].*$/, ''))
+                            .join(' → ')}
+                        </div>
+                      )}
                     </td>
                     <td>{r.stop_count}</td>
                     <td>{r.trip_count}</td>

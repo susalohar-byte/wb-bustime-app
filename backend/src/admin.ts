@@ -137,7 +137,10 @@ adminApi.get('/routes', async (c) => {
             (SELECT COUNT(*) FROM route_stops WHERE route_id = r.id) AS stop_count,
             (SELECT COUNT(*) FROM trips WHERE route_id = r.id) AS trip_count,
             (SELECT s.name FROM route_stops rs JOIN stops s ON s.id = rs.stop_id WHERE rs.route_id = r.id ORDER BY rs.seq ASC LIMIT 1) AS first_stop,
-            (SELECT s.name FROM route_stops rs JOIN stops s ON s.id = rs.stop_id WHERE rs.route_id = r.id ORDER BY rs.seq DESC LIMIT 1) AS last_stop
+            (SELECT s.name FROM route_stops rs JOIN stops s ON s.id = rs.stop_id WHERE rs.route_id = r.id ORDER BY rs.seq DESC LIMIT 1) AS last_stop,
+            (SELECT group_concat(x.label, ' · ') FROM (
+               SELECT s.name || COALESCE(' ' || s.name_bn, '') AS label FROM route_stops rs JOIN stops s ON s.id = rs.stop_id
+               WHERE rs.route_id = r.id ORDER BY rs.seq) x) AS stop_names
      FROM routes r ORDER BY r.name`,
   ).all();
   return c.json(outAll(results));

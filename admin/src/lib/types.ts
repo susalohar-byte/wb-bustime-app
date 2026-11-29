@@ -43,6 +43,8 @@ export interface RouteRow extends Route {
   trip_count: number;
   first_stop: string | null;
   last_stop: string | null;
+  /** all stops in order, "Name নাম · Name নাম …" (for search) */
+  stop_names: string | null;
 }
 
 /** GET /api/admin/routes/:id (also returned by PUT /:id/stops). */

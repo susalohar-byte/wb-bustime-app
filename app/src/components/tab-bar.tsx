@@ -4,18 +4,18 @@ import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-nativ
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import type { TKey } from '@/lib/i18n';
 import { radius } from '@/lib/theme';
 import { useApp } from '@/state/app-state';
 
 import { haptic, Txt, type IconName } from './ui';
 
-const TABS: Record<string, { icon: IconName; iconActive: IconName; label: TKey }> = {
-  index: { icon: 'home-outline', iconActive: 'home', label: 'home' },
-  routes: { icon: 'git-branch-outline', iconActive: 'git-branch', label: 'routes' },
-  stops: { icon: 'location-outline', iconActive: 'location', label: 'stops' },
-  saved: { icon: 'heart-outline', iconActive: 'heart', label: 'saved' },
-  settings: { icon: 'options-outline', iconActive: 'options', label: 'settings' },
+// Tab labels are always shown in English (product decision), whatever the app language.
+const TABS: Record<string, { icon: IconName; iconActive: IconName; label: string }> = {
+  index: { icon: 'home-outline', iconActive: 'home', label: 'Home' },
+  routes: { icon: 'git-branch-outline', iconActive: 'git-branch', label: 'Routes' },
+  stops: { icon: 'location-outline', iconActive: 'location', label: 'Stops' },
+  saved: { icon: 'heart-outline', iconActive: 'heart', label: 'Saved' },
+  settings: { icon: 'options-outline', iconActive: 'options', label: 'Settings' },
 };
 
 export const TAB_BAR_SPACE = 96;
@@ -29,7 +29,7 @@ interface TabBarProps {
 }
 
 export function TabBar({ state, navigation }: TabBarProps) {
-  const { theme, t } = useApp();
+  const { theme } = useApp();
   const insets = useSafeAreaInsets();
   const [w, setW] = useState(0);
   const count = state.routes.length;
@@ -68,7 +68,7 @@ export function TabBar({ state, navigation }: TabBarProps) {
               key={route.key}
               accessibilityRole="tab"
               accessibilityState={{ selected: focused }}
-              accessibilityLabel={t(cfg.label)}
+              accessibilityLabel={cfg.label}
               onPress={() => {
                 const ev = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
                 if (!focused && !ev.defaultPrevented) {
@@ -87,7 +87,7 @@ export function TabBar({ state, navigation }: TabBarProps) {
                 numberOfLines={1}
                 style={{ fontSize: 10.5, fontWeight: focused ? '800' : '600', marginTop: 2 }}
                 color={focused ? theme.primary : theme.textFaint}>
-                {t(cfg.label)}
+                {cfg.label}
               </Txt>
             </Pressable>
           );
