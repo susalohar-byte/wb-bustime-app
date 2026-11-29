@@ -76,7 +76,7 @@ function Gate() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/admin">
       <ToastProvider>
         <ConfirmProvider>
           <AuthProvider>

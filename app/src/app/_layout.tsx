@@ -2,6 +2,7 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect } from 'react';
+import { Platform, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -35,7 +36,8 @@ function Root() {
   let content: React.ReactNode;
   if (config.maintenance_mode) content = <MaintenanceGate />;
   else if (config.min_version_code > currentVersionCode()) content = <UpdateGate />;
-  else if (!settings.onboarded) content = <Onboarding />;
+  // Website visitors (often arriving from Google) go straight to the content.
+  else if (!settings.onboarded && Platform.OS !== 'web') content = <Onboarding />;
   else
     content = (
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.bg }, animation: 'slide_from_right' }}>
@@ -52,7 +54,14 @@ function Root() {
   return (
     <ThemeProvider value={navTheme}>
       <StatusBar style={theme.dark || !settings.onboarded || config.maintenance_mode ? 'light' : 'dark'} />
-      {content}
+      {Platform.OS === 'web' ? (
+        // Website on a desktop screen: keep the phone-sized layout centred.
+        <View style={{ flex: 1, alignItems: 'center', backgroundColor: theme.bgAlt }}>
+          <View style={{ flex: 1, width: '100%', maxWidth: 520, backgroundColor: theme.bg }}>{content}</View>
+        </View>
+      ) : (
+        content
+      )}
     </ThemeProvider>
   );
 }

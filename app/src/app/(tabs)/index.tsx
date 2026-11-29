@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAds } from '@/ads/ads-context';
 import { AdBanner } from '@/ads/ad-banner';
 import { currentVersionCode, SoftUpdateBanner } from '@/components/gates';
+import { GetAppBanner } from '@/components/get-app-banner';
 import { HeroBus } from '@/components/hero-bus';
 import { TAB_BAR_SPACE } from '@/components/tab-bar';
 import { Chip, haptic, OfflineBanner, PressableScale, PrimaryButton, SectionTitle, Txt } from '@/components/ui';
@@ -130,6 +131,7 @@ export default function Home() {
       </Animated.View>
 
       <View style={{ paddingHorizontal: 16, paddingTop: 16 }}>
+        <GetAppBanner />
         {app.dataStale ? <OfflineBanner /> : null}
         {showSoftUpdate ? <SoftUpdateBanner /> : null}
 

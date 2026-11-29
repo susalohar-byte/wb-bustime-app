@@ -4,13 +4,14 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "npm --prefix ../admin run build && wrangler deploy",
+    "deploy": "npm run build:site && wrangler deploy",
     "typecheck": "tsc --noEmit",
     "db:migrate:local": "wrangler d1 migrations apply wb-bustime --local",
     "db:migrate:remote": "wrangler d1 migrations apply wb-bustime --remote",
     "db:seed:local": "wrangler d1 execute wb-bustime --local --file=./seed.sql",
     "db:seed:remote": "wrangler d1 execute wb-bustime --remote --file=./seed.sql",
-    "seed:generate": "node scripts/make-seed.mjs > seed.sql"
+    "seed:generate": "node scripts/make-seed.mjs > seed.sql",
+    "build:site": "bash scripts/build-site.sh"
   },
   "dependencies": {
     "hono": "^4.13.23"

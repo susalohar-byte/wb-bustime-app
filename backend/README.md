@@ -2,14 +2,19 @@
 
 One Worker serves:
 - `/api/*`: JSON API for the mobile app (public, edge-cached) and the admin panel (`/api/admin/*`, Bearer token)
-- everything else: the admin panel (static build of `../admin/dist`, SPA fallback)
+- `/admin/*`: the admin panel (static build of `../admin`)
+- `/bus/<from>-to-<to>`, `/bus-stop/<stop>`, `/bus-route/<route>`, `/sitemap.xml`, `/robots.txt`: server-rendered SEO pages (`src/site.ts`; change `SITE_NAME` there when the brand name is final)
+- everything else: the public website (Expo web build of `../app`, SPA fallback)
+
+`npm run build:site` assembles `public/` (website + admin); `npm run deploy` runs it automatically.
 
 Full Bengali setup guide: see the root `README.md`, step ১.
 
 | Command | What it does |
 |---|---|
 | `npm run dev` | Local Worker + local D1 at http://localhost:8787 (needs `.dev.vars`) |
-| `npm run deploy` | Builds `../admin` and deploys the Worker |
+| `npm run build:site` | Builds website (`../app` for web) + admin into `public/` |
+| `npm run deploy` | `build:site`, then deploys the Worker |
 | `npm run db:migrate:local` / `:remote` | Applies `migrations/*.sql` |
 | `npm run db:seed:local` / `:remote` | Loads sample data from `seed.sql` |
 | `npm run seed:generate` | Regenerates `seed.sql` from `scripts/make-seed.mjs` |

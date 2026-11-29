@@ -22,7 +22,7 @@ export function Login() {
     <div className="center-screen">
       <form className="card auth-card" onSubmit={submit}>
         <div className="auth-brand">
-          <img src="/favicon.svg" alt="" width={44} height={44} />
+          <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={44} height={44} />
           <div>
             <h2>WB BusTime Admin</h2>
             <p className="muted">Sign in to manage timetables</p>

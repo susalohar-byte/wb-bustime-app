@@ -5,12 +5,12 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-11-01",
   "observability": { "enabled": true },
-  // The admin panel build is served from the same Worker; /api/* goes to the code.
+  // public/ = website (Expo web build) at /  +  admin panel at /admin/  (built by `npm run build:site`)
   "assets": {
-    "directory": "../admin/dist",
+    "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/admin", "/admin/*", "/bus/*", "/bus-stop/*", "/bus-route/*", "/sitemap.xml", "/robots.txt"]
   },
   "d1_databases": [
     {

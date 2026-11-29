@@ -6,7 +6,7 @@
 | Folder | What it is |
 |---|---|
 | `app/` | মোবাইল অ্যাপ (Android + iOS): Expo SDK 58, React Native, AdMob |
-| `backend/` | **Cloudflare Worker** (API) + **D1** ডাটাবেস। অ্যাডমিন প্যানেলও এখান থেকেই চলে |
+| `backend/` | **Cloudflare Worker** (API) + **D1** ডাটাবেস। ওয়েবসাইট আর অ্যাডমিন প্যানেলও এখান থেকেই চলে |
 | `admin/` | অ্যাডমিন প্যানেল (ওয়েব): React + Vite। Worker-এর সাথে একসাথে ডিপ্লয় হয় |
 | `docs/privacy-policy.html` | Play Store-এর জন্য প্রাইভেসি পলিসি (নিজের তথ্য বসিয়ে হোস্ট করুন) |
 
@@ -14,7 +14,8 @@
 
 ```
 মোবাইল অ্যাপ ──► https://wb-bustime.<আপনার>.workers.dev/api/...   (Cloudflare Worker + D1)
-অ্যাডমিন     ──► https://wb-bustime.<আপনার>.workers.dev/           (একই Worker)
+ওয়েবসাইট    ──► https://wb-bustime.<আপনার>.workers.dev/           (একই Worker)
+অ্যাডমিন     ──► https://wb-bustime.<আপনার>.workers.dev/admin/     (একই Worker)
 ```
 
 ---
@@ -58,18 +59,20 @@ npx wrangler secret put ADMIN_PASSWORD
 ```bash
 npx wrangler secret put JWT_SECRET
 ```
-ডিপ্লয় (অ্যাডমিন বিল্ড + Worker একসাথে):
+ডিপ্লয় (ওয়েবসাইট + অ্যাডমিন বিল্ড + Worker একসাথে):
 ```bash
 npm run deploy
 ```
 শেষে একটা URL দেখাবে, যেমন `https://wb-bustime.yourname.workers.dev`।
-- ব্রাউজারে ওই URL খুললে **অ্যাডমিন প্যানেল** আসবে। ADMIN_EMAIL / ADMIN_PASSWORD দিয়ে লগইন করুন।
+- **`/`**: পাবলিক **ওয়েবসাইট**। মোবাইল অ্যাপটাই ব্রাউজারে চলে, তাই খোঁজ, টাইমলাইন সবই আছে।
+- **`/bus/bankura-to-sarenga`, `/bus-stop/sarenga`, `/bus-route/...`**: Google-এর জন্য তৈরি পেজ। প্রতিটা রুট আর স্টপের আলাদা পেজ, যাতে কেউ "Bankura to Sarenga bus time" লিখে খুঁজলে আপনার সাইট আসে। `sitemap.xml` আর `robots.txt` নিজে থেকেই তৈরি হয়। **Google Search Console**-এ সাইট যোগ করে `/sitemap.xml` জমা দিন।
+- **`/admin/`**: **অ্যাডমিন প্যানেল**। ADMIN_EMAIL / ADMIN_PASSWORD দিয়ে লগইন করুন।
 - এই URL-টাই মোবাইল অ্যাপের `EXPO_PUBLIC_API_URL`।
 - নিজের ডোমেইন চাইলে Cloudflare Dashboard → Workers → wb-bustime → Settings → Domains থেকে যোগ করুন।
 
 পরে কোড বদলালে শুধু `npm run deploy` চালালেই হবে।
 
-**লোকাল টেস্ট:** `backend/.dev.vars.example` কপি করে `backend/.dev.vars` বানান, তারপর `npm run db:migrate:local`, `npm run db:seed:local`, `npm run dev` চালান (http://localhost:8787)। অ্যাডমিন UI নিয়ে কাজ করতে চাইলে আরেকটা টার্মিনালে `cd admin && npm run dev` চালান।
+**লোকাল টেস্ট:** `backend/.dev.vars.example` কপি করে `backend/.dev.vars` বানান, তারপর `npm run db:migrate:local`, `npm run db:seed:local`, `npm run build:site`, `npm run dev` চালান (http://localhost:8787)। অ্যাডমিন UI নিয়ে কাজ করতে চাইলে আরেকটা টার্মিনালে `cd admin && npm run dev` চালান।
 
 অ্যাডমিনে যা যা আছে: Dashboard, Stops, Routes (স্টপের ক্রম + মিনিট অফসেট), Trips (শুরুর সময় দিলে সব স্টপের সময় অটো তৈরি হয়, তারপর এডিট করা যায়), **CSV Bulk Import** (একসাথে হাজার হাজার বাস, all-or-nothing), **App Settings** (AdMob IDs, অ্যাড চালু/বন্ধ, কতবার পর পর interstitial, ঘোষণা, ফোর্স আপডেট, মেইনটেন্যান্স মোড), Feedback (ইউজারদের ভুল-সময়ের রিপোর্ট)।
 

@@ -23,7 +23,7 @@ export function Layout() {
     <div className={`shell ${open ? 'nav-open' : ''}`}>
       <aside className="sidebar">
         <div className="brand">
-          <img src="/favicon.svg" alt="" width={32} height={32} />
+          <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={32} height={32} />
           <div>
             <div className="brand-name">WB BusTime</div>
             <div className="brand-sub">Admin panel</div>
