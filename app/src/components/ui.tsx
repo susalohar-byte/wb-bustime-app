@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Haptics from 'expo-haptics';
+import { LinearGradient } from 'expo-linear-gradient';
 import React, { useEffect } from 'react';
 import {
   ActivityIndicator,
@@ -20,11 +21,12 @@ import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withRepeat,
+  withSequence,
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
 
-import { radius } from '@/lib/theme';
+import { palette, radius } from '@/lib/theme';
 import { useApp } from '@/state/app-state';
 
 export type IconName = React.ComponentProps<typeof Ionicons>['name'];
@@ -205,28 +207,162 @@ export function IconButton({
   );
 }
 
-export function SectionTitle({ title, action, onAction }: { title: string; action?: string; onAction?: () => void }) {
+export function SectionTitle({
+  title,
+  action,
+  onAction,
+  icon,
+  color,
+}: {
+  title: string;
+  action?: string;
+  onAction?: () => void;
+  icon?: IconName;
+  color?: string;
+}) {
   const { theme } = useApp();
+  const c = color ?? theme.primary;
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 22, marginBottom: 10 }}>
-      <Txt variant="heading">{title}</Txt>
+    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 24, marginBottom: 12, gap: 10 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 }}>
+        {icon ? (
+          <View style={{ width: 30, height: 30, borderRadius: 10, backgroundColor: c + (theme.dark ? '30' : '1C'), alignItems: 'center', justifyContent: 'center' }}>
+            <Ionicons name={icon} size={16} color={c} />
+          </View>
+        ) : (
+          <View style={{ width: 4, height: 18, borderRadius: 2, backgroundColor: c }} />
+        )}
+        <Txt variant="heading" numberOfLines={1} style={{ fontSize: 18, flexShrink: 1 }}>
+          {title}
+        </Txt>
+      </View>
       {action && onAction ? (
-        <Pressable onPress={onAction} hitSlop={10}>
-          <Text style={{ color: theme.primary, fontWeight: '700' }}>{action}</Text>
+        <Pressable
+          onPress={onAction}
+          hitSlop={10}
+          accessibilityRole="button"
+          style={({ pressed }) => ({
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 2,
+            paddingHorizontal: 10,
+            paddingVertical: 5,
+            borderRadius: radius.pill,
+            backgroundColor: theme.primary + (theme.dark ? '26' : '14'),
+            opacity: pressed ? 0.6 : 1,
+          })}>
+          <Text style={{ color: theme.primary, fontWeight: '800', fontSize: 13 }}>{action}</Text>
+          <Ionicons name="chevron-forward" size={13} color={theme.primary} />
         </Pressable>
       ) : null}
     </View>
   );
 }
 
+/** Placeholder block with a soft shimmer sweeping across (UI-thread animation). */
 export function Skeleton({ height = 80, style }: { height?: number; style?: StyleProp<ViewStyle> }) {
   const { theme } = useApp();
-  const o = useSharedValue(0.45);
+  const p = useSharedValue(0);
   useEffect(() => {
-    o.set(withRepeat(withTiming(1, { duration: 750, easing: Easing.inOut(Easing.quad) }), -1, true));
-  }, [o]);
-  const a = useAnimatedStyle(() => ({ opacity: o.value }));
-  return <Animated.View style={[{ height, borderRadius: radius.lg, backgroundColor: theme.cardAlt }, a, style]} />;
+    p.set(withRepeat(withTiming(1, { duration: 1300, easing: Easing.inOut(Easing.quad) }), -1, false));
+  }, [p]);
+  const a = useAnimatedStyle(() => ({ transform: [{ translateX: -160 + p.get() * 760 }, { skewX: '-18deg' }] }));
+  const shine = theme.dark ? 'rgba(255,255,255,0.07)' : 'rgba(255,255,255,0.75)';
+  return (
+    <View style={[{ height, borderRadius: radius.lg, backgroundColor: theme.cardAlt, overflow: 'hidden' }, style]}>
+      <Animated.View style={[{ position: 'absolute', top: 0, bottom: 0, width: 140 }, a]}>
+        <LinearGradient colors={['transparent', shine, 'transparent']} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={{ flex: 1 }} />
+      </Animated.View>
+    </View>
+  );
+}
+
+/** Skeleton shaped like a TripCard, so loading results don't jump when they arrive. */
+export function TripCardSkeleton() {
+  const { theme } = useApp();
+  return (
+    <View style={{ backgroundColor: theme.card, borderRadius: radius.lg, borderWidth: StyleSheet.hairlineWidth, borderColor: theme.border, padding: 14, gap: 12, marginBottom: 12 }}>
+      <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+        <Skeleton height={16} style={{ width: '45%', borderRadius: 8 }} />
+        <Skeleton height={16} style={{ width: 54, borderRadius: 8 }} />
+      </View>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <Skeleton height={26} style={{ width: 76, borderRadius: 8 }} />
+        <Skeleton height={6} style={{ flex: 1, borderRadius: 3 }} />
+        <Skeleton height={26} style={{ width: 76, borderRadius: 8 }} />
+      </View>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <Skeleton height={12} style={{ width: '50%', borderRadius: 6 }} />
+        <Skeleton height={24} style={{ width: 80, borderRadius: 12 }} />
+      </View>
+    </View>
+  );
+}
+
+/**
+ * Save/unsave heart with a pop + burst when it becomes active.
+ * `light` = for use on gradient headers.
+ */
+export function HeartButton({
+  active,
+  onToggle,
+  label,
+  light,
+  size = 20,
+}: {
+  active: boolean;
+  onToggle: () => void;
+  label: string;
+  light?: boolean;
+  size?: number;
+}) {
+  const { theme } = useApp();
+  const scale = useSharedValue(1);
+  const burst = useSharedValue(0);
+  const heartStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }] }));
+  const ringStyle = useAnimatedStyle(() => ({
+    opacity: burst.get() > 0 && burst.get() < 1 ? 1 - burst.get() : 0,
+    transform: [{ scale: 0.4 + burst.get() * 1.1 }],
+  }));
+  const box = size + 20;
+  const activeColor = light ? '#FFD1E1' : theme.accent;
+  return (
+    <Pressable
+      hitSlop={8}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ selected: active }}
+      onPress={() => {
+        if (!active) {
+          haptic('success');
+          scale.set(withSequence(withTiming(0.7, { duration: 90 }), withSpring(1.25, { damping: 6, stiffness: 320 }), withSpring(1, { damping: 10 })));
+          burst.set(0);
+          burst.set(withTiming(1, { duration: 520, easing: Easing.out(Easing.quad) }));
+        } else {
+          haptic('light');
+          scale.set(withSequence(withTiming(0.8, { duration: 80 }), withSpring(1, { damping: 12 })));
+        }
+        onToggle();
+      }}>
+      <View
+        style={{
+          width: box,
+          height: box,
+          borderRadius: box / 2,
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: light ? 'rgba(255,255,255,0.18)' : theme.cardAlt,
+        }}>
+        <Animated.View
+          pointerEvents="none"
+          style={[{ position: 'absolute', width: box, height: box, borderRadius: box / 2, borderWidth: 3, borderColor: palette.pink }, ringStyle]}
+        />
+        <Animated.View style={heartStyle}>
+          <Ionicons name={active ? 'heart' : 'heart-outline'} size={size} color={active ? activeColor : light ? '#fff' : theme.text} />
+        </Animated.View>
+      </View>
+    </Pressable>
+  );
 }
 
 export function EmptyState({
@@ -284,6 +420,7 @@ export function PrimaryButton({
   loading,
   disabled,
   style,
+  gradient,
 }: {
   label: string;
   onPress: () => void;
@@ -291,6 +428,8 @@ export function PrimaryButton({
   loading?: boolean;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
+  /** violet → pink brand gradient fill */
+  gradient?: boolean;
 }) {
   const { theme } = useApp();
   return (
@@ -317,6 +456,14 @@ export function PrimaryButton({
         },
         style,
       ]}>
+      {gradient ? (
+        <LinearGradient
+          colors={[theme.primary, palette.pink]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={[StyleSheet.absoluteFill, { borderRadius: radius.md }]}
+        />
+      ) : null}
       {loading ? (
         <ActivityIndicator color="#fff" />
       ) : (

@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
-import Animated, { ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeInUp, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
 
@@ -65,12 +65,17 @@ export default function ReportScreen() {
       <ScreenHeader title={t('reportTitle')} subtitle={params.context} />
       {done ? (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
-          <Animated.View entering={ZoomIn.springify()} style={[styles.okBubble, { backgroundColor: theme.success }]}>
-            <Ionicons name="checkmark" size={56} color="#fff" />
+          <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+            <Animated.View entering={ZoomIn.delay(80).duration(500)} style={[styles.okHalo, { backgroundColor: theme.success + '22' }]} />
+            <Animated.View entering={ZoomIn.springify()} style={[styles.okBubble, { backgroundColor: theme.success }]}>
+              <Ionicons name="checkmark" size={56} color="#fff" />
+            </Animated.View>
+          </View>
+          <Animated.View entering={FadeInUp.delay(180).springify()}>
+            <Txt variant="title" style={{ marginTop: 22, textAlign: 'center', lineHeight: 32 }}>
+              {t('thanks')}
+            </Txt>
           </Animated.View>
-          <Txt variant="title" style={{ marginTop: 18, textAlign: 'center' }}>
-            {t('thanks')}
-          </Txt>
         </View>
       ) : (
         <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 24, gap: 14 }} keyboardShouldPersistTaps="handled">
@@ -110,5 +115,6 @@ export default function ReportScreen() {
 
 const styles = StyleSheet.create({
   input: { borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.md, padding: 14, fontSize: 16 },
+  okHalo: { position: 'absolute', width: 170, height: 170, borderRadius: 85 },
   okBubble: { width: 110, height: 110, borderRadius: 55, alignItems: 'center', justifyContent: 'center' },
 });

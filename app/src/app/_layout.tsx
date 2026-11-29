@@ -1,19 +1,27 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { useReducedMotion } from 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AdsProvider } from '@/ads/ads-provider';
-import { currentVersionCode, MaintenanceGate, Onboarding, UpdateGate } from '@/components/gates';
+import { currentVersionCode, MaintenanceGate, UpdateGate } from '@/components/gates';
+import { IntroSplash, shouldPlayIntro } from '@/components/intro-splash';
+import { Onboarding } from '@/components/onboarding';
+import { SafeBoundary } from '@/components/safe-boundary';
 import { AppProvider, useApp } from '@/state/app-state';
 
 void SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function Root() {
   const { ready, theme, settings, config } = useApp();
+  const reduceMotion = useReducedMotion();
+  // Branded intro after the native splash: native only, once per cold start, skipped with reduced motion.
+  const [intro, setIntro] = useState(() => Platform.OS !== 'web' && shouldPlayIntro(reduceMotion));
+  const endIntro = useCallback(() => setIntro(false), []);
 
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync().catch(() => {});
@@ -53,7 +61,7 @@ function Root() {
 
   return (
     <ThemeProvider value={navTheme}>
-      <StatusBar style={theme.dark || !settings.onboarded || config.maintenance_mode ? 'light' : 'dark'} />
+      <StatusBar style={intro || theme.dark || !settings.onboarded || config.maintenance_mode ? 'light' : 'dark'} />
       {Platform.OS === 'web' ? (
         // Website on a desktop screen: keep the phone-sized layout centred.
         <View style={{ flex: 1, alignItems: 'center', backgroundColor: theme.bgAlt }}>
@@ -62,6 +70,11 @@ function Root() {
       ) : (
         content
       )}
+      {intro && ready ? (
+        <SafeBoundary onError={endIntro}>
+          <IntroSplash onDone={endIntro} />
+        </SafeBoundary>
+      ) : null}
     </ThemeProvider>
   );
 }

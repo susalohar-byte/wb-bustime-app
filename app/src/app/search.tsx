@@ -10,7 +10,7 @@ import { useAds } from '@/ads/ads-context';
 import { AdBanner } from '@/ads/ad-banner';
 import { HeaderIcon, ScreenHeader } from '@/components/screen-header';
 import { TripCard } from '@/components/trip-card';
-import { Chip, EmptyState, ErrorState, haptic, OfflineBanner, Skeleton, Txt } from '@/components/ui';
+import { Chip, EmptyState, ErrorState, HeartButton, OfflineBanner, TripCardSkeleton, Txt } from '@/components/ui';
 import { useFetch } from '@/hooks/use-fetch';
 import { useNow } from '@/hooks/use-now';
 import { searchTrips } from '@/lib/api';
@@ -58,16 +58,7 @@ export default function SearchScreen() {
           light
           right={
             <>
-              <HeaderIcon
-                light
-                icon={saved ? 'heart' : 'heart-outline'}
-                color={saved ? '#FFD1E1' : undefined}
-                label={t('save')}
-                onPress={() => {
-                  haptic('success');
-                  toggleSavedSearch(pair);
-                }}
-              />
+              <HeartButton light active={saved} label={saved ? t('savedTxt') : t('save')} onToggle={() => toggleSavedSearch(pair)} />
               <HeaderIcon
                 light
                 icon="swap-horizontal"
@@ -115,9 +106,9 @@ export default function SearchScreen() {
       ) : null}
 
       {loading ? (
-        <View style={{ padding: 16, gap: 12 }}>
-          {[0, 1, 2].map((i) => (
-            <Skeleton key={i} height={130} />
+        <View style={{ padding: 16 }}>
+          {[0, 1, 2, 3].map((i) => (
+            <TripCardSkeleton key={i} />
           ))}
         </View>
       ) : error ? (

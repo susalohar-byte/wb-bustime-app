@@ -8,7 +8,6 @@ import Animated, {
   withDelay,
   withRepeat,
   withSequence,
-  withSpring,
   withTiming,
 } from 'react-native-reanimated';
 
@@ -65,13 +64,13 @@ export function IntroSplash({ onDone }: { onDone: () => void }) {
     busY.set(
       withSequence(
         withTiming(-14, { duration: 160, easing: Easing.out(Easing.quad) }),
-        withSpring(0, { damping: 9, stiffness: 260 }),
-        withDelay(40, withSpring(-LIFT, { damping: 14, stiffness: 160 })),
+        withTiming(0, { duration: 170, easing: Easing.in(Easing.quad) }),
+        withDelay(40, withTiming(-LIFT, { duration: 380, easing: Easing.out(Easing.back(1.6)) })),
       ),
     );
     wheel.set(withRepeat(withTiming(360, { duration: 520, easing: Easing.linear }), -1, false));
     road.set(withDelay(260, withTiming(1, { duration: 420, easing: Easing.out(Easing.cubic) })));
-    word.set(withDelay(460, withSpring(1, { damping: 16, stiffness: 170 })));
+    word.set(withDelay(520, withTiming(1, { duration: 380, easing: Easing.out(Easing.back(1.4)) })));
     tag.set(withDelay(780, withTiming(1, { duration: 320, easing: Easing.out(Easing.quad) })));
     // drive off: lean back, then accelerate out to the right
     tilt.set(withDelay(1080, withSequence(withTiming(-6, { duration: 140 }), withTiming(0, { duration: 260 }))));
@@ -190,7 +189,7 @@ const styles = StyleSheet.create({
     marginTop: 14,
     color: palette.lime,
     fontSize: 17,
-    lineHeight: 26,
+    lineHeight: 27,
     fontWeight: '800',
     textAlign: 'center',
   },

@@ -10,12 +10,12 @@ import { AdBanner } from '@/ads/ad-banner';
 import { BusTypeBadge } from '@/components/bus-type-badge';
 import { HeaderIcon, ScreenHeader } from '@/components/screen-header';
 import { computeProgress, TripTimeline } from '@/components/trip-timeline';
-import { Card, ErrorState, haptic, OfflineBanner, PressableScale, Skeleton, Txt } from '@/components/ui';
+import { Card, ErrorState, HeartButton, OfflineBanner, PressableScale, SectionTitle, Skeleton, Txt } from '@/components/ui';
 import { useFetch } from '@/hooks/use-fetch';
 import { useNow } from '@/hooks/use-now';
 import { fetchTrip } from '@/lib/api';
 import { WEEKDAYS } from '@/lib/i18n';
-import { radius } from '@/lib/theme';
+import { palette, radius } from '@/lib/theme';
 import { fmtDuration, fmtTime, runsOn, todayWeekday } from '@/lib/time';
 import { useApp } from '@/state/app-state';
 
@@ -97,13 +97,11 @@ export default function TripScreen() {
             light
             right={
               <>
-                <HeaderIcon
+                <HeartButton
                   light
-                  icon={saved ? 'heart' : 'heart-outline'}
-                  color={saved ? '#FFD1E1' : undefined}
-                  label={t('save')}
-                  onPress={() => {
-                    haptic('success');
+                  active={saved}
+                  label={saved ? t('savedTxt') : t('save')}
+                  onToggle={() =>
                     toggleSavedTrip({
                       trip_id: trip.id,
                       bus_name: trip.bus_name,
@@ -113,8 +111,8 @@ export default function TripScreen() {
                       to_id: toStop?.stop.id,
                       dep_min: depA ?? undefined,
                       arr_min: arrB ?? undefined,
-                    });
-                  }}
+                    })
+                  }
                 />
                 <HeaderIcon light icon="share-social-outline" label={t('share')} onPress={onShare} />
               </>
@@ -169,6 +167,16 @@ export default function TripScreen() {
                   </Txt>
                 </View>
               </View>
+              {today && progress.state === 'running' && stops.length > 1 ? (
+                <View style={[styles.track, { backgroundColor: theme.cardAlt }]}>
+                  <LinearGradient
+                    colors={[theme.primary, palette.pink]}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 0 }}
+                    style={[styles.trackFill, { width: `${Math.max(4, Math.min(100, (progress.pos / (stops.length - 1)) * 100))}%` }]}
+                  />
+                </View>
+              ) : null}
               <View style={[styles.status, { backgroundColor: status.color + '1A' }]}>
                 <Ionicons name={status.icon} size={16} color={status.color} />
                 <Txt variant="label" color={status.color}>
@@ -185,9 +193,7 @@ export default function TripScreen() {
             </Txt>
           ) : null}
 
-          <Txt variant="heading" style={{ marginTop: 22, marginBottom: 8 }}>
-            {t('timeline')}
-          </Txt>
+          <SectionTitle icon="pulse" color={palette.pink} title={t('timeline')} />
           <Card style={{ paddingHorizontal: 6 }}>
             <TripTimeline
               stops={stops}
@@ -257,6 +263,8 @@ function InfoRow({ icon, label, value }: { icon: React.ComponentProps<typeof Ion
 
 const styles = StyleSheet.create({
   hero: { borderBottomLeftRadius: 32, borderBottomRightRadius: 32 },
+  track: { height: 6, borderRadius: 3, marginTop: 14, overflow: 'hidden' },
+  trackFill: { height: 6, borderRadius: 3 },
   status: {
     flexDirection: 'row',
     alignItems: 'center',

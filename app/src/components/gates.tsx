@@ -1,15 +1,14 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Application from 'expo-application';
 import { LinearGradient } from 'expo-linear-gradient';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeInDown, FadeInUp } from 'react-native-reanimated';
+import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { palette, radius } from '@/lib/theme';
+import { radius } from '@/lib/theme';
 import { useApp } from '@/state/app-state';
 
-import { HeroBus } from './hero-bus';
 import { PrimaryButton, Txt } from './ui';
 
 export function currentVersionCode(): number {
@@ -110,81 +109,6 @@ export function SoftUpdateBanner() {
   );
 }
 
-export function Onboarding() {
-  const { t, settings, updateSettings } = useApp();
-  const [step, setStep] = useState(0);
-  const points = [
-    { icon: 'map' as const, text: t('onboard1') },
-    { icon: 'time' as const, text: t('onboard2') },
-    { icon: 'cellular' as const, text: t('onboard3') },
-  ];
-  useEffect(() => {
-    const id = setTimeout(() => setStep(1), 300);
-    return () => clearTimeout(id);
-  }, []);
-
-  return (
-    <FullScreen>
-      <View style={{ flex: 1, paddingHorizontal: 24, justifyContent: 'space-between' }}>
-        <View style={{ marginTop: 40 }}>
-          <Animated.View entering={FadeInDown.delay(100).springify()}>
-            <Txt variant="caption" color="rgba(255,255,255,0.8)" style={{ letterSpacing: 2, fontWeight: '800' }}>
-              {t('welcome').toUpperCase()}
-            </Txt>
-            <Txt style={{ fontSize: 42, fontWeight: '900', letterSpacing: -1, marginTop: 6 }} color="#fff">
-              WB BusTime
-            </Txt>
-            <Txt variant="heading" color={palette.lime} style={{ marginTop: 4 }}>
-              {t('tagline')}
-            </Txt>
-          </Animated.View>
-          <HeroBus height={120} />
-          {step > 0 &&
-            points.map((p, i) => (
-              <Animated.View key={p.text} entering={FadeInDown.delay(200 + i * 140).springify()} style={styles.point}>
-                <View style={styles.pointIcon}>
-                  <Ionicons name={p.icon} size={18} color="#fff" />
-                </View>
-                <Txt variant="heading" color="#fff" style={{ flex: 1 }}>
-                  {p.text}
-                </Txt>
-              </Animated.View>
-            ))}
-        </View>
-
-        <Animated.View entering={FadeIn.delay(700)}>
-          <Txt variant="label" color="rgba(255,255,255,0.85)" style={{ marginBottom: 10 }}>
-            {t('chooseLanguage')}
-          </Txt>
-          <View style={{ flexDirection: 'row', gap: 10 }}>
-            {(['bn', 'en'] as const).map((l) => {
-              const active = settings.lang === l;
-              return (
-                <Pressable
-                  key={l}
-                  onPress={() => updateSettings({ lang: l })}
-                  style={[styles.lang, active && { backgroundColor: '#fff' }]}
-                  accessibilityRole="radio"
-                  accessibilityState={{ selected: active }}>
-                  <Txt variant="heading" color={active ? palette.violetDeep : '#fff'}>
-                    {l === 'bn' ? 'বাংলা' : 'English'}
-                  </Txt>
-                </Pressable>
-              );
-            })}
-          </View>
-          <PrimaryButton
-            label={t('getStarted')}
-            icon="arrow-forward"
-            onPress={() => updateSettings({ onboarded: true })}
-            style={{ marginTop: 16, backgroundColor: '#15122B' }}
-          />
-        </Animated.View>
-      </View>
-    </FullScreen>
-  );
-}
-
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 28 },
   iconBubble: {
@@ -203,22 +127,5 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     borderWidth: StyleSheet.hairlineWidth,
     marginBottom: 12,
-  },
-  point: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 14 },
-  pointIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: 12,
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  lang: {
-    flex: 1,
-    alignItems: 'center',
-    paddingVertical: 14,
-    borderRadius: radius.md,
-    borderWidth: 1.5,
-    borderColor: 'rgba(255,255,255,0.6)',
   },
 });

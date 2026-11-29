@@ -1,18 +1,20 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
 import React, { useState } from 'react';
 import { Alert, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, FadeInRight, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown, FadeInRight, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useAds } from '@/ads/ads-context';
 import { AdBanner } from '@/ads/ad-banner';
+import { FloatingBlobs, Wordmark } from '@/components/brand';
 import { currentVersionCode, SoftUpdateBanner } from '@/components/gates';
 import { GetAppBanner } from '@/components/get-app-banner';
 import { HeroBus } from '@/components/hero-bus';
 import { TAB_BAR_SPACE } from '@/components/tab-bar';
-import { Chip, haptic, OfflineBanner, PressableScale, PrimaryButton, SectionTitle, Txt } from '@/components/ui';
+import { Chip, haptic, OfflineBanner, PressableScale, PrimaryButton, SectionTitle, Skeleton, Txt, type IconName } from '@/components/ui';
+import type { TKey } from '@/lib/i18n';
 import { palette, radius } from '@/lib/theme';
 import { useApp } from '@/state/app-state';
 
@@ -22,6 +24,20 @@ const ROUTE_GRADIENTS: [string, string][] = [
   ['#2ED3A1', '#36B5FF'],
   ['#9B4DF3', '#FF4D8D'],
 ];
+
+type DayPart = 'morning' | 'afternoon' | 'evening' | 'night';
+const DAY_PARTS: Record<DayPart, { greet: TKey; line: TKey; emoji: string }> = {
+  morning: { greet: 'greetingMorning', line: 'heroMorning', emoji: '🌅' },
+  afternoon: { greet: 'greetingAfternoon', line: 'heroAfternoon', emoji: '☀️' },
+  evening: { greet: 'greetingEvening', line: 'heroEvening', emoji: '🌇' },
+  night: { greet: 'greetingNight', line: 'heroNight', emoji: '🌙' },
+};
+function dayPart(hour: number): DayPart {
+  if (hour >= 5 && hour < 12) return 'morning';
+  if (hour >= 12 && hour < 17) return 'afternoon';
+  if (hour >= 17 && hour < 21) return 'evening';
+  return 'night';
+}
 
 function notify(msg: string) {
   if (Platform.OS === 'web') window.alert(msg);
@@ -33,12 +49,12 @@ export default function Home() {
   const app = useApp();
   const { theme, t, n, settings, config, fromId, toId, setFromId, setToId, stopNameById, recents, routes, stops } = app;
   const { maybeShowInterstitial } = useAds();
+  const focused = useIsFocused();
   const [refreshing, setRefreshing] = useState(false);
   const rot = useSharedValue(0);
   const swapStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${rot.value}deg` }] }));
 
-  const hour = new Date().getHours();
-  const greeting = hour < 12 ? t('greetingMorning') : hour < 17 ? t('greetingAfternoon') : t('greetingEvening');
+  const part = DAY_PARTS[dayPart(new Date().getHours())];
 
   const swap = () => {
     haptic('medium');
@@ -82,16 +98,39 @@ export default function Home() {
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={[styles.hero, { paddingTop: insets.top + 14 }]}>
-        <View style={[styles.blob, { top: -40, right: -30, backgroundColor: 'rgba(255,255,255,0.12)' }]} />
-        <View style={[styles.blob, { top: 90, left: -60, width: 140, height: 140, backgroundColor: 'rgba(198,244,50,0.18)' }]} />
-        <Animated.View entering={FadeInDown.springify()}>
-          <Txt variant="label" color="rgba(255,255,255,0.85)">
-            {greeting} 👋
-          </Txt>
-          <Txt variant="display" color="#fff" style={{ marginTop: 2 }}>
+        <FloatingBlobs active={focused} />
+        <View style={styles.heroTop}>
+          <Wordmark size={17} />
+          <Animated.View entering={FadeIn.delay(150)} style={styles.greetPill}>
+            <Txt variant="label" color="#fff">
+              {part.emoji} {t(part.greet)}
+            </Txt>
+          </Animated.View>
+        </View>
+        <Animated.View entering={FadeInDown.springify()} style={{ marginTop: 18 }}>
+          <Txt variant="display" color="#fff" style={{ lineHeight: 42 }}>
             {t('whereTo')}
           </Txt>
+          <Txt variant="body" color="rgba(255,255,255,0.88)" style={{ marginTop: 4, lineHeight: 23 }}>
+            {t(part.line)}
+          </Txt>
         </Animated.View>
+        {routes.length > 0 ? (
+          <Animated.View entering={FadeIn.delay(250)} style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
+            <View style={styles.statPill}>
+              <Ionicons name="git-branch" size={13} color={palette.lime} />
+              <Txt variant="caption" color="#fff" style={{ fontWeight: '800' }}>
+                {n(routes.length)} {t('routesCount')}
+              </Txt>
+            </View>
+            <View style={styles.statPill}>
+              <Ionicons name="location" size={13} color={palette.lime} />
+              <Txt variant="caption" color="#fff" style={{ fontWeight: '800' }}>
+                {n(stops.length)} {t('stopsCount')}
+              </Txt>
+            </View>
+          </Animated.View>
+        ) : null}
         <HeroBus />
       </LinearGradient>
 
@@ -126,7 +165,7 @@ export default function Home() {
               <Ionicons name="swap-vertical" size={20} color="#fff" />
             </Animated.View>
           </Pressable>
-          <PrimaryButton label={t('findBuses')} icon="search" onPress={() => go(fromId, toId)} style={{ marginTop: 14 }} />
+          <PrimaryButton label={t('findBuses')} icon="search" gradient onPress={() => go(fromId, toId)} style={{ marginTop: 14 }} />
         </View>
       </Animated.View>
 
@@ -146,9 +185,15 @@ export default function Home() {
           </Animated.View>
         ) : null}
 
+        <Animated.View entering={FadeInDown.delay(180).springify()} style={styles.quickRow}>
+          <QuickTile icon="git-branch" color={palette.violet} label={t('allRoutes')} onPress={() => router.push('/routes')} />
+          <QuickTile icon="location" color={palette.pink} label={t('allStops')} onPress={() => router.push('/stops')} />
+          <QuickTile icon="heart" color={palette.orange} label={t('savedShort')} onPress={() => router.push('/saved')} />
+        </Animated.View>
+
         {recents.length > 0 ? (
           <>
-            <SectionTitle title={t('recentSearches')} action={t('clear')} onAction={app.clearRecents} />
+            <SectionTitle icon="time" color={palette.sky} title={t('recentSearches')} action={t('clear')} onAction={() => { haptic('light'); app.clearRecents(); }} />
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingRight: 16 }}>
               {recents.map((r, i) => (
                 <Animated.View key={`${r.from}-${r.to}`} entering={FadeInRight.delay(i * 60).springify()}>
@@ -179,7 +224,7 @@ export default function Home() {
 
         {featured.length > 0 ? (
           <>
-            <SectionTitle title={t('popularRoutes')} action={t('showAll')} onAction={() => router.push('/routes')} />
+            <SectionTitle icon="flame" color={palette.orange} title={t('popularRoutes')} action={t('showAll')} onAction={() => router.push('/routes')} />
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingRight: 16 }}>
               {featured.map((r, i) => (
                 <Animated.View key={r.id} entering={FadeInRight.delay(i * 80).springify()}>
@@ -189,7 +234,10 @@ export default function Home() {
                       start={{ x: 0, y: 0 }}
                       end={{ x: 1, y: 1 }}
                       style={styles.routeCard}>
-                      <Ionicons name="bus" size={22} color="rgba(255,255,255,0.9)" />
+                      <Ionicons name="bus" size={84} color="rgba(255,255,255,0.13)" style={styles.routeWatermark} />
+                      <View style={styles.routeIcon}>
+                        <Ionicons name="bus" size={18} color="#fff" />
+                      </View>
                       <Txt variant="heading" color="#fff" numberOfLines={2} style={{ marginTop: 10 }}>
                         {settings.lang === 'bn' && r.name_bn ? r.name_bn : r.name}
                       </Txt>
@@ -204,9 +252,19 @@ export default function Home() {
           </>
         ) : null}
 
+        {app.loadingData && routes.length === 0 ? (
+          <>
+            <SectionTitle icon="flame" color={palette.orange} title={t('popularRoutes')} />
+            <View style={{ flexDirection: 'row', gap: 12 }}>
+              <Skeleton height={128} style={{ width: 168 }} />
+              <Skeleton height={128} style={{ width: 168 }} />
+            </View>
+          </>
+        ) : null}
+
         {popularStops.length > 0 ? (
           <>
-            <SectionTitle title={t('popularStops')} />
+            <SectionTitle icon="location" color={palette.pink} title={t('popularStops')} />
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
               {popularStops.map((s) => (
                 <Chip
@@ -221,6 +279,26 @@ export default function Home() {
         ) : null}
       </View>
     </ScrollView>
+  );
+}
+
+function QuickTile({ icon, color, label, onPress }: { icon: IconName; color: string; label: string; onPress: () => void }) {
+  const { theme } = useApp();
+  return (
+    <View style={{ flex: 1 }}>
+    <PressableScale
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      style={[styles.quick, { backgroundColor: theme.card, borderColor: theme.border, shadowColor: theme.shadow }]}>
+      <View style={[styles.quickIcon, { backgroundColor: color + (theme.dark ? '33' : '1C') }]}>
+        <Ionicons name={icon} size={20} color={theme.dark && color === palette.violet ? theme.primary : color} />
+      </View>
+      <Txt variant="label" numberOfLines={1} style={{ marginTop: 8, lineHeight: 19 }}>
+        {label}
+      </Txt>
+    </PressableScale>
+    </View>
   );
 }
 
@@ -261,7 +339,39 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: 34,
     overflow: 'hidden',
   },
-  blob: { position: 'absolute', width: 180, height: 180, borderRadius: 90 },
+  heroTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  greetPill: {
+    backgroundColor: 'rgba(255,255,255,0.18)',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: radius.pill,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: 'rgba(255,255,255,0.35)',
+  },
+  statPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: 'rgba(21,18,43,0.28)',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: radius.pill,
+  },
+  quickRow: { flexDirection: 'row', gap: 10, marginTop: 4 },
+  quick: {
+    alignItems: 'center',
+    paddingVertical: 14,
+    paddingHorizontal: 6,
+    borderRadius: radius.lg,
+    borderWidth: StyleSheet.hairlineWidth,
+    shadowOpacity: 0.06,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 1,
+  },
+  quickIcon: { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  routeWatermark: { position: 'absolute', right: -14, bottom: -14, transform: [{ rotate: '-12deg' }] },
+  routeIcon: { width: 34, height: 34, borderRadius: 11, backgroundColor: 'rgba(255,255,255,0.22)', alignItems: 'center', justifyContent: 'center' },
   searchCard: {
     borderRadius: radius.xl,
     padding: 16,
@@ -296,5 +406,5 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     maxWidth: 220,
   },
-  routeCard: { width: 168, height: 128, borderRadius: radius.lg, padding: 14, justifyContent: 'flex-start' },
+  routeCard: { width: 168, height: 132, borderRadius: radius.lg, padding: 14, justifyContent: 'flex-start', overflow: 'hidden' },
 });
