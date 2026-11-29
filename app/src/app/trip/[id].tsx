@@ -213,6 +213,7 @@ export default function TripScreen() {
             {trip.fare != null ? <InfoRow icon="cash-outline" label={t('fare')} value={`₹${n(trip.fare)}`} /> : null}
             <InfoRow icon="calendar-outline" label={t('runs')} value={daysLabel} />
             {trip.notes ? <InfoRow icon="document-text-outline" label="" value={trip.notes} /> : null}
+            {trip.source ? <InfoRow icon="information-circle-outline" label="" value={trip.source} /> : null}
             {trip.contact_phone ? (
               <PressableScale
                 onPress={() => void Linking.openURL(`tel:${trip.contact_phone}`).catch(() => {})}
