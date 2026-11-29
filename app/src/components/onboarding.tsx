@@ -16,7 +16,6 @@ import Animated, {
   withDelay,
   withRepeat,
   withSequence,
-  withSpring,
   withTiming,
   type SharedValue,
 } from 'react-native-reanimated';
@@ -29,7 +28,7 @@ import { BusGlyph, FloatingBlobs, Wordmark } from './brand';
 import { haptic, PressableScale, Txt } from './ui';
 
 const INK = '#15122B';
-const PAGE_COUNT = 4;
+const PAGE_COUNT = 3;
 
 /** Multi-page onboarding (native only — the website skips it). Ends by setting settings.onboarded. */
 export function Onboarding() {
@@ -102,9 +101,6 @@ export function Onboarding() {
           </Page>
           <Page index={2} x={x} w={w} title={t('onboard2')} body={t('onb2Body')}>
             <TimelineIllo active={page === 2} />
-          </Page>
-          <Page index={3} x={x} w={w} title={t('onboard3')} body={t('onb3Body')}>
-            <OfflineIllo active={page === 3} />
           </Page>
         </Animated.ScrollView>
       ) : (
@@ -364,56 +360,6 @@ function TimelineIllo({ active }: { active: boolean }) {
         <View style={styles.liveDot} />
         <Text style={styles.floatPillText}>LIVE</Text>
       </View>
-    </View>
-  );
-}
-
-function OfflineIllo({ active }: { active: boolean }) {
-  const { t } = useApp();
-  const bob = useLoop(active, 1500, true);
-  const blink = useLoop(active, 900, true);
-  const check = useSharedValue(0);
-  useEffect(() => {
-    if (!active) {
-      cancelAnimation(check);
-      return;
-    }
-    check.set(0);
-    check.set(withRepeat(withSequence(withDelay(400, withSpring(1, { damping: 8 })), withDelay(1600, withTiming(0, { duration: 200 }))), -1, false));
-    return () => cancelAnimation(check);
-  }, [active, check]);
-  const phone = useAnimatedStyle(() => ({ transform: [{ translateY: -bob.get() * 6 }] }));
-  const signal = useAnimatedStyle(() => ({ opacity: 0.25 + blink.get() * 0.75 }));
-  const checkStyle = useAnimatedStyle(() => ({ transform: [{ scale: check.get() }], opacity: Math.min(1, check.get()) }));
-  const flag = useAnimatedStyle(() => ({ transform: [{ translateY: bob.get() * 8 }, { rotate: '-5deg' }] }));
-  return (
-    <View style={styles.illoCenter}>
-      <Animated.View style={[styles.phone, phone]}>
-        <View style={styles.phoneNotch} />
-        <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 3, alignSelf: 'flex-end' }}>
-          {[6, 10, 14].map((h, i) => (
-            <Animated.View key={h} style={[{ width: 4, height: h, borderRadius: 2, backgroundColor: i === 0 ? INK : '#CFCBE6' }, i === 0 && signal]} />
-          ))}
-        </View>
-        <View style={styles.cloudBubble}>
-          <Ionicons name="cloud-offline" size={42} color={palette.violet} />
-          <Animated.View style={[styles.checkBadge, checkStyle]}>
-            <Ionicons name="checkmark" size={16} color="#fff" />
-          </Animated.View>
-        </View>
-        <Txt variant="label" color={INK} style={{ textAlign: 'center' }}>
-          {t('savedOffline')}
-        </Txt>
-        {[0.9, 0.7, 0.8].map((wd, i) => (
-          <View key={i} style={[styles.mockLine, { width: `${wd * 100}%`, alignSelf: 'center', marginTop: 8, opacity: 0.6 }]} />
-        ))}
-      </Animated.View>
-      <Animated.View style={[styles.floatPill, { bottom: 18, left: 0, backgroundColor: palette.amber }, flag]}>
-        <Ionicons name="flag" size={14} color={INK} />
-        <Text style={[styles.floatPillText, { color: INK }]} numberOfLines={1}>
-          {t('reportTiming')}
-        </Text>
-      </Animated.View>
     </View>
   );
 }

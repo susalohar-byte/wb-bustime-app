@@ -12,6 +12,7 @@ import { FloatingBlobs, Wordmark } from '@/components/brand';
 import { currentVersionCode, SoftUpdateBanner } from '@/components/gates';
 import { GetAppBanner } from '@/components/get-app-banner';
 import { HeroBus } from '@/components/hero-bus';
+import { StopCombo } from '@/components/stop-combo';
 import { TAB_BAR_SPACE } from '@/components/tab-bar';
 import { Chip, haptic, OfflineBanner, PressableScale, PrimaryButton, SectionTitle, Skeleton, Txt, type IconName } from '@/components/ui';
 import type { TKey } from '@/lib/i18n';
@@ -51,6 +52,7 @@ export default function Home() {
   const { maybeShowInterstitial } = useAds();
   const focused = useIsFocused();
   const [refreshing, setRefreshing] = useState(false);
+  const [openField, setOpenField] = useState<'from' | 'to' | null>(null);
   const rot = useSharedValue(0);
   const swapStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${rot.value}deg` }] }));
 
@@ -82,6 +84,7 @@ export default function Home() {
       style={{ flex: 1, backgroundColor: theme.bg }}
       contentContainerStyle={{ paddingBottom: TAB_BAR_SPACE + insets.bottom }}
       showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
       refreshControl={
         <RefreshControl
           refreshing={refreshing}
@@ -141,21 +144,28 @@ export default function Home() {
             styles.searchCard,
             { backgroundColor: theme.card, borderColor: theme.border, shadowColor: theme.shadow },
           ]}>
-          <StopField
+          <StopCombo
             label={t('from')}
-            value={stopNameById(fromId)}
-            placeholder={t('selectStop')}
+            valueId={fromId}
+            excludeId={toId}
             dotColor={theme.primary}
-            onPress={() => router.push({ pathname: '/pick-stop', params: { field: 'from' } })}
+            open={openField === 'from'}
+            onOpenChange={(o) => setOpenField(o ? 'from' : (cur) => (cur === 'from' ? null : cur))}
+            onSelect={setFromId}
+            onBrowseAll={() => router.push({ pathname: '/pick-stop', params: { field: 'from' } })}
           />
           <View style={[styles.divider, { backgroundColor: theme.border }]} />
-          <StopField
+          <StopCombo
             label={t('to')}
-            value={stopNameById(toId)}
-            placeholder={t('selectStop')}
+            valueId={toId}
+            excludeId={fromId}
             dotColor={theme.accent}
-            onPress={() => router.push({ pathname: '/pick-stop', params: { field: 'to' } })}
+            open={openField === 'to'}
+            onOpenChange={(o) => setOpenField(o ? 'to' : (cur) => (cur === 'to' ? null : cur))}
+            onSelect={setToId}
+            onBrowseAll={() => router.push({ pathname: '/pick-stop', params: { field: 'to' } })}
           />
+          {openField ? null : (
           <Pressable
             onPress={swap}
             accessibilityRole="button"
@@ -165,6 +175,7 @@ export default function Home() {
               <Ionicons name="swap-vertical" size={20} color="#fff" />
             </Animated.View>
           </Pressable>
+          )}
           <PrimaryButton label={t('findBuses')} icon="search" gradient onPress={() => go(fromId, toId)} style={{ marginTop: 14 }} />
         </View>
       </Animated.View>
@@ -299,35 +310,6 @@ function QuickTile({ icon, color, label, onPress }: { icon: IconName; color: str
       </Txt>
     </PressableScale>
     </View>
-  );
-}
-
-function StopField({
-  label,
-  value,
-  placeholder,
-  dotColor,
-  onPress,
-}: {
-  label: string;
-  value: string;
-  placeholder: string;
-  dotColor: string;
-  onPress: () => void;
-}) {
-  const { theme } = useApp();
-  return (
-    <Pressable onPress={onPress} style={styles.field} accessibilityRole="button" accessibilityLabel={`${label}: ${value || placeholder}`}>
-      <View style={[styles.fieldDot, { borderColor: dotColor }]} />
-      <View style={{ flex: 1, paddingRight: 48 }}>
-        <Txt variant="caption" faint style={{ fontWeight: '700' }}>
-          {label}
-        </Txt>
-        <Txt variant="heading" numberOfLines={1} color={value ? theme.text : theme.textFaint} style={{ marginTop: 2 }}>
-          {value || placeholder}
-        </Txt>
-      </View>
-    </Pressable>
   );
 }
 
