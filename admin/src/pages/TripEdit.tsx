@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import { api } from '../lib/api';
 import { errorMessage } from '../lib/errors';
 import { dayOffset, findSuspiciousGap, formatDuration, minToHHMM, parseHHMM, rollOver } from '../lib/time';
 import { nn, numOrNull } from '../lib/util';
 import { firstTime } from '../lib/trips';
-import { ALL_DAYS, BUS_TYPES, BUS_TYPE_LABELS, DAY_LABELS, type BusType, type Direction, type Route, type Stop, type Trip } from '../lib/types';
+import { ALL_DAYS, BUS_TYPES, BUS_TYPE_LABELS, DAY_LABELS, type BusType, type Direction, type RouteRow, type Stop, type Trip, type TripDetail } from '../lib/types';
 import { Badge, Empty, ErrorBox, Loading, PageHeader, Spinner } from '../components/States';
 import { StopPicker } from '../components/StopPicker';
 import { DuplicateTripModal } from '../components/DuplicateTripModal';
@@ -17,13 +17,6 @@ interface TimeRow {
   stop: Pick<Stop, 'id' | 'name' | 'district'>;
   arr: string;
   dep: string;
-}
-
-interface TsJoined {
-  seq: number;
-  arr_min: number | null;
-  dep_min: number | null;
-  stop: Pick<Stop, 'id' | 'name' | 'district'>;
 }
 
 let k = 0;
@@ -90,7 +83,7 @@ export function TripEdit() {
   const toast = useToast();
   const confirm = useConfirm();
 
-  const [routes, setRoutes] = useState<Route[]>([]);
+  const [routes, setRoutes] = useState<RouteRow[]>([]);
   const [trip, setTrip] = useState<Trip | null>(null);
   const [form, setForm] = useState<DetailsForm>(emptyForm(params.get('route') ?? ''));
   const [loading, setLoading] = useState(true);
@@ -113,14 +106,8 @@ export function TripEdit() {
   const [shiftBy, setShiftBy] = useState('');
   const [showDup, setShowDup] = useState(false);
 
-  const loadTimes = useCallback(async (tripId: string) => {
-    const ts = await supabase
-      .from('trip_stops')
-      .select('seq, arr_min, dep_min, stop:stops(id, name, district)')
-      .eq('trip_id', tripId)
-      .order('seq');
-    if (ts.error) throw ts.error;
-    const list = (ts.data ?? []) as unknown as TsJoined[];
+  /** Put a trip's timings (from GET /trips/:id, PUT /stops or POST /generate) into the editor. */
+  const applyTimes = useCallback((list: TripDetail['stops']) => {
     setRows(list.map((x) => ({ key: nk(), stop: x.stop, arr: minToHHMM(x.arr_min), dep: minToHHMM(x.dep_min) })));
     setTimesDirty(false);
     const f = firstTime(list);
@@ -131,13 +118,13 @@ export function TripEdit() {
     setLoading(true);
     setLoadError(null);
     try {
-      const r = await supabase.from('routes').select('*').order('name');
-      if (r.error) throw r.error;
-      setRoutes((r.data ?? []) as Route[]);
-      if (id) {
-        const t = await supabase.from('trips').select('*').eq('id', id).single();
-        if (t.error) throw t.error;
-        const tr = t.data as Trip;
+      const [rs, detail] = await Promise.all([
+        api.get<RouteRow[]>('/api/admin/routes'),
+        id ? api.get<TripDetail>(`/api/admin/trips/${id}`) : Promise.resolve(null),
+      ]);
+      setRoutes(rs);
+      if (detail) {
+        const tr = detail.trip;
         setTrip(tr);
         setForm({
           route_id: tr.route_id,
@@ -153,30 +140,28 @@ export function TripEdit() {
           is_active: tr.is_active,
         });
         setGenDir(tr.direction);
-        await loadTimes(tr.id);
+        applyTimes(detail.stops);
       }
     } catch (e) {
       setLoadError(errorMessage(e));
     } finally {
       setLoading(false);
     }
-  }, [id, loadTimes]);
+  }, [id, applyTimes]);
 
   useEffect(() => {
     void load();
   }, [load]);
 
+  // Stop count of the selected route (from the routes list) — needed to auto-generate times.
   useEffect(() => {
     if (!form.route_id) {
       setRouteStopCount(null);
       return;
     }
-    supabase
-      .from('route_stops')
-      .select('*', { count: 'exact', head: true })
-      .eq('route_id', form.route_id)
-      .then(({ count }) => setRouteStopCount(count ?? 0));
-  }, [form.route_id]);
+    const r = routes.find((x) => x.id === form.route_id);
+    setRouteStopCount(r ? r.stop_count : null);
+  }, [form.route_id, routes]);
 
   const route = useMemo(() => routes.find((r) => r.id === form.route_id) ?? null, [routes, form.route_id]);
 
@@ -212,29 +197,36 @@ export function TripEdit() {
     };
     setSaving(true);
     if (isNew) {
-      const ins = await supabase.from('trips').insert(payload).select().single();
-      if (ins.error) {
+      let created: Trip;
+      try {
+        created = await api.post<Trip>('/api/admin/trips', payload);
+      } catch (err) {
         setSaving(false);
-        return setFormError(errorMessage(ins.error));
+        return setFormError(errorMessage(err));
       }
-      const created = ins.data as Trip;
       if (startMin !== null) {
-        const g = await supabase.rpc('generate_trip_stops', {
-          p_trip: created.id,
-          p_start_min: startMin,
-          p_reverse: form.direction === 'down',
-        });
-        if (g.error) toast.error(`Trip created, but generating times failed: ${errorMessage(g.error)}`);
-        else toast.success(`Trip created with ${String(g.data)} stop times`);
+        try {
+          const g = await api.post<TripDetail>(`/api/admin/trips/${created.id}/generate`, {
+            start_min: startMin,
+            reverse: form.direction === 'down',
+          });
+          toast.success(`Trip created with ${g.stops.length} stop times`);
+        } catch (err) {
+          toast.error(`Trip created, but generating times failed: ${errorMessage(err)}`);
+        }
       } else toast.success('Trip created — now add its timings');
       setSaving(false);
       navigate(`/trips/${created.id}`, { replace: true });
       return;
     }
-    const up = await supabase.from('trips').update(payload).eq('id', id).select().single();
+    try {
+      const up = await api.patch<Trip>(`/api/admin/trips/${id}`, payload);
+      setTrip(up);
+    } catch (err) {
+      setSaving(false);
+      return setFormError(errorMessage(err));
+    }
     setSaving(false);
-    if (up.error) return setFormError(errorMessage(up.error));
-    setTrip(up.data as Trip);
     toast.success('Trip details saved');
   };
 
@@ -254,16 +246,12 @@ export function TripEdit() {
       if (!ok) return;
     }
     setGenerating(true);
-    const g = await supabase.rpc('generate_trip_stops', { p_trip: id, p_start_min: m, p_reverse: genDir === 'down' });
-    if (g.error) {
-      setGenerating(false);
-      return setTimesError(errorMessage(g.error));
-    }
     try {
-      await loadTimes(id);
+      const g = await api.post<TripDetail>(`/api/admin/trips/${id}/generate`, { start_min: m, reverse: genDir === 'down' });
+      applyTimes(g.stops);
       setForm((f) => ({ ...f, direction: genDir }));
       setTrip((t) => (t ? { ...t, direction: genDir } : t));
-      toast.success(`Generated ${String(g.data)} stop times (${genDir === 'up' ? 'Up' : 'Down'} from ${minToHHMM(m)})`);
+      toast.success(`Generated ${g.stops.length} stop times (${genDir === 'up' ? 'Up' : 'Down'} from ${minToHHMM(m)})`);
     } catch (e) {
       setTimesError(errorMessage(e));
     } finally {
@@ -310,26 +298,29 @@ export function TripEdit() {
     const parsed = rowsToMinutes(rows);
     if (!parsed.ok) return setTimesError(parsed.error);
     setSavingTimes(true);
-    // Single atomic RPC: old timings are only replaced if the new ones are valid.
-    const { error } = await supabase.rpc('replace_trip_stops', {
-      p_trip: id,
-      p_rows: rows.map((r, i) => ({ stop_id: r.stop.id, arr_min: parsed.values[i]!.arr, dep_min: parsed.values[i]!.dep })),
-    });
-    if (error) {
+    // Single atomic request: old timings are only replaced if the new ones are valid.
+    try {
+      const d = await api.put<TripDetail>(`/api/admin/trips/${id}/stops`, {
+        rows: rows.map((r, i) => ({ stop_id: r.stop.id, arr_min: parsed.values[i]!.arr, dep_min: parsed.values[i]!.dep })),
+      });
+      applyTimes(d.stops);
+      toast.success(`Saved ${d.stops.length} stop times`);
+    } catch (err) {
+      setTimesError(errorMessage(err));
+    } finally {
       setSavingTimes(false);
-      return setTimesError(errorMessage(error));
     }
-    setSavingTimes(false);
-    setTimesDirty(false);
-    toast.success(`Saved ${rows.length} stop times`);
   };
 
   const deleteTrip = async () => {
     if (!trip) return;
     const ok = await confirm({ title: 'Delete trip?', message: 'Delete this trip and all of its stop timings? This cannot be undone.' });
     if (!ok) return;
-    const { error } = await supabase.from('trips').delete().eq('id', trip.id);
-    if (error) return toast.error(errorMessage(error));
+    try {
+      await api.del(`/api/admin/trips/${trip.id}`);
+    } catch (err) {
+      return toast.error(errorMessage(err));
+    }
     toast.success('Trip deleted');
     navigate(`/trips?route=${trip.route_id}`);
   };

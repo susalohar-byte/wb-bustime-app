@@ -1,29 +1,22 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import { api } from '../lib/api';
 import { errorMessage } from '../lib/errors';
 import { formatDateTime } from '../lib/util';
+import type { AppConfig, RouteRow, Stats as ApiStats, TripRow } from '../lib/types';
 import { ErrorBox, Loading, PageHeader } from '../components/States';
 
 interface Stats {
   stops: number;
   routes: number;
-  activeRoutes: number;
+  activeRoutes: number | null;
   trips: number;
-  activeTrips: number;
+  activeTrips: number | null;
   newFeedback: number;
   dataVersion: number | null;
   configUpdated: string | null;
   adsEnabled: boolean;
   maintenance: boolean;
-}
-
-async function count(table: string, filter?: [string, unknown]): Promise<number> {
-  let q = supabase.from(table).select('*', { count: 'exact', head: true });
-  if (filter) q = q.eq(filter[0], filter[1]);
-  const { count: c, error } = await q;
-  if (error) throw error;
-  return c ?? 0;
 }
 
 export function Dashboard() {
@@ -33,32 +26,33 @@ export function Dashboard() {
   const load = useCallback(async () => {
     setError(null);
     try {
-      const [stops, routes, activeRoutes, trips, activeTrips, newFeedback, cfg] = await Promise.all([
-        count('stops'),
-        count('routes'),
-        count('routes', ['is_active', true]),
-        count('trips'),
-        count('trips', ['is_active', true]),
-        count('feedback', ['status', 'new']),
-        supabase.from('app_config').select('data_version, updated_at, ads_enabled, maintenance_mode').eq('id', 1).maybeSingle(),
-      ]);
-      if (cfg.error) throw cfg.error;
-      const c = cfg.data as { data_version: number; updated_at: string; ads_enabled: boolean; maintenance_mode: boolean } | null;
+      const [st, cfg] = await Promise.all([api.get<ApiStats>('/api/admin/stats'), api.get<AppConfig | null>('/api/admin/config')]);
       setStats({
-        stops,
-        routes,
-        activeRoutes,
-        trips,
-        activeTrips,
-        newFeedback,
-        dataVersion: c?.data_version ?? null,
-        configUpdated: c?.updated_at ?? null,
-        adsEnabled: c?.ads_enabled ?? false,
-        maintenance: c?.maintenance_mode ?? false,
+        stops: st.stops,
+        routes: st.routes,
+        activeRoutes: null,
+        trips: st.trips,
+        activeTrips: null,
+        newFeedback: st.new_feedback,
+        dataVersion: st.data_version ?? cfg?.data_version ?? null,
+        configUpdated: cfg?.updated_at ?? null,
+        adsEnabled: cfg?.ads_enabled ?? false,
+        maintenance: cfg?.maintenance_mode ?? false,
       });
     } catch (e) {
       setError(errorMessage(e));
+      return;
     }
+    // Secondary: "N active" counts (non-blocking; the cards show … until they arrive).
+    void Promise.all([api.get<RouteRow[]>('/api/admin/routes'), api.get<TripRow[]>('/api/admin/trips')])
+      .then(([routes, trips]) =>
+        setStats((s) =>
+          s
+            ? { ...s, activeRoutes: routes.filter((r) => r.is_active).length, activeTrips: trips.filter((t) => t.is_active).length }
+            : s,
+        ),
+      )
+      .catch(() => undefined);
   }, []);
 
   useEffect(() => {
@@ -87,12 +81,12 @@ export function Dashboard() {
             <Link to="/routes" className="stat-card">
               <div className="stat-label">Routes</div>
               <div className="stat-value">{stats.routes}</div>
-              <div className="stat-foot">{stats.activeRoutes} active</div>
+              <div className="stat-foot">{stats.activeRoutes ?? '…'} active</div>
             </Link>
             <Link to="/trips" className="stat-card">
               <div className="stat-label">Trips (bus services)</div>
               <div className="stat-value">{stats.trips}</div>
-              <div className="stat-foot">{stats.activeTrips} active</div>
+              <div className="stat-foot">{stats.activeTrips ?? '…'} active</div>
             </Link>
             <Link to="/feedback" className={`stat-card ${stats.newFeedback > 0 ? 'stat-alert' : ''}`}>
               <div className="stat-label">New feedback</div>

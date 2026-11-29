@@ -1,29 +1,21 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import { api, qs } from '../lib/api';
 import { errorMessage } from '../lib/errors';
 import { formatDuration, formatTime12 } from '../lib/time';
 import { daysLabel } from '../lib/util';
-import { BUS_TYPE_LABELS, type Route, type Trip } from '../lib/types';
+import { BUS_TYPE_LABELS, type RouteRow, type TripRow as ApiTripRow } from '../lib/types';
 import { Badge, Empty, ErrorBox, Loading, PageHeader } from '../components/States';
 import { DuplicateTripModal } from '../components/DuplicateTripModal';
 import { useConfirm } from '../components/Confirm';
 import { useToast } from '../components/Toast';
 
-interface TripRow extends Trip {
+interface TripRow extends ApiTripRow {
   first: number | null;
   last: number | null;
   origin: string | null;
   destination: string | null;
   stopCount: number;
-}
-
-interface TsRow {
-  trip_id: string;
-  seq: number;
-  arr_min: number | null;
-  dep_min: number | null;
-  stop: { name: string } | null;
 }
 
 export function TripsPage() {
@@ -33,7 +25,7 @@ export function TripsPage() {
   const toast = useToast();
   const confirm = useConfirm();
 
-  const [routes, setRoutes] = useState<Route[] | null>(null);
+  const [routes, setRoutes] = useState<RouteRow[] | null>(null);
   const [routesError, setRoutesError] = useState<string | null>(null);
   const [trips, setTrips] = useState<TripRow[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -41,14 +33,10 @@ export function TripsPage() {
   const [dup, setDup] = useState<TripRow | null>(null);
 
   useEffect(() => {
-    supabase
-      .from('routes')
-      .select('*')
-      .order('name')
-      .then(({ data, error: err }) => {
-        if (err) setRoutesError(errorMessage(err));
-        else setRoutes((data ?? []) as Route[]);
-      });
+    api
+      .get<RouteRow[]>('/api/admin/routes')
+      .then((data) => setRoutes(data))
+      .catch((err: unknown) => setRoutesError(errorMessage(err)));
   }, []);
 
   const load = useCallback(async () => {
@@ -58,53 +46,22 @@ export function TripsPage() {
     }
     setTrips(null);
     setError(null);
-    const t = await supabase.from('trips').select('*').eq('route_id', routeId);
-    if (t.error) {
-      setError(errorMessage(t.error));
+    let list: ApiTripRow[];
+    try {
+      list = await api.get<ApiTripRow[]>(`/api/admin/trips${qs({ route_id: routeId })}`);
+    } catch (err) {
+      setError(errorMessage(err));
       setTrips([]);
       return;
     }
-    const list = (t.data ?? []) as Trip[];
-    const ids = list.map((x) => x.id);
-    const byTrip = new Map<string, TsRow[]>();
-    // Fetch timings in chunks of trip ids (short URLs) and pages of 1000 rows (Supabase's default max-rows).
-    for (let i = 0; i < ids.length; i += 50) {
-      const chunk = ids.slice(i, i + 50);
-      for (let from = 0; ; from += 1000) {
-        const ts = await supabase
-          .from('trip_stops')
-          .select('trip_id, seq, arr_min, dep_min, stop:stops(name)')
-          .in('trip_id', chunk)
-          .order('trip_id')
-          .order('seq')
-          .range(from, from + 999);
-        if (ts.error) {
-          setError(errorMessage(ts.error));
-          setTrips([]);
-          return;
-        }
-        const page = (ts.data ?? []) as unknown as TsRow[];
-        for (const row of page) {
-          const arr = byTrip.get(row.trip_id) ?? [];
-          arr.push(row);
-          byTrip.set(row.trip_id, arr);
-        }
-        if (page.length < 1000) break;
-      }
-    }
-    const rows: TripRow[] = list.map((trip) => {
-      const st = (byTrip.get(trip.id) ?? []).sort((a, b) => a.seq - b.seq);
-      const f = st[0];
-      const l = st[st.length - 1];
-      return {
-        ...trip,
-        first: f ? f.dep_min ?? f.arr_min : null,
-        last: l ? l.arr_min ?? l.dep_min : null,
-        origin: f?.stop?.name ?? null,
-        destination: l?.stop?.name ?? null,
-        stopCount: st.length,
-      };
-    });
+    const rows: TripRow[] = list.map((trip) => ({
+      ...trip,
+      first: trip.first_min,
+      last: trip.last_min,
+      origin: trip.origin_name,
+      destination: trip.destination_name,
+      stopCount: trip.stop_count,
+    }));
     const sortKey = (r: TripRow) => (r.first === null ? Number.POSITIVE_INFINITY : r.first % 1440);
     rows.sort((a, b) => sortKey(a) - sortKey(b));
     setTrips(rows);
@@ -128,15 +85,21 @@ export function TripsPage() {
       ),
     });
     if (!ok) return;
-    const { error: err } = await supabase.from('trips').delete().eq('id', t.id);
-    if (err) return toast.error(errorMessage(err));
+    try {
+      await api.del(`/api/admin/trips/${t.id}`);
+    } catch (err) {
+      return toast.error(errorMessage(err));
+    }
     toast.success('Trip deleted');
     setTrips((xs) => xs?.filter((x) => x.id !== t.id) ?? null);
   };
 
   const toggleActive = async (t: TripRow) => {
-    const { error: err } = await supabase.from('trips').update({ is_active: !t.is_active }).eq('id', t.id);
-    if (err) return toast.error(errorMessage(err));
+    try {
+      await api.patch(`/api/admin/trips/${t.id}`, { is_active: !t.is_active });
+    } catch (err) {
+      return toast.error(errorMessage(err));
+    }
     setTrips((xs) => xs?.map((x) => (x.id === t.id ? { ...x, is_active: !t.is_active } : x)) ?? null);
   };
 

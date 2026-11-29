@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase';
-import { errorMessage, isFkViolation, sanitizeSearch } from '../lib/errors';
+import { api, qs } from '../lib/api';
+import { errorMessage, isConflict } from '../lib/errors';
 import { WB_DISTRICTS } from '../lib/districts';
 import { useDebounced } from '../lib/util';
 import type { Stop } from '../lib/types';
@@ -26,20 +26,32 @@ export function StopsPage() {
 
   const load = useCallback(async () => {
     setError(null);
-    let query = supabase.from('stops').select('*', { count: 'exact' }).order('name').range(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE - 1);
-    const term = sanitizeSearch(debounced);
-    if (term) query = query.or(`name.ilike.%${term}%,name_bn.ilike.%${term}%`);
-    if (district === '__none') query = query.is('district', null);
-    else if (district) query = query.ilike('district', district);
-    if (popularOnly) query = query.eq('is_popular', true);
-    const { data, count, error: err } = await query;
-    if (err) {
+    const term = debounced.trim();
+    try {
+      if (!district && !popularOnly) {
+        // Plain search: let the server paginate.
+        const res = await api.get<{ rows: Stop[]; total: number }>(
+          `/api/admin/stops${qs({ q: term, page: page + 1, limit: PAGE_SIZE })}`,
+        );
+        setRows(res.rows);
+        setTotal(res.total);
+        return;
+      }
+      // District / popular filters: fetch the matching set and filter + paginate here.
+      const res = await api.get<{ rows: Stop[]; total: number }>(`/api/admin/stops${qs({ q: term, page: 1, limit: 5000 })}`);
+      const d = district.toLowerCase();
+      const all = res.rows.filter((s) => {
+        if (district === '__none' && s.district !== null) return false;
+        if (district && district !== '__none' && (s.district ?? '').toLowerCase() !== d) return false;
+        if (popularOnly && !s.is_popular) return false;
+        return true;
+      });
+      setRows(all.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE));
+      setTotal(all.length);
+    } catch (err) {
       setError(errorMessage(err));
       setRows([]);
-      return;
     }
-    setRows((data ?? []) as Stop[]);
-    setTotal(count ?? 0);
   }, [debounced, district, popularOnly, page]);
 
   useEffect(() => {
@@ -59,10 +71,11 @@ export function StopsPage() {
       ),
     });
     if (!ok) return;
-    const { error: err } = await supabase.from('stops').delete().eq('id', s.id);
-    if (err) {
+    try {
+      await api.del(`/api/admin/stops/${s.id}`);
+    } catch (err) {
       toast.error(
-        isFkViolation(err)
+        isConflict(err)
           ? `"${s.name}" is used by one or more routes or trips. Remove it from those first, then delete.`
           : errorMessage(err),
       );
@@ -73,9 +86,13 @@ export function StopsPage() {
   };
 
   const togglePopular = async (s: Stop) => {
-    const { error: err } = await supabase.from('stops').update({ is_popular: !s.is_popular }).eq('id', s.id);
-    if (err) toast.error(errorMessage(err));
-    else setRows((rs) => rs?.map((r) => (r.id === s.id ? { ...r, is_popular: !s.is_popular } : r)) ?? null);
+    try {
+      await api.patch(`/api/admin/stops/${s.id}`, { is_popular: !s.is_popular });
+    } catch (err) {
+      toast.error(errorMessage(err));
+      return;
+    }
+    setRows((rs) => rs?.map((r) => (r.id === s.id ? { ...r, is_popular: !s.is_popular } : r)) ?? null);
   };
 
   return (

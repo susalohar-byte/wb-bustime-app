@@ -4,16 +4,13 @@ import { ConfirmProvider } from './components/Confirm';
 import { Layout } from './components/Layout';
 import { Loading } from './components/States';
 import { ToastProvider } from './components/Toast';
-import { isConfigured } from './lib/supabase';
 import { Dashboard } from './pages/Dashboard';
 import { FeedbackPage } from './pages/Feedback';
 import { ImportPage } from './pages/Import';
 import { Login } from './pages/Login';
-import { NotAdmin } from './pages/NotAdmin';
 import { RouteEdit } from './pages/RouteEdit';
 import { RoutesPage } from './pages/Routes';
 import { SettingsPage } from './pages/Settings';
-import { SetupScreen } from './pages/SetupScreen';
 import { StopsPage } from './pages/Stops';
 import { TripEdit } from './pages/TripEdit';
 import { TripsPage } from './pages/Trips';
@@ -29,16 +26,34 @@ function TripEditKeyed() {
 }
 
 function Gate() {
-  const { status } = useAuth();
-  if (status === 'loading' || status === 'checking') {
+  const { status, error, recheck, signOut } = useAuth();
+  if (status === 'loading') {
     return (
       <div className="center-screen">
-        <Loading text={status === 'checking' ? 'Checking admin access…' : 'Loading…'} />
+        <Loading text="Checking sign-in…" />
       </div>
     );
   }
   if (status === 'signed_out') return <Login />;
-  if (status === 'not_admin' || status === 'error') return <NotAdmin />;
+  if (status === 'error') {
+    return (
+      <div className="center-screen">
+        <div className="card auth-card wide">
+          <h2>Could not reach the server</h2>
+          <div className="alert alert-error">{error}</div>
+          <div className="row gap">
+            <button className="btn btn-primary" onClick={recheck}>
+              Try again
+            </button>
+            <span className="spacer" />
+            <button className="btn" onClick={() => void signOut()}>
+              Log out
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
   return (
     <Routes>
       <Route element={<Layout />}>
@@ -60,7 +75,6 @@ function Gate() {
 }
 
 export default function App() {
-  if (!isConfigured) return <SetupScreen />;
   return (
     <BrowserRouter>
       <ToastProvider>

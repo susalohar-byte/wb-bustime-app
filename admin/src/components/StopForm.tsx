@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
-import { supabase } from '../lib/supabase';
+import { api } from '../lib/api';
 import { WB_DISTRICTS } from '../lib/districts';
-import { errorMessage } from '../lib/errors';
+import { errorMessage, isConflict } from '../lib/errors';
 import { nn, numOrNull } from '../lib/util';
 import type { Stop } from '../lib/types';
 import { Modal } from './Modal';
@@ -44,20 +44,23 @@ export function StopFormModal({ stop, initialName, onClose, onSaved }: Props) {
       is_popular: popular,
     };
     setSaving(true);
-    const res = stop
-      ? await supabase.from('stops').update(payload).eq('id', stop.id).select().single()
-      : await supabase.from('stops').insert(payload).select().single();
-    setSaving(false);
-    if (res.error) {
-      const msg =
-        res.error.code === '23505'
+    let saved: Stop;
+    try {
+      saved = stop
+        ? await api.patch<Stop>(`/api/admin/stops/${stop.id}`, payload)
+        : await api.post<Stop>('/api/admin/stops', payload);
+    } catch (err) {
+      setSaving(false);
+      setError(
+        isConflict(err)
           ? `A stop named "${payload.name}" already exists in ${payload.district ?? 'this (blank) district'}.`
-          : errorMessage(res.error);
-      setError(msg);
+          : errorMessage(err),
+      );
       return;
     }
+    setSaving(false);
     toast.success(stop ? 'Stop updated' : 'Stop created');
-    onSaved(res.data as Stop);
+    onSaved(saved);
   };
 
   return (

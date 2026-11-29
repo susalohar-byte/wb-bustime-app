@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import { api, qs } from '../lib/api';
 import { errorMessage } from '../lib/errors';
 import { formatDuration } from '../lib/time';
 import { nn, numOrNull } from '../lib/util';
-import type { Route, Stop } from '../lib/types';
+import type { Route, RouteDetail, Stop, TripRow } from '../lib/types';
 import { ErrorBox, Empty, Loading, PageHeader, Spinner } from '../components/States';
 import { StopPicker } from '../components/StopPicker';
 import { useConfirm } from '../components/Confirm';
@@ -48,19 +48,35 @@ export function RouteEdit() {
   const [stopsError, setStopsError] = useState<string | null>(null);
   const [tripCount, setTripCount] = useState(0);
 
+  const applyStops = (detail: RouteDetail) => {
+    setRows(
+      detail.stops.map((x) => ({
+        key: newKey(),
+        stop: x.stop,
+        offset: String(x.offset_min),
+        km: x.distance_km === null ? '' : String(x.distance_km),
+      })),
+    );
+    setDirty(false);
+  };
+
   const load = useCallback(async () => {
     if (!id) return;
     setLoading(true);
     setLoadError(null);
-    const [r, rs, tc] = await Promise.all([
-      supabase.from('routes').select('*').eq('id', id).single(),
-      supabase.from('route_stops').select('seq, offset_min, distance_km, stop:stops(*)').eq('route_id', id).order('seq'),
-      supabase.from('trips').select('*', { count: 'exact', head: true }).eq('route_id', id),
-    ]);
+    let detail: RouteDetail;
+    let trips: TripRow[];
+    try {
+      [detail, trips] = await Promise.all([
+        api.get<RouteDetail>(`/api/admin/routes/${id}`),
+        api.get<TripRow[]>(`/api/admin/trips${qs({ route_id: id })}`),
+      ]);
+    } catch (e) {
+      setLoading(false);
+      return setLoadError(errorMessage(e));
+    }
     setLoading(false);
-    if (r.error) return setLoadError(errorMessage(r.error));
-    if (rs.error) return setLoadError(errorMessage(rs.error));
-    const rt = r.data as Route;
+    const rt = detail.route;
     setRoute(rt);
     setCode(rt.code ?? '');
     setName(rt.name);
@@ -68,17 +84,8 @@ export function RouteEdit() {
     setDescription(rt.description ?? '');
     setFeatured(rt.is_featured);
     setActive(rt.is_active);
-    const list = (rs.data ?? []) as unknown as { offset_min: number; distance_km: number | null; stop: Stop }[];
-    setRows(
-      list.map((x) => ({
-        key: newKey(),
-        stop: x.stop,
-        offset: String(x.offset_min),
-        km: x.distance_km === null ? '' : String(x.distance_km),
-      })),
-    );
-    setTripCount(tc.count ?? 0);
-    setDirty(false);
+    applyStops(detail);
+    setTripCount(trips.length);
   }, [id]);
 
   useEffect(() => {
@@ -98,14 +105,17 @@ export function RouteEdit() {
       is_active: active,
     };
     setSavingDetails(true);
-    const res = isNew
-      ? await supabase.from('routes').insert(payload).select().single()
-      : await supabase.from('routes').update(payload).eq('id', id).select().single();
+    let saved: Route;
+    try {
+      saved = isNew ? await api.post<Route>('/api/admin/routes', payload) : await api.patch<Route>(`/api/admin/routes/${id}`, payload);
+    } catch (err) {
+      setSavingDetails(false);
+      return setDetailsError(errorMessage(err));
+    }
     setSavingDetails(false);
-    if (res.error) return setDetailsError(errorMessage(res.error));
     toast.success(isNew ? 'Route created — now add its stops' : 'Route saved');
-    if (isNew) navigate(`/routes/${(res.data as Route).id}`, { replace: true });
-    else setRoute(res.data as Route);
+    if (isNew) navigate(`/routes/${saved.id}`, { replace: true });
+    else setRoute(saved);
   };
 
   const deleteRoute = async () => {
@@ -120,8 +130,11 @@ export function RouteEdit() {
       ),
     });
     if (!ok) return;
-    const { error } = await supabase.from('routes').delete().eq('id', route.id);
-    if (error) return toast.error(errorMessage(error));
+    try {
+      await api.del(`/api/admin/routes/${route.id}`);
+    } catch (err) {
+      return toast.error(errorMessage(err));
+    }
     toast.success('Route deleted');
     navigate('/routes');
   };
@@ -192,18 +205,19 @@ export function RouteEdit() {
     const v = validateStops();
     if (v) return setStopsError(v);
     setSavingStops(true);
-    // Single atomic RPC: delete + insert happen in one transaction, so a failure never loses the old list.
-    const { error } = await supabase.rpc('replace_route_stops', {
-      p_route: id,
-      p_rows: rows.map((r) => ({ stop_id: r.stop.id, offset_min: Number(r.offset), distance_km: numOrNull(r.km) })),
-    });
-    if (error) {
+    // Single atomic request: the server replaces the list in one transaction, so a failure never loses the old list.
+    let detail: RouteDetail;
+    try {
+      detail = await api.put<RouteDetail>(`/api/admin/routes/${id}/stops`, {
+        rows: rows.map((r) => ({ stop_id: r.stop.id, offset_min: Number(r.offset), distance_km: numOrNull(r.km) })),
+      });
+    } catch (err) {
       setSavingStops(false);
-      return setStopsError(errorMessage(error));
+      return setStopsError(errorMessage(err));
     }
     setSavingStops(false);
-    setDirty(false);
-    toast.success(`Saved ${rows.length} stop(s)`);
+    applyStops(detail);
+    toast.success(`Saved ${detail.stops.length} stop(s)`);
   };
 
   if (loading) return <Loading />;

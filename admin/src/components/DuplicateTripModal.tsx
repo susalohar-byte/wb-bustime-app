@@ -27,7 +27,9 @@ export function DuplicateTripModal({ tripId, label, currentStart, onClose, onDon
     setBusy(true);
     setError(null);
     try {
-      const id = await duplicateTrip(tripId, m);
+      // The server shifts every time by the same delta; keep the result within the same 0–1439 start window.
+      const shift = currentStart !== null ? m - (currentStart % 1440) : 0;
+      const id = await duplicateTrip(tripId, shift);
       toast.success(`Trip duplicated at ${minToHHMM(m)}`);
       onDone(id);
     } catch (err) {

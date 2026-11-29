@@ -13,7 +13,7 @@ const NAV = [
 ];
 
 export function Layout() {
-  const { session, signOut } = useAuth();
+  const { email, signOut } = useAuth();
   const [open, setOpen] = useState(false);
   const location = useLocation();
 
@@ -40,8 +40,8 @@ export function Layout() {
           ))}
         </nav>
         <div className="sidebar-footer">
-          <div className="user-email" title={session?.user.email ?? ''}>
-            {session?.user.email}
+          <div className="user-email" title={email ?? ''}>
+            {email}
           </div>
           <button className="btn btn-ghost-dark btn-sm" onClick={() => void signOut()}>
             Log out

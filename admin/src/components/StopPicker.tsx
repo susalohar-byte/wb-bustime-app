@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { supabase } from '../lib/supabase';
-import { sanitizeSearch } from '../lib/errors';
+import { api, qs } from '../lib/api';
+import { errorMessage } from '../lib/errors';
 import { useDebounced } from '../lib/util';
 import type { Stop } from '../lib/types';
 import { StopFormModal } from './StopForm';
@@ -26,17 +26,23 @@ export function StopPicker({ onPick, excludeIds = [], placeholder = 'Search stop
 
   useEffect(() => {
     let cancelled = false;
-    const term = sanitizeSearch(debounced);
+    const term = debounced.trim();
     setLoading(true);
     setError(null);
-    let query = supabase.from('stops').select('*').order('is_popular', { ascending: false }).order('name').limit(25);
-    if (term) query = query.or(`name.ilike.%${term}%,name_bn.ilike.%${term}%,district.ilike.%${term}%`);
-    query.then(({ data, error: err }) => {
-      if (cancelled) return;
-      setLoading(false);
-      if (err) setError(err.message);
-      else setResults((data ?? []) as Stop[]);
-    });
+    // Server searches name / Bengali name / district and sorts by name; show popular stops first.
+    api
+      .get<{ rows: Stop[]; total: number }>(`/api/admin/stops${qs({ q: term, page: 1, limit: term ? 200 : 500 })}`)
+      .then((res) => {
+        if (cancelled) return;
+        setLoading(false);
+        const sorted = [...res.rows].sort((a, b) => Number(b.is_popular) - Number(a.is_popular) || a.name.localeCompare(b.name));
+        setResults(sorted.slice(0, 25));
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        setLoading(false);
+        setError(errorMessage(err));
+      });
     return () => {
       cancelled = true;
     };

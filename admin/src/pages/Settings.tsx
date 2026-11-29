@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { supabase } from '../lib/supabase';
+import { api } from '../lib/api';
 import { errorMessage } from '../lib/errors';
 import { formatDateTime } from '../lib/util';
 import type { AppConfig } from '../lib/types';
@@ -71,10 +71,13 @@ export function SettingsPage() {
 
   const load = useCallback(async () => {
     setError(null);
-    const { data, error: err } = await supabase.from('app_config').select('*').eq('id', 1).maybeSingle();
-    if (err) return setError(errorMessage(err));
-    if (!data) return setError('No app_config row (id = 1) found. Re-run supabase/schema.sql, which inserts it.');
-    const c = data as AppConfig;
+    let c: AppConfig | null;
+    try {
+      c = await api.get<AppConfig | null>('/api/admin/config');
+    } catch (err) {
+      return setError(errorMessage(err));
+    }
+    if (!c) return setError('No app_config row (id = 1) found. Apply the D1 migrations (backend: npm run db:migrate:local / :remote), which insert it.');
     setCfg(c);
     const { id: _i, data_version: _d, updated_at: _u, ...rest } = c;
     void _i;
@@ -189,15 +192,18 @@ export function SettingsPage() {
       payload[k] = val === '' ? null : val;
     }
     setSaving(true);
-    const { data, error: err } = await supabase.from('app_config').update(payload).eq('id', 1).select().single();
-    setSaving(false);
-    if (err) {
+    let data: AppConfig;
+    try {
+      data = await api.patch<AppConfig>('/api/admin/config', payload);
+    } catch (err) {
+      setSaving(false);
       const m = errorMessage(err);
       setSaveError(m);
       toast.error(m);
       return;
     }
-    setCfg(data as AppConfig);
+    setSaving(false);
+    setCfg(data);
     setDirty(false);
     toast.success('Settings saved — apps pick them up on next launch');
   };
@@ -210,15 +216,15 @@ export function SettingsPage() {
       danger: false,
     });
     if (!ok) return;
-    const { data, error: err } = await supabase
-      .from('app_config')
-      .update({ data_version: cfg.data_version + 1 })
-      .eq('id', 1)
-      .select('data_version, updated_at')
-      .single();
-    if (err) return toast.error(errorMessage(err));
-    const d = data as { data_version: number; updated_at: string };
-    setCfg({ ...cfg, ...d });
+    let d: AppConfig | null;
+    try {
+      await api.post('/api/admin/bump-version');
+      d = await api.get<AppConfig | null>('/api/admin/config');
+    } catch (err) {
+      return toast.error(errorMessage(err));
+    }
+    if (!d) return;
+    setCfg({ ...cfg, data_version: d.data_version, updated_at: d.updated_at });
     toast.success(`data_version is now ${d.data_version}`);
   };
 

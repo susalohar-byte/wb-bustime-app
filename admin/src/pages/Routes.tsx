@@ -1,14 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import { api } from '../lib/api';
 import { errorMessage } from '../lib/errors';
-import type { Route } from '../lib/types';
+import type { RouteRow } from '../lib/types';
 import { Badge, Empty, ErrorBox, Loading, PageHeader } from '../components/States';
-
-interface RouteRow extends Route {
-  route_stops: { count: number }[];
-  trips: { count: number }[];
-}
 
 export function RoutesPage() {
   const navigate = useNavigate();
@@ -19,15 +14,14 @@ export function RoutesPage() {
 
   const load = useCallback(async () => {
     setError(null);
-    const { data, error: err } = await supabase
-      .from('routes')
-      .select('*, route_stops(count), trips(count)')
-      .order('is_featured', { ascending: false })
-      .order('name');
-    if (err) {
+    try {
+      const data = await api.get<RouteRow[]>('/api/admin/routes');
+      // Featured first, then by name (server sorts by name).
+      setRows([...data].sort((a, b) => Number(b.is_featured) - Number(a.is_featured) || a.name.localeCompare(b.name)));
+    } catch (err) {
       setError(errorMessage(err));
       setRows([]);
-    } else setRows((data ?? []) as RouteRow[]);
+    }
   }, []);
 
   useEffect(() => {
@@ -90,8 +84,8 @@ export function RoutesPage() {
                       <strong>{r.name}</strong>
                       {r.name_bn && <div className="muted small" lang="bn">{r.name_bn}</div>}
                     </td>
-                    <td>{r.route_stops[0]?.count ?? 0}</td>
-                    <td>{r.trips[0]?.count ?? 0}</td>
+                    <td>{r.stop_count}</td>
+                    <td>{r.trip_count}</td>
                     <td className="nowrap">
                       {r.is_active ? <Badge tone="green">Active</Badge> : <Badge>Inactive</Badge>}{' '}
                       {r.is_featured && <Badge tone="amber">★ Featured</Badge>}

@@ -1,38 +1,68 @@
 import { Fragment, useRef, useState, type ChangeEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import { api, qs } from '../lib/api';
 import { errorMessage } from '../lib/errors';
 import { downloadText } from '../lib/csv';
-import { CSV_COLUMNS, parseImportCsv, sampleCsv, stopKey, type ParseResult, type ParsedTrip } from '../lib/importCsv';
+import { CSV_COLUMNS, parseImportCsv, sampleCsv, type ParseResult, type ParsedTrip } from '../lib/importCsv';
 import { formatTimeLabel } from '../lib/time';
 import { daysLabel } from '../lib/util';
-import type { Stop } from '../lib/types';
+import type { ImportResult, ImportRow, Stop } from '../lib/types';
 import { Badge, Empty, PageHeader, Spinner } from '../components/States';
 import { useConfirm } from '../components/Confirm';
 import { useToast } from '../components/Toast';
 
 interface Summary {
-  stopsCreated: number;
-  stopsUpdated: number;
-  routesCreated: number;
-  routeStopsCreated: number;
-  routesWithStopsCreated: string[];
-  tripsCreated: number;
-  tripStopsCreated: number;
-  failures: string[];
+  ok: boolean;
+  result: ImportResult | null;
+  error: string | null;
 }
 
-const PAGE = 1000;
-
+/** All existing stops (to match district-less CSV stops by name, like before). */
 async function fetchAllStops(): Promise<Stop[]> {
   const out: Stop[] = [];
-  for (let from = 0; ; from += PAGE) {
-    const { data, error } = await supabase.from('stops').select('*').order('id').range(from, from + PAGE - 1);
-    if (error) throw error;
-    out.push(...((data ?? []) as Stop[]));
-    if (!data || data.length < PAGE) break;
+  for (let page = 1; ; page++) {
+    const res = await api.get<{ rows: Stop[]; total: number }>(`/api/admin/stops${qs({ page, limit: 5000 })}`);
+    out.push(...res.rows);
+    if (res.rows.length < 5000 || out.length >= res.total) break;
   }
   return out;
+}
+
+/**
+ * Build the rows for POST /api/admin/import. "Up" trips are sent first so that, for a route without stops,
+ * the server builds its stop list from the first "up" trip in the file (it uses the first trip it sees).
+ */
+function buildRows(trips: ParsedTrip[], existing: Stop[]): ImportRow[] {
+  const byName = new Map<string, Stop[]>();
+  for (const st of existing) {
+    const n = st.name.trim().toLowerCase();
+    byName.set(n, [...(byName.get(n) ?? []), st]);
+  }
+  const ordered = [...trips.filter((t) => t.direction === 'up'), ...trips.filter((t) => t.direction !== 'up')];
+  const rows: ImportRow[] = [];
+  for (const t of ordered)
+    for (const st of t.stops) {
+      let district = st.district;
+      if (!district) {
+        // No district in the CSV: reuse the existing stop if exactly one has that name.
+        const same = byName.get(st.name.trim().toLowerCase()) ?? [];
+        if (same.length === 1) district = same[0]!.district;
+      }
+      rows.push({
+        trip_key: t.key,
+        route_name: t.route_name,
+        bus_name: t.bus_name,
+        bus_type: t.bus_type,
+        operator: t.operator,
+        direction: t.direction,
+        days: t.days,
+        stop_name: st.name,
+        stop_name_bn: st.name_bn,
+        district,
+        time_min: st.time,
+      });
+    }
+  return rows;
 }
 
 export function ImportPage() {
@@ -42,8 +72,7 @@ export function ImportPage() {
   const [fileName, setFileName] = useState<string | null>(null);
   const [parsed, setParsed] = useState<ParseResult | null>(null);
   const [importing, setImporting] = useState(false);
-  const [progress, setProgress] = useState<{ step: string; done: number; total: number }>({ step: '', done: 0, total: 0 });
-  const [log, setLog] = useState<string[]>([]);
+  const [step, setStep] = useState('');
   const [summary, setSummary] = useState<Summary | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
 
@@ -51,7 +80,6 @@ export function ImportPage() {
     const f = e.target.files?.[0];
     if (!f) return;
     setSummary(null);
-    setLog([]);
     setFileName(f.name);
     try {
       const text = await f.text();
@@ -65,14 +93,11 @@ export function ImportPage() {
     setParsed(null);
     setFileName(null);
     setSummary(null);
-    setLog([]);
     if (fileRef.current) fileRef.current.value = '';
   };
 
   const validTrips = parsed?.trips.filter((t) => t.errors.length === 0) ?? [];
   const invalidTrips = parsed?.trips.filter((t) => t.errors.length > 0) ?? [];
-
-  const addLog = (m: string) => setLog((l) => [...l, m]);
 
   const runImport = async () => {
     if (!parsed || validTrips.length === 0) return;
@@ -87,165 +112,24 @@ export function ImportPage() {
     }
     setImporting(true);
     setSummary(null);
-    setLog([]);
-    const s: Summary = {
-      stopsCreated: 0,
-      stopsUpdated: 0,
-      routesCreated: 0,
-      routeStopsCreated: 0,
-      routesWithStopsCreated: [],
-      tripsCreated: 0,
-      tripStopsCreated: 0,
-      failures: [],
-    };
     try {
-      // ---------- 1. Stops ----------
-      setProgress({ step: 'Matching stops', done: 0, total: 1 });
+      setStep('Matching stops');
       const existing = await fetchAllStops();
-      const byKey = new Map<string, Stop>();
-      const byName = new Map<string, Stop[]>();
-      for (const st of existing) {
-        byKey.set(stopKey(st.name, st.district), st);
-        const n = st.name.trim().toLowerCase();
-        byName.set(n, [...(byName.get(n) ?? []), st]);
-      }
-      const wanted = new Map<string, { name: string; name_bn: string | null; district: string | null }>();
-      for (const t of validTrips)
-        for (const st of t.stops) {
-          const k = stopKey(st.name, st.district);
-          const w = wanted.get(k);
-          if (!w) wanted.set(k, { name: st.name, name_bn: st.name_bn, district: st.district });
-          else if (!w.name_bn && st.name_bn) w.name_bn = st.name_bn;
-        }
-      const resolved = new Map<string, string>(); // csv key -> stop id
-      const toCreate: { key: string; name: string; name_bn: string | null; district: string | null }[] = [];
-      const toUpdateBn: { id: string; name_bn: string }[] = [];
-      for (const [k, w] of wanted) {
-        let match = byKey.get(k);
-        if (!match && !w.district) {
-          const same = byName.get(w.name.trim().toLowerCase()) ?? [];
-          if (same.length === 1) match = same[0];
-        }
-        if (match) {
-          resolved.set(k, match.id);
-          if (w.name_bn && !match.name_bn) toUpdateBn.push({ id: match.id, name_bn: w.name_bn });
-        } else toCreate.push({ key: k, ...w });
-      }
-      setProgress({ step: 'Creating stops', done: 0, total: toCreate.length });
-      for (let i = 0; i < toCreate.length; i += 200) {
-        const chunk = toCreate.slice(i, i + 200);
-        const { data, error } = await supabase
-          .from('stops')
-          .insert(chunk.map((c) => ({ name: c.name, name_bn: c.name_bn, district: c.district })))
-          .select('id, name, district');
-        if (error) throw new Error(`Creating stops failed: ${errorMessage(error)}`);
-        for (const row of (data ?? []) as Pick<Stop, 'id' | 'name' | 'district'>[]) resolved.set(stopKey(row.name, row.district), row.id);
-        s.stopsCreated += data?.length ?? 0;
-        setProgress({ step: 'Creating stops', done: Math.min(i + 200, toCreate.length), total: toCreate.length });
-      }
-      for (const u of toUpdateBn) {
-        const { error } = await supabase.from('stops').update({ name_bn: u.name_bn }).eq('id', u.id);
-        if (!error) s.stopsUpdated++;
-      }
-      addLog(`Stops: ${s.stopsCreated} created, ${wanted.size - s.stopsCreated} matched existing, ${s.stopsUpdated} got a Bengali name.`);
-
-      // ---------- 2. Routes ----------
-      setProgress({ step: 'Matching routes', done: 0, total: 1 });
-      const rr = await supabase.from('routes').select('id, name');
-      if (rr.error) throw rr.error;
-      const routeIds = new Map<string, string>();
-      for (const r of (rr.data ?? []) as { id: string; name: string }[]) {
-        const k = r.name.trim().toLowerCase();
-        if (!routeIds.has(k)) routeIds.set(k, r.id);
-      }
-      const routeNames = new Map<string, string>();
-      for (const t of validTrips) routeNames.set(t.route_name.trim().toLowerCase(), t.route_name.trim());
-      for (const [k, name] of routeNames) {
-        if (routeIds.has(k)) continue;
-        const { data, error } = await supabase.from('routes').insert({ name }).select('id').single();
-        if (error) throw new Error(`Creating route “${name}” failed: ${errorMessage(error)}`);
-        routeIds.set(k, (data as { id: string }).id);
-        s.routesCreated++;
-      }
-      addLog(`Routes: ${s.routesCreated} created, ${routeNames.size - s.routesCreated} existing.`);
-
-      // ---------- 3. Route stops for routes that have none ----------
-      const hasStops = new Set<string>();
-      for (const k of routeNames.keys()) {
-        const rid = routeIds.get(k)!;
-        const { count, error } = await supabase.from('route_stops').select('*', { count: 'exact', head: true }).eq('route_id', rid);
-        if (error) throw error;
-        if ((count ?? 0) > 0) hasStops.add(rid);
-      }
-      for (const [k, name] of routeNames) {
-        const rid = routeIds.get(k)!;
-        if (hasStops.has(rid)) continue;
-        const tripsOfRoute = validTrips.filter((t) => t.route_name.trim().toLowerCase() === k);
-        const template: ParsedTrip | undefined = tripsOfRoute.find((t) => t.direction === 'up') ?? tripsOfRoute[0];
-        if (!template) continue;
-        const t0 = template.stops[0]!.time;
-        let list = template.stops.map((st) => ({ stop_id: resolved.get(stopKey(st.name, st.district))!, offset: st.time - t0 }));
-        if (template.direction === 'down') {
-          const total = list[list.length - 1]!.offset;
-          list = list.reverse().map((x) => ({ ...x, offset: total - x.offset }));
-        }
-        const payload = list.map((x, i) => ({ route_id: rid, stop_id: x.stop_id, seq: i + 1, offset_min: x.offset }));
-        const { error } = await supabase.from('route_stops').insert(payload);
-        if (error) s.failures.push(`Route stops for “${name}”: ${errorMessage(error)}`);
-        else {
-          s.routeStopsCreated += payload.length;
-          s.routesWithStopsCreated.push(name);
-        }
-      }
-      if (s.routesWithStopsCreated.length) addLog(`Route stops created for: ${s.routesWithStopsCreated.join(', ')}.`);
-
-      // ---------- 4. Trips + trip stops ----------
-      setProgress({ step: 'Creating trips', done: 0, total: validTrips.length });
-      for (let i = 0; i < validTrips.length; i++) {
-        const t = validTrips[i]!;
-        const rid = routeIds.get(t.route_name.trim().toLowerCase())!;
-        const ins = await supabase
-          .from('trips')
-          .insert({ route_id: rid, bus_name: t.bus_name, bus_type: t.bus_type, operator: t.operator, direction: t.direction, days: t.days })
-          .select('id')
-          .single();
-        if (ins.error) {
-          s.failures.push(`Trip “${t.key}” (line ${t.firstLine}): ${errorMessage(ins.error)}`);
-        } else {
-          const tripId = (ins.data as { id: string }).id;
-          const stops = t.stops.map((st, j) => ({
-            trip_id: tripId,
-            seq: j + 1,
-            stop_id: resolved.get(stopKey(st.name, st.district))!,
-            arr_min: st.time,
-            dep_min: st.time,
-          }));
-          const ts = await supabase.from('trip_stops').insert(stops);
-          if (ts.error) {
-            s.failures.push(`Timings of trip “${t.key}” (line ${t.firstLine}): ${errorMessage(ts.error)} — trip removed.`);
-            await supabase.from('trips').delete().eq('id', tripId);
-          } else {
-            s.tripsCreated++;
-            s.tripStopsCreated += stops.length;
-          }
-        }
-        setProgress({ step: 'Creating trips', done: i + 1, total: validTrips.length });
-      }
-      addLog(`Trips: ${s.tripsCreated} created with ${s.tripStopsCreated} stop timings.`);
-      if (s.failures.length) toast.error(`Import finished with ${s.failures.length} problem(s)`);
-      else toast.success(`Imported ${s.tripsCreated} trips`);
+      const rows = buildRows(validTrips, existing);
+      setStep(`Importing ${rows.length} rows`);
+      // One request, one transaction on the server: either everything is imported or nothing is.
+      const result = await api.post<ImportResult>('/api/admin/import', { rows });
+      setSummary({ ok: true, result, error: null });
+      toast.success(`Imported ${result.trips_created} trips`);
     } catch (err) {
       const m = errorMessage(err);
-      s.failures.push(m);
-      toast.error(`Import stopped: ${m}`);
+      setSummary({ ok: false, result: null, error: m });
+      toast.error(`Import failed — nothing was changed: ${m}`);
     } finally {
-      setSummary(s);
       setImporting(false);
-      setProgress((p) => ({ ...p, step: 'Done' }));
+      setStep('');
     }
   };
-
-  const pct = progress.total ? Math.round((progress.done / progress.total) * 100) : 0;
 
   return (
     <>
@@ -271,6 +155,7 @@ export function ImportPage() {
           <li>Stops are matched by name + district (case-insensitive); missing ones are created.</li>
           <li>Routes are matched by name; missing ones are created. If a route has no stops yet, its stop list and offsets are built from the first “up” trip in the file.</li>
           <li>Every row creates new trips — re-importing the same file will create duplicates.</li>
+          <li>The import is all-or-nothing: it runs as one transaction, so if anything fails, nothing is changed and you can fix the file and retry.</li>
         </ul>
         <div className="row gap">
           <input ref={fileRef} type="file" accept=".csv,text/csv" onChange={(e) => void onFile(e)} disabled={importing} />
@@ -409,37 +294,19 @@ export function ImportPage() {
             <button className="btn btn-primary" disabled={importing || validTrips.length === 0} onClick={() => void runImport()}>
               {importing && <Spinner small />} Import {validTrips.length} trip(s)
             </button>
-            {importing && (
-              <span className="muted">
-                {progress.step} {progress.total > 1 ? `${progress.done}/${progress.total}` : ''}
-              </span>
-            )}
+            {importing && <span className="muted">{step}…</span>}
           </div>
-          {(importing || summary) && (
+          {importing && (
             <div className="progress">
-              <div className="progress-bar" style={{ width: `${summary ? 100 : pct}%` }} />
+              <div className="progress-bar" style={{ width: '100%' }} />
             </div>
           )}
-          {log.length > 0 && (
-            <ul className="log">
-              {log.map((l, i) => (
-                <li key={i}>{l}</li>
-              ))}
-            </ul>
-          )}
-          {summary && (
-            <div className={`alert ${summary.failures.length ? 'alert-warn' : 'alert-success'}`}>
+          {summary && summary.ok && summary.result && (
+            <div className="alert alert-success">
               <div>
-                <strong>Import {summary.failures.length ? 'finished with problems' : 'complete'}.</strong> {summary.tripsCreated} trips,{' '}
-                {summary.tripStopsCreated} stop timings, {summary.stopsCreated} new stops, {summary.routesCreated} new routes,{' '}
-                {summary.routeStopsCreated} route stops.
-                {summary.failures.length > 0 && (
-                  <ul className="small">
-                    {summary.failures.map((f, i) => (
-                      <li key={i}>{f}</li>
-                    ))}
-                  </ul>
-                )}
+                <strong>Import complete.</strong> {summary.result.trips_created} trips, {summary.result.trip_stops_created} stop timings,{' '}
+                {summary.result.stops_created} new stops, {summary.result.routes_created} new routes,{' '}
+                {summary.result.route_stop_lists_created} route stop list(s) built.
                 <div className="row gap" style={{ marginTop: 8 }}>
                   <Link to="/routes" className="btn btn-sm">
                     View routes
@@ -448,6 +315,14 @@ export function ImportPage() {
                     View trips
                   </Link>
                 </div>
+              </div>
+            </div>
+          )}
+          {summary && !summary.ok && (
+            <div className="alert alert-error">
+              <div>
+                <strong>Import failed — nothing was imported.</strong> {summary.error}
+                <div className="small">The import runs as a single transaction, so the database is unchanged. Fix the problem and try again.</div>
               </div>
             </div>
           )}

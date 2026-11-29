@@ -1,52 +1,46 @@
-import { supabase } from './supabase';
-import type { Trip, TripStop } from './types';
+import { api } from './api';
+import type { Trip, TripDetail } from './types';
 
 /** First timing of a trip (departure, else arrival, of the first stop). */
-export function firstTime(stops: Pick<TripStop, 'arr_min' | 'dep_min'>[]): number | null {
+export function firstTime(stops: { arr_min: number | null; dep_min: number | null }[]): number | null {
   const s = stops[0];
   if (!s) return null;
   return s.dep_min ?? s.arr_min;
 }
 
-/** Copy a trip (and its stop timings) shifted so the first stop departs at `newStartMin`. Returns the new trip id. */
-export async function duplicateTrip(tripId: string, newStartMin: number): Promise<string> {
-  const t = await supabase.from('trips').select('*').eq('id', tripId).single();
-  if (t.error) throw t.error;
-  const ts = await supabase.from('trip_stops').select('*').eq('trip_id', tripId).order('seq');
-  if (ts.error) throw ts.error;
-  const trip = t.data as Trip;
-  const stops = (ts.data ?? []) as TripStop[];
+/**
+ * Shift every time by `shift` minutes, keeping the trip continuous: all times move together and the first
+ * time is brought back into 00:00–23:59 (later stops stay ≥ 1440 when they run past midnight).
+ */
+function shiftTimes(stops: TripDetail['stops'], shift: number) {
+  const first = firstTime(stops);
+  const k = first === null ? 0 : Math.floor((first + shift) / 1440);
+  const f = (v: number | null) => (v === null ? null : v + shift - k * 1440);
+  return stops.map((s) => ({ stop_id: s.stop_id, arr_min: f(s.arr_min), dep_min: f(s.dep_min) }));
+}
 
-  const { id: _id, created_at: _c, updated_at: _u, ...rest } = trip;
-  void _id;
-  void _c;
-  void _u;
-  const ins = await supabase.from('trips').insert(rest).select('id').single();
-  if (ins.error) throw ins.error;
-  const newId = (ins.data as { id: string }).id;
-
-  const start = firstTime(stops);
-  if (stops.length > 0 && start !== null) {
-    const delta = newStartMin - start;
-    const shift = (m: number | null) => {
-      if (m === null) return null;
-      let v = m + delta;
-      while (v < 0) v += 1440;
-      return v;
-    };
-    const rows = stops.map((s) => ({
-      trip_id: newId,
-      seq: s.seq,
-      stop_id: s.stop_id,
-      arr_min: shift(s.arr_min),
-      dep_min: shift(s.dep_min),
-    }));
-    const r = await supabase.from('trip_stops').insert(rows);
-    if (r.error) {
-      // roll back the half-created copy
-      await supabase.from('trips').delete().eq('id', newId);
-      throw r.error;
-    }
+/**
+ * Copy a trip (and its stop timings) with every time shifted by `shiftMin`. Returns the new trip id.
+ *
+ * The copy is made server-side (POST /trips/:id/duplicate). That endpoint wraps each time into the
+ * day independently, which breaks trips that cross midnight after the shift (e.g. 23:10 → 02:20 would be
+ * stored as arriving before it departs). If the copy's times differ from the continuous shift, they are
+ * corrected with one atomic PUT; if that fails the copy is removed again.
+ */
+export async function duplicateTrip(tripId: string, shiftMin: number): Promise<string> {
+  const src = await api.get<TripDetail>(`/api/admin/trips/${tripId}`);
+  const copy = await api.post<Trip>(`/api/admin/trips/${tripId}/duplicate`, { shift_min: shiftMin });
+  const expected = shiftTimes(src.stops, shiftMin);
+  if (expected.length === 0) return copy.id;
+  try {
+    const got = await api.get<TripDetail>(`/api/admin/trips/${copy.id}`);
+    const same =
+      got.stops.length === expected.length &&
+      got.stops.every((s, i) => s.stop_id === expected[i]!.stop_id && s.arr_min === expected[i]!.arr_min && s.dep_min === expected[i]!.dep_min);
+    if (!same) await api.put<TripDetail>(`/api/admin/trips/${copy.id}/stops`, { rows: expected });
+  } catch (e) {
+    await api.del(`/api/admin/trips/${copy.id}`).catch(() => undefined);
+    throw e;
   }
-  return newId;
+  return copy.id;
 }

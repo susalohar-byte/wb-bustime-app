@@ -1,17 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import { api, qs } from '../lib/api';
 import { errorMessage } from '../lib/errors';
 import { formatDateTime } from '../lib/util';
-import type { Feedback, FeedbackKind, FeedbackStatus } from '../lib/types';
+import type { FeedbackKind, FeedbackRow, FeedbackStatus } from '../lib/types';
 import { Badge, Empty, ErrorBox, Loading, PageHeader, Pagination } from '../components/States';
 import { useConfirm } from '../components/Confirm';
 import { useToast } from '../components/Toast';
-
-interface FeedbackRow extends Feedback {
-  trip: { id: string; bus_name: string | null; route_id: string; route: { name: string } | null } | null;
-  stop: { id: string; name: string; district: string | null } | null;
-}
 
 const KIND_LABEL: Record<FeedbackKind, string> = {
   timing: 'Wrong timing',
@@ -28,53 +23,56 @@ export function FeedbackPage() {
   const [status, setStatus] = useState<FeedbackStatus | 'all'>('new');
   const [kind, setKind] = useState<FeedbackKind | 'all'>('all');
   const [page, setPage] = useState(0);
-  const [rows, setRows] = useState<FeedbackRow[] | null>(null);
-  const [total, setTotal] = useState(0);
+  // All reports for the selected status (server returns the newest 500); kind filter + pagination happen here.
+  const [all, setAll] = useState<FeedbackRow[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setError(null);
-    let q = supabase
-      .from('feedback')
-      .select('*, trip:trips(id, bus_name, route_id, route:routes(name)), stop:stops(id, name, district)', { count: 'exact' })
-      .order('created_at', { ascending: false })
-      .range(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE - 1);
-    if (status !== 'all') q = q.eq('status', status);
-    if (kind !== 'all') q = q.eq('kind', kind);
-    const { data, count, error: err } = await q;
-    if (err) {
+    try {
+      setAll(await api.get<FeedbackRow[]>(`/api/admin/feedback${qs({ status: status === 'all' ? '' : status })}`));
+    } catch (err) {
       setError(errorMessage(err));
-      setRows([]);
-      return;
+      setAll([]);
     }
-    setRows((data ?? []) as unknown as FeedbackRow[]);
-    setTotal(count ?? 0);
-  }, [status, kind, page]);
+  }, [status]);
+
+  const filtered = all === null ? null : all.filter((r) => kind === 'all' || r.kind === kind);
+  const rows = filtered === null ? null : filtered.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+  const total = filtered?.length ?? 0;
 
   useEffect(() => {
     void load();
   }, [load]);
   useEffect(() => setPage(0), [status, kind]);
 
-  const setRowStatus = async (r: FeedbackRow, s: FeedbackStatus) => {
-    const { error: err } = await supabase.from('feedback').update({ status: s }).eq('id', r.id);
-    if (err) return toast.error(errorMessage(err));
-    toast.success(`Marked as ${s}`);
-    if (status !== 'all' && status !== s) {
-      setRows((xs) => xs?.filter((x) => x.id !== r.id) ?? null);
-      setTotal((t) => Math.max(0, t - 1));
-    } else setRows((xs) => xs?.map((x) => (x.id === r.id ? { ...x, status: s } : x)) ?? null);
+  const setRowStatus = async (r: FeedbackRow, st: FeedbackStatus) => {
+    try {
+      await api.patch(`/api/admin/feedback/${r.id}`, { status: st });
+    } catch (err) {
+      return toast.error(errorMessage(err));
+    }
+    toast.success(`Marked as ${st}`);
+    if (status !== 'all' && status !== st) setAll((xs) => xs?.filter((x) => x.id !== r.id) ?? null);
+    else setAll((xs) => xs?.map((x) => (x.id === r.id ? { ...x, status: st } : x)) ?? null);
   };
 
   const remove = async (r: FeedbackRow) => {
     const ok = await confirm({ title: 'Delete feedback?', message: 'Permanently delete this report?' });
     if (!ok) return;
-    const { error: err } = await supabase.from('feedback').delete().eq('id', r.id);
-    if (err) return toast.error(errorMessage(err));
+    try {
+      await api.del(`/api/admin/feedback/${r.id}`);
+    } catch (err) {
+      return toast.error(errorMessage(err));
+    }
     toast.success('Feedback deleted');
-    setRows((xs) => xs?.filter((x) => x.id !== r.id) ?? null);
-    setTotal((t) => Math.max(0, t - 1));
+    setAll((xs) => xs?.filter((x) => x.id !== r.id) ?? null);
   };
+
+  // Keep the page in range after rows are removed.
+  useEffect(() => {
+    if (page > 0 && page * PAGE_SIZE >= total) setPage(Math.max(0, Math.ceil(total / PAGE_SIZE) - 1));
+  }, [page, total]);
 
   return (
     <>
@@ -116,20 +114,19 @@ export function FeedbackPage() {
                 </div>
                 <p className="feedback-message">{r.message}</p>
                 <div className="feedback-links small">
-                  {r.trip && (
+                  {r.trip_id && r.trip_route_name !== null && (
                     <span>
                       Trip:{' '}
-                      <Link to={`/trips/${r.trip.id}`}>
-                        {r.trip.bus_name || 'Unnamed bus'}
-                        {r.trip.route ? ` — ${r.trip.route.name}` : ''}
+                      <Link to={`/trips/${r.trip_id}`}>
+                        {r.trip_bus_name || 'Unnamed bus'}
+                        {` — ${r.trip_route_name}`}
                       </Link>
                     </span>
                   )}
-                  {!r.trip && r.trip_id && <span className="muted">Trip: (deleted)</span>}
-                  {r.stop && (
+                  {r.trip_id && r.trip_route_name === null && <span className="muted">Trip: (deleted)</span>}
+                  {r.stop_name && (
                     <span>
-                      Stop: <strong>{r.stop.name}</strong>
-                      {r.stop.district ? ` (${r.stop.district})` : ''}
+                      Stop: <strong>{r.stop_name}</strong>
                     </span>
                   )}
                   {r.contact && (

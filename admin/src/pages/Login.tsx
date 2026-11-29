@@ -47,7 +47,7 @@ export function Login() {
           {busy && <Spinner small />} Sign in
         </button>
         <p className="muted small">
-          Create the user in Supabase Dashboard → Authentication → Users, then add it to <code>public.admins</code>.
+          The admin account is set with the <code>ADMIN_EMAIL</code> / <code>ADMIN_PASSWORD</code> Worker secrets.
         </p>
       </form>
     </div>

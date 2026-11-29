@@ -37,13 +37,18 @@ export interface Route {
   updated_at?: string;
 }
 
-export interface RouteStop {
-  id?: string;
-  route_id: string;
-  stop_id: string;
-  seq: number;
-  offset_min: number;
-  distance_km: number | null;
+/** GET /api/admin/routes row. */
+export interface RouteRow extends Route {
+  stop_count: number;
+  trip_count: number;
+  first_stop: string | null;
+  last_stop: string | null;
+}
+
+/** GET /api/admin/routes/:id (also returned by PUT /:id/stops). */
+export interface RouteDetail {
+  route: Route;
+  stops: { seq: number; stop_id: string; offset_min: number; distance_km: number | null; stop: Stop }[];
 }
 
 export interface Trip {
@@ -63,12 +68,20 @@ export interface Trip {
   updated_at?: string;
 }
 
-export interface TripStop {
-  trip_id: string;
-  seq: number;
-  stop_id: string;
-  arr_min: number | null;
-  dep_min: number | null;
+/** GET /api/admin/trips row. */
+export interface TripRow extends Trip {
+  route_name: string;
+  stop_count: number;
+  first_min: number | null;
+  last_min: number | null;
+  origin_name: string | null;
+  destination_name: string | null;
+}
+
+/** GET /api/admin/trips/:id (also returned by PUT /:id/stops and POST /:id/generate). */
+export interface TripDetail {
+  trip: Trip & { route_name?: string };
+  stops: { seq: number; stop_id: string; arr_min: number | null; dep_min: number | null; stop: Stop }[];
 }
 
 export type FeedbackKind = 'timing' | 'missing_bus' | 'suggestion' | 'other';
@@ -83,6 +96,46 @@ export interface Feedback {
   contact: string | null;
   status: FeedbackStatus;
   created_at: string;
+}
+
+/** GET /api/admin/feedback row. */
+export interface FeedbackRow extends Feedback {
+  trip_bus_name: string | null;
+  trip_route_name: string | null;
+  stop_name: string | null;
+}
+
+/** GET /api/admin/stats */
+export interface Stats {
+  stops: number;
+  routes: number;
+  trips: number;
+  new_feedback: number;
+  data_version: number;
+}
+
+/** One row of POST /api/admin/import. */
+export interface ImportRow {
+  trip_key: string;
+  route_name: string;
+  bus_name: string | null;
+  bus_type: BusType;
+  operator: string | null;
+  direction: Direction;
+  days: number[];
+  stop_name: string;
+  stop_name_bn: string | null;
+  district: string | null;
+  time_min: number;
+}
+
+export interface ImportResult {
+  ok: boolean;
+  stops_created: number;
+  routes_created: number;
+  route_stop_lists_created: number;
+  trips_created: number;
+  trip_stops_created: number;
 }
 
 export interface AppConfig {

@@ -1,13 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
-import type { Session } from '@supabase/supabase-js';
-import { supabase } from '../lib/supabase';
+import { api, getToken, onUnauthorized, setToken } from '../lib/api';
 import { errorMessage } from '../lib/errors';
 
-type AuthStatus = 'loading' | 'signed_out' | 'checking' | 'not_admin' | 'admin' | 'error';
+type AuthStatus = 'loading' | 'signed_out' | 'admin' | 'error';
 
 interface AuthState {
   status: AuthStatus;
-  session: Session | null;
+  email: string | null;
   error: string | null;
   signIn: (email: string, password: string) => Promise<string | null>;
   signOut: () => Promise<void>;
@@ -17,59 +16,69 @@ interface AuthState {
 const AuthContext = createContext<AuthState | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<Session | null>(null);
-  const [status, setStatus] = useState<AuthStatus>('loading');
+  const [status, setStatus] = useState<AuthStatus>(() => (getToken() ? 'loading' : 'signed_out'));
+  const [email, setEmail] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [checkNonce, setCheckNonce] = useState(0);
 
+  // Any 401 from the API (expired / invalid token) logs the user out.
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      if (!data.session) setStatus('signed_out');
+    onUnauthorized(() => {
+      setEmail(null);
+      setStatus('signed_out');
     });
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => {
-      setSession(s);
-      if (!s) setStatus('signed_out');
-    });
-    return () => sub.subscription.unsubscribe();
+    return () => onUnauthorized(null);
   }, []);
 
-  const userId = session?.user.id ?? null;
-
+  // Validate a stored token on startup.
   useEffect(() => {
-    if (!userId) return;
+    if (!getToken()) {
+      setStatus('signed_out');
+      return;
+    }
     let cancelled = false;
-    setStatus('checking');
+    setStatus('loading');
     setError(null);
-    supabase.rpc('is_admin').then(({ data, error: err }) => {
-      if (cancelled) return;
-      if (err) {
-        setError(errorMessage(err));
+    api
+      .get<{ email: string }>('/api/admin/me')
+      .then((me) => {
+        if (cancelled) return;
+        setEmail(me.email);
+        setStatus('admin');
+      })
+      .catch((e: unknown) => {
+        if (cancelled) return;
+        if (!getToken()) return; // 401 handler already signed us out
+        setError(errorMessage(e));
         setStatus('error');
-      } else {
-        setStatus(data === true ? 'admin' : 'not_admin');
-      }
-    });
+      });
     return () => {
       cancelled = true;
     };
-  }, [userId, checkNonce]);
+  }, [checkNonce]);
 
-  const signIn = useCallback(async (email: string, password: string) => {
-    const { error: err } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    return err ? errorMessage(err) : null;
+  const signIn = useCallback(async (em: string, password: string) => {
+    try {
+      const res = await api.post<{ token: string; email: string }>('/api/admin/login', { email: em.trim(), password });
+      setToken(res.token);
+      setEmail(res.email);
+      setError(null);
+      setStatus('admin');
+      return null;
+    } catch (e) {
+      return errorMessage(e);
+    }
   }, []);
 
   const signOut = useCallback(async () => {
-    await supabase.auth.signOut();
+    setToken(null);
+    setEmail(null);
     setStatus('signed_out');
   }, []);
 
   const recheck = useCallback(() => setCheckNonce((n) => n + 1), []);
 
-  return (
-    <AuthContext.Provider value={{ status, session, error, signIn, signOut, recheck }}>{children}</AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={{ status, email, error, signIn, signOut, recheck }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth(): AuthState {
