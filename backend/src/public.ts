@@ -122,7 +122,7 @@ publicApi.get('/trips/:id', (c) =>
       db
         .prepare(
           `SELECT t.id, t.route_id, t.bus_name, t.bus_number, t.operator, t.bus_type, t.direction, t.days, t.fare,
-                  t.contact_phone, t.notes, r.name AS route_name, r.name_bn AS route_name_bn
+                  t.contact_phone, t.notes, t.source, r.name AS route_name, r.name_bn AS route_name_bn
            FROM trips t JOIN routes r ON r.id = t.route_id
            WHERE t.id = ?1 AND t.is_active = 1 AND r.is_active = 1`,
         )

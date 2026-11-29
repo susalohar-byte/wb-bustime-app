@@ -1,0 +1,70 @@
+trip_key,route_name,bus_name,bus_type,operator,direction,days,stop_name,stop_name_bn,district,time
+PRL-1,Purulia – Kolkata (via Bankura),SBSTC Jhumur Express,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,04:45
+PRL-1,Purulia – Kolkata (via Bankura),SBSTC Jhumur Express,govt,SBSTC,up,,Bankura,বাঁকুড়া,Bankura,
+PRL-1,Purulia – Kolkata (via Bankura),SBSTC Jhumur Express,govt,SBSTC,up,,Kolkata,কলকাতা,Kolkata,11:25
+PRL-2,Purulia – Malda,SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,05:00
+PRL-2,Purulia – Malda,SBSTC,govt,SBSTC,up,,Malda,মালদা,Malda,16:30
+PRL-3,Purulia – Bardhaman (via Sonamukhi),SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,05:15
+PRL-3,Purulia – Bardhaman (via Sonamukhi),SBSTC,govt,SBSTC,up,,Sonamukhi,সোনামুখী,Bankura,
+PRL-3,Purulia – Bardhaman (via Sonamukhi),SBSTC,govt,SBSTC,up,,Bardhaman,বর্ধমান,Purba Bardhaman,10:25
+PRL-4,Purulia – Berhampore (via Saltora),SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,05:15
+PRL-4,Purulia – Berhampore (via Saltora),SBSTC,govt,SBSTC,up,,Saltora,শালতোড়া,Bankura,
+PRL-4,Purulia – Berhampore (via Saltora),SBSTC,govt,SBSTC,up,,Berhampore,বহরমপুর,Murshidabad,15:00
+PRL-5,Purulia – Kolkata (via Arambagh),SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,05:50
+PRL-5,Purulia – Kolkata (via Arambagh),SBSTC,govt,SBSTC,up,,Arambagh,আরামবাগ,Hooghly,
+PRL-5,Purulia – Kolkata (via Arambagh),SBSTC,govt,SBSTC,up,,Kolkata,কলকাতা,Kolkata,14:45
+PRL-6,Purulia – Malda,SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,06:00
+PRL-6,Purulia – Malda,SBSTC,govt,SBSTC,up,,Malda,মালদা,Malda,17:00
+PRL-7,Purulia – Kolkata (via Asansol),SBSTC Tusu Express,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,06:10
+PRL-7,Purulia – Kolkata (via Asansol),SBSTC Tusu Express,govt,SBSTC,up,,Asansol,আসানসোল,Paschim Bardhaman,
+PRL-7,Purulia – Kolkata (via Asansol),SBSTC Tusu Express,govt,SBSTC,up,,Kolkata,কলকাতা,Kolkata,12:45
+PRL-8,"Purulia – Kolkata (via Joyrambati, Arambagh)",SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,06:15
+PRL-8,"Purulia – Kolkata (via Joyrambati, Arambagh)",SBSTC,govt,SBSTC,up,,Joyrambati,জয়রামবাটী,Bankura,
+PRL-8,"Purulia – Kolkata (via Joyrambati, Arambagh)",SBSTC,govt,SBSTC,up,,Arambagh,আরামবাগ,Hooghly,
+PRL-8,"Purulia – Kolkata (via Joyrambati, Arambagh)",SBSTC,govt,SBSTC,up,,Kolkata,কলকাতা,Kolkata,15:15
+PRL-9,Purulia – Farakka,SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,06:30
+PRL-9,Purulia – Farakka,SBSTC,govt,SBSTC,up,,Farakka,ফারাক্কা,Murshidabad,16:45
+PRL-10,Purulia – Berhampore (via Bankura),SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,07:30
+PRL-10,Purulia – Berhampore (via Bankura),SBSTC,govt,SBSTC,up,,Bankura,বাঁকুড়া,Bankura,
+PRL-10,Purulia – Berhampore (via Bankura),SBSTC,govt,SBSTC,up,,Berhampore,বহরমপুর,Murshidabad,16:15
+PRL-11,Purulia – Malda,SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,08:00
+PRL-11,Purulia – Malda,SBSTC,govt,SBSTC,up,,Malda,মালদা,Malda,19:00
+PRL-12,Purulia – Krishnanagar,SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,08:30
+PRL-12,Purulia – Krishnanagar,SBSTC,govt,SBSTC,up,,Krishnanagar,কৃষ্ণনগর,Nadia,16:30
+PRL-13,Durgapur – Jamshedpur (Tatanagar) (via Purulia),SBSTC,govt,SBSTC,up,,Durgapur,দুর্গাপুর,Paschim Bardhaman,
+PRL-13,Durgapur – Jamshedpur (Tatanagar) (via Purulia),SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,08:40
+PRL-13,Durgapur – Jamshedpur (Tatanagar) (via Purulia),SBSTC,govt,SBSTC,up,,Jamshedpur (Tatanagar),জামশেদপুর (টাটানগর),Jharkhand,11:10
+PRL-14,Jamshedpur (Tatanagar) – Durgapur (via Purulia),SBSTC,govt,SBSTC,up,,Jamshedpur (Tatanagar),জামশেদপুর (টাটানগর),Jharkhand,
+PRL-14,Jamshedpur (Tatanagar) – Durgapur (via Purulia),SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,09:40
+PRL-14,Jamshedpur (Tatanagar) – Durgapur (via Purulia),SBSTC,govt,SBSTC,up,,Durgapur,দুর্গাপুর,Paschim Bardhaman,13:10
+PRL-15,Purulia – Farakka,SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,10:15
+PRL-15,Purulia – Farakka,SBSTC,govt,SBSTC,up,,Farakka,ফারাক্কা,Murshidabad,20:30
+PRL-16,Durgapur – Jamshedpur (Tatanagar) (via Purulia),SBSTC,govt,SBSTC,up,,Durgapur,দুর্গাপুর,Paschim Bardhaman,
+PRL-16,Durgapur – Jamshedpur (Tatanagar) (via Purulia),SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,10:40
+PRL-16,Durgapur – Jamshedpur (Tatanagar) (via Purulia),SBSTC,govt,SBSTC,up,,Jamshedpur (Tatanagar),জামশেদপুর (টাটানগর),Jharkhand,13:10
+PRL-17,Purulia – Durgapur (via Saltora),SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,10:50
+PRL-17,Purulia – Durgapur (via Saltora),SBSTC,govt,SBSTC,up,,Saltora,শালতোড়া,Bankura,
+PRL-17,Purulia – Durgapur (via Saltora),SBSTC,govt,SBSTC,up,,Durgapur,দুর্গাপুর,Paschim Bardhaman,15:50
+PRL-18,Purulia – Arambagh,SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,12:30
+PRL-18,Purulia – Arambagh,SBSTC,govt,SBSTC,up,,Arambagh,আরামবাগ,Hooghly,18:30
+PRL-19,Purulia – Bardhaman (via Sonamukhi),SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,13:10
+PRL-19,Purulia – Bardhaman (via Sonamukhi),SBSTC,govt,SBSTC,up,,Sonamukhi,সোনামুখী,Bankura,
+PRL-19,Purulia – Bardhaman (via Sonamukhi),SBSTC,govt,SBSTC,up,,Bardhaman,বর্ধমান,Purba Bardhaman,18:00
+PRL-20,Purulia – Medinipur,SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,13:20
+PRL-20,Purulia – Medinipur,SBSTC,govt,SBSTC,up,,Medinipur,মেদিনীপুর,Paschim Medinipur,19:30
+PRL-21,Purulia – Arambagh,SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,13:35
+PRL-21,Purulia – Arambagh,SBSTC,govt,SBSTC,up,,Arambagh,আরামবাগ,Hooghly,19:10
+PRL-22,Purulia – Kolkata (via Asansol),SBSTC Panchokot Express,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,13:45
+PRL-22,Purulia – Kolkata (via Asansol),SBSTC Panchokot Express,govt,SBSTC,up,,Asansol,আসানসোল,Paschim Bardhaman,
+PRL-22,Purulia – Kolkata (via Asansol),SBSTC Panchokot Express,govt,SBSTC,up,,Kolkata,কলকাতা,Kolkata,21:00
+PRL-23,Purulia – Arambagh,SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,14:30
+PRL-23,Purulia – Arambagh,SBSTC,govt,SBSTC,up,,Arambagh,আরামবাগ,Hooghly,20:00
+PRL-24,Jamshedpur (Tatanagar) – Durgapur (via Purulia),SBSTC,govt,SBSTC,up,,Jamshedpur (Tatanagar),জামশেদপুর (টাটানগর),Jharkhand,
+PRL-24,Jamshedpur (Tatanagar) – Durgapur (via Purulia),SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,15:00
+PRL-24,Jamshedpur (Tatanagar) – Durgapur (via Purulia),SBSTC,govt,SBSTC,up,,Durgapur,দুর্গাপুর,Paschim Bardhaman,18:30
+PRL-25,Durgapur – Jamshedpur (Tatanagar) (via Purulia),SBSTC,govt,SBSTC,up,,Durgapur,দুর্গাপুর,Paschim Bardhaman,
+PRL-25,Durgapur – Jamshedpur (Tatanagar) (via Purulia),SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,16:30
+PRL-25,Durgapur – Jamshedpur (Tatanagar) (via Purulia),SBSTC,govt,SBSTC,up,,Jamshedpur (Tatanagar),জামশেদপুর (টাটানগর),Jharkhand,19:00
+PRL-26,Jamshedpur (Tatanagar) – Durgapur (via Purulia),SBSTC,govt,SBSTC,up,,Jamshedpur (Tatanagar),জামশেদপুর (টাটানগর),Jharkhand,
+PRL-26,Jamshedpur (Tatanagar) – Durgapur (via Purulia),SBSTC,govt,SBSTC,up,,Purulia,পুরুলিয়া,Purulia,16:45
+PRL-26,Jamshedpur (Tatanagar) – Durgapur (via Purulia),SBSTC,govt,SBSTC,up,,Durgapur,দুর্গাপুর,Paschim Bardhaman,20:15
