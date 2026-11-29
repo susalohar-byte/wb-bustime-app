@@ -353,7 +353,12 @@ adminApi.post('/trips/:id/duplicate', async (c) => {
   const src = await tripDetail(db, id);
   const t = src.trip as Record<string, unknown>;
   const newId = uuid();
-  const norm = (v: unknown) => (v == null ? null : ((((Number(v) + shift) % 1440) + 1440) % 1440) + (Number(v) >= 1440 ? 1440 : 0));
+  // Shift every time by the same amount, then move the whole trip by whole days so
+  // the first stop lands in 0–1439. This keeps overnight trips in order.
+  const firstStop = src.stops[0];
+  const first = firstStop ? Number(firstStop.dep_min ?? firstStop.arr_min ?? 0) + shift : 0;
+  const dayFix = -Math.floor(first / 1440) * 1440;
+  const norm = (v: unknown) => (v == null ? null : Number(v) + shift + dayFix);
   await write(db, [
     insertStmt(db, 'trips', {
       id: newId, route_id: t.route_id, bus_name: t.bus_name, bus_number: t.bus_number, operator: t.operator,
@@ -393,7 +398,7 @@ adminApi.patch('/config', async (c) => {
 // ------------------------------------------------------------------ feedback
 adminApi.get('/feedback', async (c) => {
   const status = c.req.query('status');
-  const sql = `SELECT f.*, t.bus_name AS trip_bus_name, r.name AS trip_route_name, s.name AS stop_name
+  const sql = `SELECT f.*, t.bus_name AS trip_bus_name, r.name AS trip_route_name, s.name AS stop_name, s.district AS stop_district
     FROM feedback f
     LEFT JOIN trips t ON t.id = f.trip_id LEFT JOIN routes r ON r.id = t.route_id
     LEFT JOIN stops s ON s.id = f.stop_id

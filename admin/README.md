@@ -1,60 +1,62 @@
 # WB BusTime — Admin panel
 
-Web admin for the WB BusTime timetable database (Supabase). Built with Vite + React + TypeScript, `@supabase/supabase-js` v2 and `react-router-dom`. No UI kit, one stylesheet (`src/styles.css`).
+Web admin for the WB BusTime timetable database. Built with Vite + React + TypeScript and `react-router-dom`; it talks to the
+Cloudflare Worker REST API in `../backend` (`/api/admin/*`, D1 database) through a small typed client (`src/lib/api.ts`).
+No UI kit, one stylesheet (`src/styles.css`).
 
 ## Features
 
-- **Login** with Supabase email/password. Access is checked with the `is_admin()` RPC; non-admins get the SQL to grant access.
+- **Login** with the single admin account (email/password set as Worker secrets). `POST /api/admin/login` returns a token (valid 7 days) that is kept in `localStorage` and sent as `Authorization: Bearer …`. Any `401` signs you out and shows the login screen.
 - **Dashboard**: counts of stops, routes, trips and new feedback, the current `data_version`, and quick links.
 - **Stops**: search, filter and paginate; create, edit and delete. Shows a clear message when a stop can't be deleted because routes or trips still use it.
-- **Routes**: details, plus an ordered stop editor (searchable picker, create a stop inline, move up/down, offset minutes, km). Saving deletes and re-inserts `route_stops`, numbered 1..n.
+- **Routes**: details, plus an ordered stop editor (searchable picker, create a stop inline, move up/down, offset minutes, km). Saving replaces the whole list atomically (`PUT /api/admin/routes/:id/stops`).
 - **Trips** (per route): list sorted by first departure; create, edit, delete and enable/disable trips.
-  - **Auto-generate times** uses the `generate_trip_stops` RPC with a start time and Up/Down direction.
-  - **Per-stop time editor**: HH:MM arrival and departure, add, remove or reorder stops, shift all times, save.
-  - **Duplicate with new start time**.
-- **CSV import**: parse in the browser, validate each row, preview, then import with progress and a summary. A sample template can be downloaded.
-- **App settings** (`app_config` row 1): AdMob (including a "Use Google test IDs" button), announcement, forced/soft update, maintenance mode, links and share text. There is also a "Force data refresh" button that bumps `data_version`.
+  - **Auto-generate times** from the route offsets with a start time and Up/Down direction (`POST /api/admin/trips/:id/generate`).
+  - **Per-stop time editor**: HH:MM arrival and departure, add, remove or reorder stops, shift all times, save (atomic `PUT /api/admin/trips/:id/stops`).
+  - **Duplicate with new start time** (server-side copy, `POST /api/admin/trips/:id/duplicate`).
+- **CSV import**: parse in the browser, validate each row, preview, then import everything with one request (`POST /api/admin/import`). The server runs the whole import in **one transaction — all or nothing**. A sample template can be downloaded.
+- **App settings** (`app_config`): AdMob (including a "Use Google test IDs" button), announcement, forced/soft update, maintenance mode, links and share text. There is also a "Force data refresh" button that bumps `data_version`.
 - **Feedback**: filter by status and kind, see the linked trip and stop, mark seen/resolved/new, delete.
 
-## Setup
+## Configuration
 
-1. Run `supabase/schema.sql` (and optionally `supabase/seed.sql`) in the Supabase SQL Editor.
-2. Create your admin user (Dashboard → Authentication → Users → Add user), then grant admin rights:
-   ```sql
-   insert into public.admins (user_id, email)
-   select id, email from auth.users where email = 'you@example.com';
-   ```
-3. Configure env:
-   ```bash
-   cd admin
-   cp .env.example .env.local
-   # edit VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (Project Settings → API)
-   ```
-   If either variable is missing, the app shows a setup screen instead of crashing.
+Nothing is required. The API base URL comes from `VITE_API_URL` and defaults to same-origin (`''`), so the build served by the
+Worker simply calls `/api/...`. Set `VITE_API_URL` (see `.env.example`) only if you host the admin on a different origin than the API.
 
-The anon key is meant to be public. Every write is protected by RLS policies that require `public.is_admin()`.
+The admin credentials are Worker secrets, not admin settings: `ADMIN_EMAIL`, `ADMIN_PASSWORD` and `JWT_SECRET` (see `../backend`).
 
 ## Development
 
+Run the Worker and the admin side by side:
+
 ```bash
-npm install
-npm run dev        # http://localhost:5174
+# terminal 1 — API on http://localhost:8787 (local D1)
+cd backend && npm install && npm run dev
+
+# terminal 2 — admin on http://localhost:5174, /api is proxied to :8787 (vite.config.ts)
+cd admin && npm install && npm run dev
+```
+
+Other scripts:
+
+```bash
 npm run typecheck  # tsc --noEmit (strict)
 npm run build      # typecheck + production build into dist/
-npm run preview    # serve the built dist/ locally
+npm run preview    # serve the built dist/ locally (no /api proxy)
 ```
+
+`wrangler dev` also serves the last `admin/dist` build at `/`, so after `npm run build` you can use the admin at http://localhost:8787/.
 
 ## Deploy
 
-This is a static single-page app: build it to `dist/` and host it anywhere. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the host's environment variables. They are baked in at build time, so redeploy after changing them.
+The admin is deployed **together with the Worker**: the Worker serves `admin/dist` as static assets (with SPA fallback, so deep
+links like `/trips/…` work) next to the API on the same origin.
 
-**Vercel**: import the repo and set **Root Directory** = `admin`. Framework preset: Vite (build `npm run build`, output `dist`). `vercel.json` already rewrites every path to `/index.html`, so deep links like `/trips/…` work.
+```bash
+cd backend && npm run deploy   # builds admin/dist, then wrangler deploy
+```
 
-**Netlify**: base directory `admin`, build command `npm run build`, publish directory `admin/dist`. `public/_redirects` (`/* /index.html 200`) is copied into `dist/` and handles SPA routing.
-
-Other static hosts need an equivalent "fallback to index.html" rewrite.
-
-Also add your deployed URL under Supabase → Authentication → URL Configuration (Site URL / Redirect URLs).
+No separate static host, rewrites file or environment variables are needed.
 
 ## CSV import format
 
@@ -68,13 +70,14 @@ T1,Bankura – Medinipur,Maa Tara,ordinary,Private,up,0123456,Taldangra,তা�
 
 - `trip_key` groups rows into one trip. `time` is 24-hour `HH:MM`. A time earlier than the previous stop rolls over to the next day (overnight buses).
 - `days` takes the digits `0`–`6` (0 = Sunday); leave it blank for every day. `bus_type` is one of `ordinary, express, superfast, ac, govt, mini, night` (blank = ordinary). `direction` is `up` or `down` (blank = up).
-- Stops are matched by (name, district) ignoring case and created when missing. Routes are matched by name and created when missing.
+- Stops are matched by (name, district) ignoring case and created when missing; a stop with a blank district reuses an existing stop of the same name if there is exactly one. Routes are matched by name and created when missing.
 - If a route has no stops yet, its `route_stops` (with offsets) are built from the first `up` trip of that route in the file.
+- The import is one transaction: if anything fails, nothing is written, so you can fix the file and import again.
 - Each import creates new trips, so importing the same file twice creates duplicates.
 
 ## Notes
 
 - Times are stored as integer minutes after midnight (`>= 1440` = next day). The editors show `HH:MM` with a `+1d` tag for next-day times.
-- Saving route stops or trip timings deletes the old rows and inserts the new ones. These are two requests, not a transaction. If the insert fails, your edits stay on screen so you can fix them and save again.
+- Saving route stops or trip timings replaces the old rows in a single transaction on the server. If it fails, nothing changes and your edits stay on screen so you can fix them and save again.
 - Changing a route's stop list does not change timings of trips that already exist (`trip_stops` is self-contained). Regenerate or edit those trips if needed.
 - The AdMob **App ID** must also be set in the mobile app's `app.json` before building. The value stored here is for reference only.
