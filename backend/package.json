@@ -1,0 +1,23 @@
+{
+  "name": "wb-bustime-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "npm --prefix ../admin run build && wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "db:migrate:local": "wrangler d1 migrations apply wb-bustime --local",
+    "db:migrate:remote": "wrangler d1 migrations apply wb-bustime --remote",
+    "db:seed:local": "wrangler d1 execute wb-bustime --local --file=./seed.sql",
+    "db:seed:remote": "wrangler d1 execute wb-bustime --remote --file=./seed.sql",
+    "seed:generate": "node scripts/make-seed.mjs > seed.sql"
+  },
+  "dependencies": {
+    "hono": "^4.13.23"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.169.0"
+  }
+}

@@ -1,6 +1,6 @@
 import { demoRoutes, demoStops, demoTrips } from './demo-data';
+import { API_URL, isConfigured } from './server';
 import { getJSON, setJSON } from './storage';
-import { isConfigured, supabase } from './supabase';
 import {
   DEFAULT_CONFIG,
   type AppConfig,
@@ -8,7 +8,6 @@ import {
   type FeedbackInput,
   type RouteDetail,
   type RouteSummary,
-  type RouteTrip,
   type SearchResult,
   type Stop,
   type TripDetail,
@@ -23,26 +22,36 @@ export interface Fetched<T> {
 const CACHE = 'wbbt:cache:';
 const TIMEOUT_MS = 12000;
 
-function withTimeout<T>(p: PromiseLike<T>, ms = TIMEOUT_MS): Promise<T> {
-  return new Promise<T>((resolve, reject) => {
-    const id = setTimeout(() => reject(new Error('timeout')), ms);
-    Promise.resolve(p).then(
-      (v) => {
-        clearTimeout(id);
-        resolve(v);
-      },
-      (e) => {
-        clearTimeout(id);
-        reject(e);
-      },
-    );
-  });
+/** Current timetable version — appended to requests so the edge cache refreshes after admin edits. */
+let dataVersion = 0;
+
+async function request<T>(path: string, init?: RequestInit, timeoutMs = TIMEOUT_MS): Promise<T> {
+  const ctrl = new AbortController();
+  const id = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(API_URL + path, {
+      ...init,
+      signal: ctrl.signal,
+      headers: { Accept: 'application/json', ...(init?.body ? { 'Content-Type': 'application/json' } : {}) },
+    });
+    const body = (await res.json().catch(() => null)) as unknown;
+    if (!res.ok) {
+      const msg = body && typeof body === 'object' && 'error' in body ? String((body as { error: unknown }).error) : `HTTP ${res.status}`;
+      throw new Error(msg);
+    }
+    return body as T;
+  } finally {
+    clearTimeout(id);
+  }
 }
+
+const get = <T>(path: string, timeoutMs?: number) =>
+  request<T>(`${path}${path.includes('?') ? '&' : '?'}v=${dataVersion}`, undefined, timeoutMs);
 
 /** Network-first with offline fallback to the last good response. */
 async function networkFirst<T>(key: string, fetcher: () => Promise<T>): Promise<Fetched<T>> {
   try {
-    const data = await withTimeout(fetcher());
+    const data = await fetcher();
     void setJSON(CACHE + key, data);
     return { data, stale: false };
   } catch (err) {
@@ -52,26 +61,17 @@ async function networkFirst<T>(key: string, fetcher: () => Promise<T>): Promise<
   }
 }
 
-function sb() {
-  if (!supabase) throw new Error('Supabase not configured');
-  return supabase;
-}
-
-function check<T>(res: { data: T | null; error: { message: string } | null }): T {
-  if (res.error) throw new Error(res.error.message);
-  if (res.data == null) throw new Error('No data');
-  return res.data;
-}
-
-const STOP_COLS = 'id,name,name_bn,district,is_popular';
+const enc = encodeURIComponent;
 
 // ---------------------------------------------------------------- config
 export async function fetchConfig(): Promise<Fetched<AppConfig>> {
   if (!isConfigured) return { data: { ...DEFAULT_CONFIG, data_version: 1 }, stale: false };
-  return networkFirst('config', async () => {
-    const row = check(await sb().from('app_config').select('*').eq('id', 1).single());
-    return { ...DEFAULT_CONFIG, ...(row as unknown as Partial<AppConfig>) };
+  const res = await networkFirst('config', async () => {
+    const row = await request<Partial<AppConfig>>('/api/config');
+    return { ...DEFAULT_CONFIG, ...row };
   });
+  dataVersion = res.data.data_version;
+  return res;
 }
 
 // ---------------------------------------------------------------- stops / routes (versioned cache)
@@ -84,7 +84,7 @@ async function versioned<T>(key: string, version: number, fetcher: () => Promise
   const cached = await getJSON<Versioned<T>>(CACHE + key);
   if (cached && cached.v === version && version > 0) return { data: cached.data, stale: false };
   try {
-    const data = await withTimeout(fetcher(), 20000);
+    const data = await fetcher();
     void setJSON(CACHE + key, { v: version, data });
     return { data, stale: false };
   } catch (err) {
@@ -95,18 +95,7 @@ async function versioned<T>(key: string, version: number, fetcher: () => Promise
 
 export async function fetchStops(version: number): Promise<Fetched<Stop[]>> {
   if (!isConfigured) return { data: demoStops, stale: false };
-  return versioned('stops', version, async () => {
-    const all: Stop[] = [];
-    const page = 1000;
-    for (let from = 0; ; from += page) {
-      const rows = check(
-        await sb().from('stops').select(STOP_COLS).order('name').range(from, from + page - 1),
-      ) as Stop[];
-      all.push(...rows);
-      if (rows.length < page) break;
-    }
-    return all;
-  });
+  return versioned('stops', version, () => get<Stop[]>('/api/stops', 25000));
 }
 
 export async function fetchRoutes(version: number): Promise<Fetched<RouteSummary[]>> {
@@ -119,129 +108,43 @@ export async function fetchRoutes(version: number): Promise<Fetched<RouteSummary
       stale: false,
     };
   }
-  return versioned('routes', version, async () => {
-    const rows = check(
-      await sb()
-        .from('routes')
-        .select('id,code,name,name_bn,is_featured,route_stops(seq,stop_id)')
-        .eq('is_active', true)
-        .order('name'),
-    ) as {
-      id: string; code: string | null; name: string; name_bn: string | null; is_featured: boolean;
-      route_stops: { seq: number; stop_id: string }[];
-    }[];
-    return rows.map((r) => ({
-      id: r.id, code: r.code, name: r.name, name_bn: r.name_bn, is_featured: r.is_featured,
-      stop_ids: [...(r.route_stops ?? [])].sort((a, b) => a.seq - b.seq).map((s) => s.stop_id),
-    }));
-  });
+  return versioned('routes', version, () => get<RouteSummary[]>('/api/routes', 25000));
 }
 
-// ---------------------------------------------------------------- search
+// ---------------------------------------------------------------- search / departures / trip / route
 export async function searchTrips(fromId: string, toId: string): Promise<Fetched<SearchResult[]>> {
   if (!isConfigured) return { data: demoSearch(fromId, toId), stale: false };
-  return networkFirst(`search:${fromId}:${toId}`, async () => {
-    const rows = check(await sb().rpc('search_trips', { p_from: fromId, p_to: toId })) as SearchResult[];
-    return rows.map((r) => ({ ...r, fare: r.fare == null ? null : Number(r.fare) }));
-  });
+  return networkFirst(`search:${fromId}:${toId}`, () => get<SearchResult[]>(`/api/search?from=${enc(fromId)}&to=${enc(toId)}`));
 }
 
 export async function fetchDepartures(stopId: string): Promise<Fetched<Departure[]>> {
   if (!isConfigured) return { data: demoDepartures(stopId), stale: false };
-  return networkFirst(`dep:${stopId}`, async () => {
-    return check(await sb().rpc('stop_departures', { p_stop: stopId })) as Departure[];
-  });
+  return networkFirst(`dep:${stopId}`, () => get<Departure[]>(`/api/stops/${enc(stopId)}/departures`));
 }
 
-// ---------------------------------------------------------------- trip
 export async function fetchTrip(tripId: string): Promise<Fetched<TripDetail>> {
   if (!isConfigured) return { data: demoTrip(tripId), stale: false };
-  return networkFirst(`trip:${tripId}`, async () => {
-    const t = check(
-      await sb()
-        .from('trips')
-        .select(
-          `id,route_id,bus_name,bus_number,operator,bus_type,direction,days,fare,contact_phone,notes,
-           route:routes(name,name_bn),
-           trip_stops(seq,arr_min,dep_min,stop:stops(${STOP_COLS}))`,
-        )
-        .eq('id', tripId)
-        .single(),
-    ) as unknown as Omit<TripDetail, 'stops' | 'route_name' | 'route_name_bn'> & {
-      route: { name: string; name_bn: string | null } | null;
-      trip_stops: { seq: number; arr_min: number | null; dep_min: number | null; stop: Stop }[];
-    };
-    return {
-      id: t.id, route_id: t.route_id, bus_name: t.bus_name, bus_number: t.bus_number, operator: t.operator,
-      bus_type: t.bus_type, direction: t.direction, days: t.days ?? [], fare: t.fare == null ? null : Number(t.fare),
-      contact_phone: t.contact_phone, notes: t.notes,
-      route_name: t.route?.name ?? '', route_name_bn: t.route?.name_bn ?? null,
-      stops: [...(t.trip_stops ?? [])].filter((s) => s.stop).sort((a, b) => a.seq - b.seq),
-    };
-  });
+  return networkFirst(`trip:${tripId}`, () => get<TripDetail>(`/api/trips/${enc(tripId)}`));
 }
 
-// ---------------------------------------------------------------- route
 export async function fetchRoute(routeId: string): Promise<Fetched<RouteDetail>> {
   if (!isConfigured) return { data: demoRoute(routeId), stale: false };
-  return networkFirst(`route:${routeId}`, async () => {
-    const r = check(
-      await sb()
-        .from('routes')
-        .select(
-          `id,code,name,name_bn,description,
-           route_stops(seq,offset_min,distance_km,stop:stops(${STOP_COLS})),
-           trips(id,bus_name,bus_type,direction,days,is_active,trip_stops(seq,arr_min,dep_min,stop_id))`,
-        )
-        .eq('id', routeId)
-        .single(),
-    ) as unknown as {
-      id: string; code: string | null; name: string; name_bn: string | null; description: string | null;
-      route_stops: { seq: number; offset_min: number; distance_km: number | null; stop: Stop }[];
-      trips: {
-        id: string; bus_name: string | null; bus_type: RouteTrip['bus_type']; direction: 'up' | 'down';
-        days: number[]; is_active: boolean;
-        trip_stops: { seq: number; arr_min: number | null; dep_min: number | null; stop_id: string }[];
-      }[];
-    };
-    const trips: RouteTrip[] = (r.trips ?? [])
-      .filter((t) => t.is_active && t.trip_stops?.length)
-      .map((t) => {
-        const ts = [...t.trip_stops].sort((a, b) => a.seq - b.seq);
-        const first = ts[0];
-        const last = ts[ts.length - 1];
-        return {
-          id: t.id, bus_name: t.bus_name, bus_type: t.bus_type, direction: t.direction, days: t.days ?? [],
-          first_min: first.dep_min ?? first.arr_min ?? 0,
-          last_min: last.arr_min ?? last.dep_min ?? 0,
-          origin_id: first.stop_id, destination_id: last.stop_id,
-        };
-      })
-      .sort((a, b) => (a.first_min % 1440) - (b.first_min % 1440));
-    return {
-      id: r.id, code: r.code, name: r.name, name_bn: r.name_bn, description: r.description,
-      stops: [...(r.route_stops ?? [])]
-        .filter((s) => s.stop)
-        .sort((a, b) => a.seq - b.seq)
-        .map((s) => ({ stop: s.stop, offset_min: s.offset_min, distance_km: s.distance_km == null ? null : Number(s.distance_km) })),
-      trips,
-    };
-  });
+  return networkFirst(`route:${routeId}`, () => get<RouteDetail>(`/api/routes/${enc(routeId)}`));
 }
 
 // ---------------------------------------------------------------- feedback
 export async function sendFeedback(input: FeedbackInput): Promise<void> {
   if (!isConfigured) return;
-  const { error } = await withTimeout(
-    sb().from('feedback').insert({
+  await request('/api/feedback', {
+    method: 'POST',
+    body: JSON.stringify({
       kind: input.kind,
       trip_id: input.trip_id ?? null,
       stop_id: input.stop_id ?? null,
       message: input.message.trim().slice(0, 2000),
       contact: input.contact?.trim().slice(0, 200) || null,
     }),
-  );
-  if (error) throw new Error(error.message);
+  });
 }
 
 // ================================================================ demo implementations

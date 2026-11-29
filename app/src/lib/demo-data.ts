@@ -1,6 +1,6 @@
 /**
  * Built-in demo dataset, used only when EXPO_PUBLIC_SUPABASE_URL is not set.
- * Mirrors supabase/seed.sql so the app can be previewed without a backend.
+ * Mirrors backend/seed.sql so the app can be previewed without a backend.
  */
 import type { BusType, Stop } from './types';
 

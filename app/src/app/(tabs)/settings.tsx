@@ -11,7 +11,7 @@ import { Segmented } from '@/components/segmented';
 import { TAB_BAR_SPACE } from '@/components/tab-bar';
 import { TabHeader, TabRoot } from '@/components/tab-screen';
 import { Card, PressableScale, Txt, type IconName } from '@/components/ui';
-import { isConfigured } from '@/lib/supabase';
+import { isConfigured } from '@/lib/server';
 import { radius } from '@/lib/theme';
 import { useApp, type ThemeMode } from '@/state/app-state';
 
@@ -106,7 +106,7 @@ export default function SettingsTab() {
           </Txt>
           {!isConfigured ? (
             <Txt variant="caption" color={theme.warning} style={{ marginTop: 6, textAlign: 'center' }}>
-              Demo data mode — set EXPO_PUBLIC_SUPABASE_URL to connect the admin panel
+              Demo data mode — set EXPO_PUBLIC_API_URL to connect to your server
             </Txt>
           ) : null}
           <Txt variant="caption" faint style={{ marginTop: 6 }}>

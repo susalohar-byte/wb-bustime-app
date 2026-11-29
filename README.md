@@ -6,45 +6,74 @@
 | Folder | What it is |
 |---|---|
 | `app/` | মোবাইল অ্যাপ (Android + iOS): Expo SDK 58, React Native, AdMob |
-| `admin/` | অ্যাডমিন প্যানেল (ওয়েব): React + Vite |
-| `supabase/` | ডাটাবেস: `schema.sql` (টেবিল, সিকিউরিটি, ফাংশন) + `seed.sql` (নমুনা ডেটা) |
+| `backend/` | **Cloudflare Worker** (API) + **D1** ডাটাবেস। অ্যাডমিন প্যানেলও এখান থেকেই চলে |
+| `admin/` | অ্যাডমিন প্যানেল (ওয়েব): React + Vite। Worker-এর সাথে একসাথে ডিপ্লয় হয় |
 | `docs/privacy-policy.html` | Play Store-এর জন্য প্রাইভেসি পলিসি (নিজের তথ্য বসিয়ে হোস্ট করুন) |
 
 অ্যাডমিন প্যানেলে যা বদলাবেন (স্টপ, রুট, বাস, সময়, AdMob, ঘোষণা) তা অ্যাপে আপনা থেকেই আপডেট হয়ে যাবে। নতুন বিল্ড লাগবে না।
 
+```
+মোবাইল অ্যাপ ──► https://wb-bustime.<আপনার>.workers.dev/api/...   (Cloudflare Worker + D1)
+অ্যাডমিন     ──► https://wb-bustime.<আপনার>.workers.dev/           (একই Worker)
+```
+
 ---
 
-## ১. Supabase সেটআপ (ব্যাকএন্ড, ফ্রি)
+## ১. Cloudflare-এ ব্যাকএন্ড + অ্যাডমিন ডিপ্লয় (ফ্রি প্ল্যানেই চলে)
 
-1. https://supabase.com এ নতুন প্রজেক্ট খুলুন (Region: **Mumbai**)।
-2. **SQL Editor** খুলে `supabase/schema.sql` পুরোটা পেস্ট করে **Run** চাপুন।
-3. (ঐচ্ছিক) নমুনা ডেটার জন্য `supabase/seed.sql` রান করুন। পরে অ্যাডমিন থেকে মুছে দেবেন।
-4. **Authentication → Users → Add user**: নিজের ইমেল + পাসওয়ার্ড দিয়ে অ্যাডমিন ইউজার বানান।
-5. SQL Editor-এ এটা রান করুন (ইমেল বদলে):
-   ```sql
-   insert into public.admins (user_id, email)
-   select id, email from auth.users where email = 'you@example.com';
-   ```
-6. **Project Settings → API** থেকে `Project URL` আর `anon public` key কপি করুন।
-
-## ২. অ্যাডমিন প্যানেল
+কম্পিউটারে Node.js 20+ লাগবে। একবারই করতে হবে:
 
 ```bash
-cd admin
+cd backend
 ```
-```bash
-cp .env.example .env
-```
-`.env`-এ `VITE_SUPABASE_URL` আর `VITE_SUPABASE_ANON_KEY` বসান, তারপর:
 ```bash
 npm install
 ```
 ```bash
-npm run dev
+npm --prefix ../admin install
 ```
-লাইভ করতে: Vercel/Netlify-তে `admin` ফোল্ডার ডিপ্লয় করুন, আর বিল্ড করার **আগে** ওই দুটো env variable সেট করুন। বিস্তারিত `admin/README.md`-তে।
+```bash
+npx wrangler login
+```
+ডাটাবেস তৈরি করুন। যে `database_id` দেখাবে, সেটা `backend/wrangler.jsonc`-এ বসান:
+```bash
+npx wrangler d1 create wb-bustime
+```
+টেবিল তৈরি করুন:
+```bash
+npm run db:migrate:remote
+```
+(ঐচ্ছিক) নমুনা ডেটা দিতে চাইলে। পরে অ্যাডমিন থেকে মুছে দেবেন:
+```bash
+npm run db:seed:remote
+```
+অ্যাডমিন লগইন সেট করুন। প্রতিটা কমান্ড মান চাইবে, টাইপ করে Enter দিন:
+```bash
+npx wrangler secret put ADMIN_EMAIL
+```
+```bash
+npx wrangler secret put ADMIN_PASSWORD
+```
+`JWT_SECRET`-এ অন্তত ৩২ অক্ষরের এলোমেলো লেখা দিন:
+```bash
+npx wrangler secret put JWT_SECRET
+```
+ডিপ্লয় (অ্যাডমিন বিল্ড + Worker একসাথে):
+```bash
+npm run deploy
+```
+শেষে একটা URL দেখাবে, যেমন `https://wb-bustime.yourname.workers.dev`।
+- ব্রাউজারে ওই URL খুললে **অ্যাডমিন প্যানেল** আসবে। ADMIN_EMAIL / ADMIN_PASSWORD দিয়ে লগইন করুন।
+- এই URL-টাই মোবাইল অ্যাপের `EXPO_PUBLIC_API_URL`।
+- নিজের ডোমেইন চাইলে Cloudflare Dashboard → Workers → wb-bustime → Settings → Domains থেকে যোগ করুন।
 
-অ্যাডমিনে যা যা আছে: Dashboard, Stops, Routes (স্টপের ক্রম + মিনিট অফসেট), Trips (শুরুর সময় দিলে সব স্টপের সময় অটো তৈরি হয়, তারপর এডিট করা যায়), **CSV Bulk Import** (একসাথে হাজার হাজার বাস), **App Settings** (AdMob IDs, অ্যাড চালু/বন্ধ, কতবার পর পর interstitial, ঘোষণা, ফোর্স আপডেট, মেইনটেন্যান্স মোড), Feedback (ইউজারদের ভুল-সময়ের রিপোর্ট)।
+পরে কোড বদলালে শুধু `npm run deploy` চালালেই হবে।
+
+**লোকাল টেস্ট:** `backend/.dev.vars.example` কপি করে `backend/.dev.vars` বানান, তারপর `npm run db:migrate:local`, `npm run db:seed:local`, `npm run dev` চালান (http://localhost:8787)। অ্যাডমিন UI নিয়ে কাজ করতে চাইলে আরেকটা টার্মিনালে `cd admin && npm run dev` চালান।
+
+অ্যাডমিনে যা যা আছে: Dashboard, Stops, Routes (স্টপের ক্রম + মিনিট অফসেট), Trips (শুরুর সময় দিলে সব স্টপের সময় অটো তৈরি হয়, তারপর এডিট করা যায়), **CSV Bulk Import** (একসাথে হাজার হাজার বাস, all-or-nothing), **App Settings** (AdMob IDs, অ্যাড চালু/বন্ধ, কতবার পর পর interstitial, ঘোষণা, ফোর্স আপডেট, মেইনটেন্যান্স মোড), Feedback (ইউজারদের ভুল-সময়ের রিপোর্ট)।
+
+**খরচ ও স্কেল:** Cloudflare-এর ফ্রি প্ল্যানে দিনে ১ লাখ Worker request আর D1-এ দিনে ৫০ লাখ row read পাওয়া যায়। স্টপ, রুট আর খোঁজের ফলাফল Cloudflare-এর edge-এ cache হয়, আর অ্যাপ নিজেও ফোনে cache রাখে। তাই প্রথম দিকে ফ্রি প্ল্যানেই চলবে। দৈনিক ইউজার কয়েক হাজার ছাড়ালে Workers Paid প্ল্যানে ($5/মাস) চলে যাবেন।
 
 ## ৩. মোবাইল অ্যাপ
 
@@ -54,7 +83,7 @@ cd app
 ```bash
 cp .env.example .env
 ```
-`.env`-এ `EXPO_PUBLIC_SUPABASE_URL` আর `EXPO_PUBLIC_SUPABASE_ANON_KEY` বসান। `.env` না দিলে অ্যাপ বিল্ট-ইন ডেমো ডেটা দেখায়।
+`.env`-এ `EXPO_PUBLIC_API_URL=https://wb-bustime.yourname.workers.dev` বসান (ধাপ ১-এর URL)। `.env` না দিলে অ্যাপ বিল্ট-ইন ডেমো ডেটা দেখায়।
 ```bash
 npm install
 ```
@@ -64,10 +93,7 @@ npm install
 npx eas-cli@latest login
 ```
 ```bash
-npx eas-cli@latest env:create --name EXPO_PUBLIC_SUPABASE_URL --value https://YOUR.supabase.co --environment production --environment preview --visibility plaintext
-```
-```bash
-npx eas-cli@latest env:create --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value YOUR_ANON_KEY --environment production --environment preview --visibility plaintext
+npx eas-cli@latest env:create --name EXPO_PUBLIC_API_URL --value https://wb-bustime.yourname.workers.dev --environment production --environment preview --visibility plaintext
 ```
 ```bash
 npx eas-cli@latest build -p android --profile preview
@@ -112,4 +138,4 @@ npx eas-cli@latest build -p android --profile preview
 
 ## সময় কীভাবে সেভ হয়
 
-ডাটাবেসে সময় রাখা হয় "মাঝরাত থেকে কত মিনিট" হিসেবে (সকাল ৮:০৫ = 485)। 1440-এর বেশি মানে পরের দিন (নাইট বাস)। অ্যাডমিন প্যানেল HH:MM-এ দেখায়, তাই এটা নিয়ে ভাবতে হবে না।
+D1 ডাটাবেসে সময় রাখা হয় "মাঝরাত থেকে কত মিনিট" হিসেবে (সকাল ৮:০৫ = 485)। 1440-এর বেশি মানে পরের দিন (নাইট বাস)। অ্যাডমিন প্যানেল HH:MM-এ দেখায়, তাই এটা নিয়ে ভাবতে হবে না।
