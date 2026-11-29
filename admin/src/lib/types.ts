@@ -126,7 +126,7 @@ export interface ImportRow {
   stop_name: string;
   stop_name_bn: string | null;
   district: string | null;
-  time_min: number;
+  time_min: number | null;
 }
 
 export interface ImportResult {

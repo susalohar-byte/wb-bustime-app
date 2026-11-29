@@ -59,7 +59,7 @@ function rowsToMinutes(rows: TimeRow[]): { ok: true; values: { arr: number | nul
     const d = r.dep.trim() ? parseHHMM(r.dep) : null;
     if (r.arr.trim() && a === null) return { ok: false, error: `Row ${i + 1} (${r.stop.name}): invalid arrival “${r.arr}”. Use HH:MM.` };
     if (r.dep.trim() && d === null) return { ok: false, error: `Row ${i + 1} (${r.stop.name}): invalid departure “${r.dep}”. Use HH:MM.` };
-    if (a === null && d === null) return { ok: false, error: `Row ${i + 1} (${r.stop.name}): enter an arrival or a departure time.` };
+    // both blank = time not published for this stop (allowed)
     flat.push(a, d);
   }
   const rolled = rollOver(flat);

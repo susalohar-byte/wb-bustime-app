@@ -1,0 +1,1007 @@
+trip_key,route_name,bus_name,bus_type,operator,direction,days,stop_name,stop_name_bn,district,time
+NBSTC-1,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,05:00
+NBSTC-1,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-1,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-2,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,05:30
+NBSTC-2,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-2,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-3,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,05:40
+NBSTC-3,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-3,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-4,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,06:10
+NBSTC-4,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-4,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-5,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,06:20
+NBSTC-5,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-5,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-6,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,07:30
+NBSTC-6,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-6,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-7,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,08:00
+NBSTC-7,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-7,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-8,Cooch Behar – Siliguri (via Mathabhanga),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,08:20
+NBSTC-8,Cooch Behar – Siliguri (via Mathabhanga),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,
+NBSTC-8,Cooch Behar – Siliguri (via Mathabhanga),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-9,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,08:50
+NBSTC-9,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-9,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-10,Cooch Behar – Siliguri (via Mathabhanga),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,09:30
+NBSTC-10,Cooch Behar – Siliguri (via Mathabhanga),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,
+NBSTC-10,Cooch Behar – Siliguri (via Mathabhanga),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-11,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,10:15
+NBSTC-11,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-11,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-12,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,10:25
+NBSTC-12,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-12,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-13,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,10:40
+NBSTC-13,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-13,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-14,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,11:00
+NBSTC-14,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-14,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-15,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,11:20
+NBSTC-15,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-15,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-16,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,11:40
+NBSTC-16,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-16,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-17,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,12:00
+NBSTC-17,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-17,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-18,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,12:20
+NBSTC-18,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-18,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-19,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,12:30
+NBSTC-19,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-19,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-20,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,13:00
+NBSTC-20,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-20,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-21,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,14:00
+NBSTC-21,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-21,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-22,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,14:30
+NBSTC-22,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-22,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-23,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,15:00
+NBSTC-23,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-23,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-24,Cooch Behar – Siliguri (via Mathabhanga),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,15:15
+NBSTC-24,Cooch Behar – Siliguri (via Mathabhanga),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,
+NBSTC-24,Cooch Behar – Siliguri (via Mathabhanga),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-25,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,15:30
+NBSTC-25,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-25,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-26,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,16:00
+NBSTC-26,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-26,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-27,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,16:45
+NBSTC-27,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-27,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-28,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,17:15
+NBSTC-28,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-28,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-29,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,18:00
+NBSTC-29,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-29,Cooch Behar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-30,Cooch Behar – Beldanga (via Mathabhanga),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,05:15
+NBSTC-30,Cooch Behar – Beldanga (via Mathabhanga),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,
+NBSTC-30,Cooch Behar – Beldanga (via Mathabhanga),NBSTC,govt,NBSTC,up,,Beldanga,বেলডাঙা,Murshidabad,
+NBSTC-31,Cooch Behar – Balurghat (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,06:00
+NBSTC-31,Cooch Behar – Balurghat (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-31,Cooch Behar – Balurghat (via Falakata),NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-32,Cooch Behar – Krishnanagar (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,07:00
+NBSTC-32,Cooch Behar – Krishnanagar (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-32,Cooch Behar – Krishnanagar (via Falakata),NBSTC,govt,NBSTC,up,,Krishnanagar,কৃষ্ণনগর,Nadia,
+NBSTC-33,Cooch Behar – Gazole (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,07:40
+NBSTC-33,Cooch Behar – Gazole (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-33,Cooch Behar – Gazole (via Falakata),NBSTC,govt,NBSTC,up,,Gazole,গাজোল,Malda,
+NBSTC-34,Cooch Behar – Buniadpur (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,08:10
+NBSTC-34,Cooch Behar – Buniadpur (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-34,Cooch Behar – Buniadpur (via Falakata),NBSTC,govt,NBSTC,up,,Buniadpur,বুনিয়াদপুর,Dakshin Dinajpur,
+NBSTC-35,Cooch Behar – Kolkata (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,09:15
+NBSTC-35,Cooch Behar – Kolkata (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-35,Cooch Behar – Kolkata (via Falakata),NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-36,Cooch Behar – Kolkata (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,01:30
+NBSTC-36,Cooch Behar – Kolkata (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-36,Cooch Behar – Kolkata (via Falakata),NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-37,Cooch Behar – Haldibari (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,04:30
+NBSTC-37,Cooch Behar – Haldibari (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-37,Cooch Behar – Haldibari (via Falakata),NBSTC,govt,NBSTC,up,,Haldibari,হলদিবাড়ি,Cooch Behar,
+NBSTC-38,Cooch Behar – Berhampore (via Falakata),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,07:00
+NBSTC-38,Cooch Behar – Berhampore (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-38,Cooch Behar – Berhampore (via Falakata),NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,
+NBSTC-39,Tufanganj – Balurghat (via Cooch Behar),NBSTC,govt,NBSTC,up,,Tufanganj,তুফানগঞ্জ,Cooch Behar,06:15
+NBSTC-39,Tufanganj – Balurghat (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-39,Tufanganj – Balurghat (via Cooch Behar),NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-40,Tufanganj – Kaliaganj (via Alipurduar),NBSTC,govt,NBSTC,up,,Tufanganj,তুফানগঞ্জ,Cooch Behar,06:30
+NBSTC-40,Tufanganj – Kaliaganj (via Alipurduar),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,
+NBSTC-40,Tufanganj – Kaliaganj (via Alipurduar),NBSTC,govt,NBSTC,up,,Kaliaganj,কালিয়াগঞ্জ,Uttar Dinajpur,
+NBSTC-41,Tufanganj – Raiganj (via Cooch Behar),NBSTC,govt,NBSTC,up,,Tufanganj,তুফানগঞ্জ,Cooch Behar,08:30
+NBSTC-41,Tufanganj – Raiganj (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-41,Tufanganj – Raiganj (via Cooch Behar),NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-42,Tufanganj – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Tufanganj,তুফানগঞ্জ,Cooch Behar,05:00
+NBSTC-42,Tufanganj – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-42,Tufanganj – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-43,Tufanganj – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Tufanganj,তুফানগঞ্জ,Cooch Behar,07:15
+NBSTC-43,Tufanganj – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-43,Tufanganj – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-44,Tufanganj – Siliguri (via Alipurduar),NBSTC,govt,NBSTC,up,,Tufanganj,তুফানগঞ্জ,Cooch Behar,08:45
+NBSTC-44,Tufanganj – Siliguri (via Alipurduar),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,
+NBSTC-44,Tufanganj – Siliguri (via Alipurduar),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-45,Tufanganj – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Tufanganj,তুফানগঞ্জ,Cooch Behar,09:00
+NBSTC-45,Tufanganj – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-45,Tufanganj – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-46,Alipurduar – Kolkata (via Falakata),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,05:30
+NBSTC-46,Alipurduar – Kolkata (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-46,Alipurduar – Kolkata (via Falakata),NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-47,Alipurduar – Gangarampur (via Falakata),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,07:00
+NBSTC-47,Alipurduar – Gangarampur (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-47,Alipurduar – Gangarampur (via Falakata),NBSTC,govt,NBSTC,up,,Gangarampur,গঙ্গারামপুর,Dakshin Dinajpur,
+NBSTC-48,Alipurduar – Raiganj (via Falakata),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,09:10
+NBSTC-48,Alipurduar – Raiganj (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-48,Alipurduar – Raiganj (via Falakata),NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-49,Alipurduar – Bongaigaon (via Barobisha),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,05:00
+NBSTC-49,Alipurduar – Bongaigaon (via Barobisha),NBSTC,govt,NBSTC,up,,Barobisha,বারবিশা,Alipurduar,
+NBSTC-49,Alipurduar – Bongaigaon (via Barobisha),NBSTC,govt,NBSTC,up,,Bongaigaon,বঙ্গাইগাঁও,Assam,
+NBSTC-50,Alipurduar – Dhubri (via Tufanganj),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,05:15
+NBSTC-50,Alipurduar – Dhubri (via Tufanganj),NBSTC,govt,NBSTC,up,,Tufanganj,তুফানগঞ্জ,Cooch Behar,
+NBSTC-50,Alipurduar – Dhubri (via Tufanganj),NBSTC,govt,NBSTC,up,,Dhubri,ধুবড়ি,Assam,
+NBSTC-51,Alipurduar – Dhubri (via Tufanganj),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,13:30
+NBSTC-51,Alipurduar – Dhubri (via Tufanganj),NBSTC,govt,NBSTC,up,,Tufanganj,তুফানগঞ্জ,Cooch Behar,
+NBSTC-51,Alipurduar – Dhubri (via Tufanganj),NBSTC,govt,NBSTC,up,,Dhubri,ধুবড়ি,Assam,
+NBSTC-52,Alipurduar – Bagdogra (via Hasimara),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,06:15
+NBSTC-52,Alipurduar – Bagdogra (via Hasimara),NBSTC,govt,NBSTC,up,,Hasimara,হাসিমারা,Alipurduar,
+NBSTC-52,Alipurduar – Bagdogra (via Hasimara),NBSTC,govt,NBSTC,up,,Bagdogra,বাগডোগরা,Darjeeling,
+NBSTC-53,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,07:30
+NBSTC-53,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-53,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-54,Alipurduar – Siliguri (via Malbazar),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,07:40
+NBSTC-54,Alipurduar – Siliguri (via Malbazar),NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,
+NBSTC-54,Alipurduar – Siliguri (via Malbazar),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-55,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,05:00
+NBSTC-55,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-55,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-56,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,08:30
+NBSTC-56,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-56,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-57,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,09:40
+NBSTC-57,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-57,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-58,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,10:40
+NBSTC-58,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-58,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-59,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,12:00
+NBSTC-59,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-59,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-60,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,13:00
+NBSTC-60,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-60,Alipurduar – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-61,Mathabhanga – Farakka (via Siliguri),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,05:45
+NBSTC-61,Mathabhanga – Farakka (via Siliguri),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-61,Mathabhanga – Farakka (via Siliguri),NBSTC,govt,NBSTC,up,,Farakka,ফারাক্কা,Murshidabad,
+NBSTC-62,Mathabhanga – Gangarampur (via Siliguri),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,06:45
+NBSTC-62,Mathabhanga – Gangarampur (via Siliguri),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-62,Mathabhanga – Gangarampur (via Siliguri),NBSTC,govt,NBSTC,up,,Gangarampur,গঙ্গারামপুর,Dakshin Dinajpur,
+NBSTC-63,Mathabhanga – Harirampur (via Siliguri),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,08:00
+NBSTC-63,Mathabhanga – Harirampur (via Siliguri),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-63,Mathabhanga – Harirampur (via Siliguri),NBSTC,govt,NBSTC,up,,Harirampur,,Dakshin Dinajpur,
+NBSTC-64,Mathabhanga – Malda (via Siliguri),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,10:00
+NBSTC-64,Mathabhanga – Malda (via Siliguri),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-64,Mathabhanga – Malda (via Siliguri),NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-65,Mathabhanga – Islampur (via Cooch Behar),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,11:00
+NBSTC-65,Mathabhanga – Islampur (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-65,Mathabhanga – Islampur (via Cooch Behar),NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,
+NBSTC-66,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,05:15
+NBSTC-66,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-66,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-67,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,06:10
+NBSTC-67,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-67,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-68,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,06:30
+NBSTC-68,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-68,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-69,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,07:30
+NBSTC-69,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-69,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-70,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,09:00
+NBSTC-70,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-70,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-71,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,10:15
+NBSTC-71,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-71,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-72,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,06:00
+NBSTC-72,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-72,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-73,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,08:00
+NBSTC-73,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-73,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-74,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,09:00
+NBSTC-74,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-74,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-75,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,09:20
+NBSTC-75,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-75,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-76,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,09:45
+NBSTC-76,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-76,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-77,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,11:30
+NBSTC-77,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-77,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-78,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,13:00
+NBSTC-78,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-78,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-79,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,13:30
+NBSTC-79,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-79,Mathabhanga – Siliguri (via Cooch Behar),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-80,Mathabhanga – Siliguri (via Sitai),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,08:00
+NBSTC-80,Mathabhanga – Siliguri (via Sitai),NBSTC,govt,NBSTC,up,,Sitai,সিতাই,Cooch Behar,
+NBSTC-80,Mathabhanga – Siliguri (via Sitai),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-81,Mathabhanga – Siliguri (via Sitai),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,12:00
+NBSTC-81,Mathabhanga – Siliguri (via Sitai),NBSTC,govt,NBSTC,up,,Sitai,সিতাই,Cooch Behar,
+NBSTC-81,Mathabhanga – Siliguri (via Sitai),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-82,Mathabhanga – Sitai (via Siliguri),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,08:30
+NBSTC-82,Mathabhanga – Sitai (via Siliguri),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-82,Mathabhanga – Sitai (via Siliguri),NBSTC,govt,NBSTC,up,,Sitai,সিতাই,Cooch Behar,
+NBSTC-83,Mathabhanga – Barobisha (via Alipurduar),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,07:30
+NBSTC-83,Mathabhanga – Barobisha (via Alipurduar),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,
+NBSTC-83,Mathabhanga – Barobisha (via Alipurduar),NBSTC,govt,NBSTC,up,,Barobisha,বারবিশা,Alipurduar,
+NBSTC-84,Mathabhanga – Barobisha (via Alipurduar),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,15:00
+NBSTC-84,Mathabhanga – Barobisha (via Alipurduar),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,
+NBSTC-84,Mathabhanga – Barobisha (via Alipurduar),NBSTC,govt,NBSTC,up,,Barobisha,বারবিশা,Alipurduar,
+NBSTC-85,Mathabhanga – Alipurduar (via Cooch Behar),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,09:00
+NBSTC-85,Mathabhanga – Alipurduar (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-85,Mathabhanga – Alipurduar (via Cooch Behar),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,
+NBSTC-86,Mathabhanga – Alipurduar (via Cooch Behar),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,14:15
+NBSTC-86,Mathabhanga – Alipurduar (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-86,Mathabhanga – Alipurduar (via Cooch Behar),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,
+NBSTC-87,Dinhata – Nalagola (via Falakata),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,04:30
+NBSTC-87,Dinhata – Nalagola (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-87,Dinhata – Nalagola (via Falakata),NBSTC,govt,NBSTC,up,,Nalagola,,,
+NBSTC-88,Dinhata – Tapan (via Falakata),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,05:00
+NBSTC-88,Dinhata – Tapan (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-88,Dinhata – Tapan (via Falakata),NBSTC,govt,NBSTC,up,,Tapan,তপন,Dakshin Dinajpur,
+NBSTC-89,Dinhata – Chanchal (via Falakata),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,05:30
+NBSTC-89,Dinhata – Chanchal (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-89,Dinhata – Chanchal (via Falakata),NBSTC,govt,NBSTC,up,,Chanchal,চাঁচল,Malda,
+NBSTC-90,Dinhata – Kaliaganj (via Falakata),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,06:00
+NBSTC-90,Dinhata – Kaliaganj (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-90,Dinhata – Kaliaganj (via Falakata),NBSTC,govt,NBSTC,up,,Kaliaganj,কালিয়াগঞ্জ,Uttar Dinajpur,
+NBSTC-91,Dinhata – Raiganj (via Falakata),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,07:30
+NBSTC-91,Dinhata – Raiganj (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-91,Dinhata – Raiganj (via Falakata),NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-92,Dinhata – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,06:30
+NBSTC-92,Dinhata – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-92,Dinhata – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-93,Dinhata – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,06:45
+NBSTC-93,Dinhata – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-93,Dinhata – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-94,Dinhata – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,07:15
+NBSTC-94,Dinhata – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-94,Dinhata – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-95,Dinhata – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,07:45
+NBSTC-95,Dinhata – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-95,Dinhata – Siliguri (via Falakata),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-96,Dinhata – Siliguri (via Mathabhanga),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,04:10
+NBSTC-96,Dinhata – Siliguri (via Mathabhanga),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,
+NBSTC-96,Dinhata – Siliguri (via Mathabhanga),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-97,Dinhata – Siliguri (via Mathabhanga),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,06:20
+NBSTC-97,Dinhata – Siliguri (via Mathabhanga),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,
+NBSTC-97,Dinhata – Siliguri (via Mathabhanga),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-98,Dinhata – Siliguri (via Mathabhanga),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,08:05
+NBSTC-98,Dinhata – Siliguri (via Mathabhanga),NBSTC,govt,NBSTC,up,,Mathabhanga,মাথাভাঙ্গা,Cooch Behar,
+NBSTC-98,Dinhata – Siliguri (via Mathabhanga),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-99,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,07:15
+NBSTC-99,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Dewanhat,দেওয়ানহাট,Cooch Behar,
+NBSTC-99,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-100,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,07:45
+NBSTC-100,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Dewanhat,দেওয়ানহাট,Cooch Behar,
+NBSTC-100,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-101,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,08:00
+NBSTC-101,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Dewanhat,দেওয়ানহাট,Cooch Behar,
+NBSTC-101,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-102,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,08:15
+NBSTC-102,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Dewanhat,দেওয়ানহাট,Cooch Behar,
+NBSTC-102,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-103,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,08:30
+NBSTC-103,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Dewanhat,দেওয়ানহাট,Cooch Behar,
+NBSTC-103,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-104,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,08:45
+NBSTC-104,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Dewanhat,দেওয়ানহাট,Cooch Behar,
+NBSTC-104,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-105,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,09:00
+NBSTC-105,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Dewanhat,দেওয়ানহাট,Cooch Behar,
+NBSTC-105,Dinhata – Cooch Behar (via Dewanhat),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-106,Dinhata – Alipurduar (via Cooch Behar),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,13:00
+NBSTC-106,Dinhata – Alipurduar (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-106,Dinhata – Alipurduar (via Cooch Behar),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,
+NBSTC-107,Dinhata – Alipurduar (via Cooch Behar),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,14:00
+NBSTC-107,Dinhata – Alipurduar (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-107,Dinhata – Alipurduar (via Cooch Behar),NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,
+NBSTC-108,Dinhata – Choudhuri Hat (via Cooch Behar),NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,09:00
+NBSTC-108,Dinhata – Choudhuri Hat (via Cooch Behar),NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-108,Dinhata – Choudhuri Hat (via Cooch Behar),NBSTC,govt,NBSTC,up,,Choudhuri Hat,,Cooch Behar,
+NBSTC-109,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,06:15
+NBSTC-109,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,
+NBSTC-110,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,06:30
+NBSTC-110,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,
+NBSTC-111,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,06:45
+NBSTC-111,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,
+NBSTC-112,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:00
+NBSTC-112,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,
+NBSTC-113,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:15
+NBSTC-113,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,
+NBSTC-114,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:30
+NBSTC-114,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,
+NBSTC-115,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:45
+NBSTC-115,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,
+NBSTC-116,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,08:00
+NBSTC-116,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,
+NBSTC-117,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,08:30
+NBSTC-117,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,
+NBSTC-118,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,09:00
+NBSTC-118,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,
+NBSTC-119,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,09:30
+NBSTC-119,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,
+NBSTC-120,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,10:00
+NBSTC-120,Siliguri – Jalpaiguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,
+NBSTC-121,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,05:30
+NBSTC-121,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-122,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,05:45
+NBSTC-122,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-123,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,06:30
+NBSTC-123,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-124,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,06:45
+NBSTC-124,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-125,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:00
+NBSTC-125,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-126,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:30
+NBSTC-126,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-127,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,08:05
+NBSTC-127,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-128,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,08:30
+NBSTC-128,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-129,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,09:30
+NBSTC-129,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-130,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,10:00
+NBSTC-130,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-131,Siliguri – Alipurduar,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,06:20
+NBSTC-131,Siliguri – Alipurduar,NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,
+NBSTC-132,Siliguri – Alipurduar,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:00
+NBSTC-132,Siliguri – Alipurduar,NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,
+NBSTC-133,Siliguri – Alipurduar,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,08:45
+NBSTC-133,Siliguri – Alipurduar,NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,
+NBSTC-134,Siliguri – Kharibari,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,06:00
+NBSTC-134,Siliguri – Kharibari,NBSTC,govt,NBSTC,up,,Kharibari,খড়িবাড়ি,Darjeeling,
+NBSTC-135,Siliguri – Islampur,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,06:15
+NBSTC-135,Siliguri – Islampur,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,
+NBSTC-136,Siliguri – Islampur,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,06:45
+NBSTC-136,Siliguri – Islampur,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,
+NBSTC-137,Siliguri – Islampur,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:30
+NBSTC-137,Siliguri – Islampur,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,
+NBSTC-138,Siliguri – Islampur,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:45
+NBSTC-138,Siliguri – Islampur,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,
+NBSTC-139,Siliguri – Islampur,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,08:15
+NBSTC-139,Siliguri – Islampur,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,
+NBSTC-140,Siliguri – Islampur,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,08:45
+NBSTC-140,Siliguri – Islampur,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,
+NBSTC-141,Siliguri – Islampur,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,09:15
+NBSTC-141,Siliguri – Islampur,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,
+NBSTC-142,Siliguri – Islampur,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,09:45
+NBSTC-142,Siliguri – Islampur,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,
+NBSTC-143,Siliguri – Islampur,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,10:15
+NBSTC-143,Siliguri – Islampur,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,
+NBSTC-144,Siliguri – Darjeeling,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,06:00
+NBSTC-144,Siliguri – Darjeeling,NBSTC,govt,NBSTC,up,,Darjeeling,দার্জিলিং,Darjeeling,
+NBSTC-145,Siliguri – Darjeeling,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,06:30
+NBSTC-145,Siliguri – Darjeeling,NBSTC,govt,NBSTC,up,,Darjeeling,দার্জিলিং,Darjeeling,
+NBSTC-146,Siliguri – Darjeeling,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:00
+NBSTC-146,Siliguri – Darjeeling,NBSTC,govt,NBSTC,up,,Darjeeling,দার্জিলিং,Darjeeling,
+NBSTC-147,Siliguri – Darjeeling,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:30
+NBSTC-147,Siliguri – Darjeeling,NBSTC,govt,NBSTC,up,,Darjeeling,দার্জিলিং,Darjeeling,
+NBSTC-148,Siliguri – Darjeeling,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,09:30
+NBSTC-148,Siliguri – Darjeeling,NBSTC,govt,NBSTC,up,,Darjeeling,দার্জিলিং,Darjeeling,
+NBSTC-149,Siliguri – Darjeeling,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,10:00
+NBSTC-149,Siliguri – Darjeeling,NBSTC,govt,NBSTC,up,,Darjeeling,দার্জিলিং,Darjeeling,
+NBSTC-150,Siliguri – Darjeeling,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,10:30
+NBSTC-150,Siliguri – Darjeeling,NBSTC,govt,NBSTC,up,,Darjeeling,দার্জিলিং,Darjeeling,
+NBSTC-151,Siliguri – Darjeeling,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,08:00
+NBSTC-151,Siliguri – Darjeeling,NBSTC,govt,NBSTC,up,,Darjeeling,দার্জিলিং,Darjeeling,
+NBSTC-152,Siliguri – Darjeeling,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,05:00
+NBSTC-152,Siliguri – Darjeeling,NBSTC,govt,NBSTC,up,,Darjeeling,দার্জিলিং,Darjeeling,
+NBSTC-153,Siliguri – Kalimpong,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,05:30
+NBSTC-153,Siliguri – Kalimpong,NBSTC,govt,NBSTC,up,,Kalimpong,কালিম্পং,Kalimpong,
+NBSTC-154,Siliguri – Kalimpong,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,06:30
+NBSTC-154,Siliguri – Kalimpong,NBSTC,govt,NBSTC,up,,Kalimpong,কালিম্পং,Kalimpong,
+NBSTC-155,Siliguri – Bijanbari,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,13:00
+NBSTC-155,Siliguri – Bijanbari,NBSTC,govt,NBSTC,up,,Bijanbari,,,
+NBSTC-156,Siliguri – Belgachi,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,05:30
+NBSTC-156,Siliguri – Belgachi,NBSTC,govt,NBSTC,up,,Belgachi,,,
+NBSTC-157,Siliguri – Panighata,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,05:30
+NBSTC-157,Siliguri – Panighata,NBSTC,govt,NBSTC,up,,Panighata,,,
+NBSTC-158,Siliguri – Sukna,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,08:15
+NBSTC-158,Siliguri – Sukna,NBSTC,govt,NBSTC,up,,Sukna,শুকনা,Darjeeling,
+NBSTC-159,Siliguri – Bagdogra Airport,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:30
+NBSTC-159,Siliguri – Bagdogra Airport,NBSTC,govt,NBSTC,up,,Bagdogra Airport,বাগডোগরা বিমানবন্দর,Darjeeling,
+NBSTC-160,Siliguri – Pahargumia,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:30
+NBSTC-160,Siliguri – Pahargumia,NBSTC,govt,NBSTC,up,,Pahargumia,,,
+NBSTC-173,Siliguri – Naxalbari,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:00
+NBSTC-173,Siliguri – Naxalbari,NBSTC,govt,NBSTC,up,,Naxalbari,নকশালবাড়ি,Darjeeling,
+NBSTC-174,New Jalpaiguri (NJP) – Suriyapark,NBSTC,govt,NBSTC,up,,New Jalpaiguri (NJP),নিউ জলপাইগুড়ি,Jalpaiguri,08:00
+NBSTC-174,New Jalpaiguri (NJP) – Suriyapark,NBSTC,govt,NBSTC,up,,Suriyapark,,,
+NBSTC-183,Siliguri – Mirik,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:00
+NBSTC-183,Siliguri – Mirik,NBSTC,govt,NBSTC,up,,Mirik,মিরিক,Darjeeling,
+NBSTC-184,Siliguri – Garubathan,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-184,Siliguri – Garubathan,NBSTC,govt,NBSTC,up,,Garubathan,গরুবাথান,Kalimpong,
+NBSTC-185,Siliguri – Bindu,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,06:30
+NBSTC-185,Siliguri – Bindu,NBSTC,govt,NBSTC,up,,Bindu,,,
+NBSTC-186,Siliguri – Bindu,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,13:00
+NBSTC-186,Siliguri – Bindu,NBSTC,govt,NBSTC,up,,Bindu,,,
+NBSTC-187,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,14:30
+NBSTC-187,Siliguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-188,Siliguri – Cooch Behar,NBSTC,ac,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:00
+NBSTC-188,Siliguri – Cooch Behar,NBSTC,ac,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-189,Siliguri – Farakka,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:45
+NBSTC-189,Siliguri – Farakka,NBSTC,govt,NBSTC,up,,Farakka,ফারাক্কা,Murshidabad,
+NBSTC-190,Siliguri – Farakka,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,08:30
+NBSTC-190,Siliguri – Farakka,NBSTC,govt,NBSTC,up,,Farakka,ফারাক্কা,Murshidabad,
+NBSTC-191,Siliguri – Gangtok,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,05:30
+NBSTC-191,Siliguri – Gangtok,NBSTC,govt,NBSTC,up,,Gangtok,গ্যাংটক,Sikkim,
+NBSTC-192,Siliguri – Gangtok,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,08:15
+NBSTC-192,Siliguri – Gangtok,NBSTC,govt,NBSTC,up,,Gangtok,গ্যাংটক,Sikkim,
+NBSTC-193,Siliguri – Hili,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,06:00
+NBSTC-193,Siliguri – Hili,NBSTC,govt,NBSTC,up,,Hili,হিলি,Dakshin Dinajpur,
+NBSTC-194,Siliguri – Kaliaganj,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,15:00
+NBSTC-194,Siliguri – Kaliaganj,NBSTC,govt,NBSTC,up,,Kaliaganj,কালিয়াগঞ্জ,Uttar Dinajpur,
+NBSTC-195,Siliguri – Mekhliganj,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,15:30
+NBSTC-195,Siliguri – Mekhliganj,NBSTC,govt,NBSTC,up,,Mekhliganj,মেখলিগঞ্জ,Cooch Behar,
+NBSTC-196,Siliguri – Delo,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,05:30
+NBSTC-196,Siliguri – Delo,NBSTC,govt,NBSTC,up,,Delo,,Kalimpong,
+NBSTC-197,Siliguri – Kolkata,NBSTC,express,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,05:30
+NBSTC-197,Siliguri – Kolkata,NBSTC,express,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-198,Siliguri – Kolkata,NBSTC,ac,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,18:30
+NBSTC-198,Siliguri – Kolkata,NBSTC,ac,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-199,Siliguri – Krishnanagar,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,04:15
+NBSTC-199,Siliguri – Krishnanagar,NBSTC,govt,NBSTC,up,,Krishnanagar,কৃষ্ণনগর,Nadia,
+NBSTC-200,Siliguri – Krishnanagar,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,05:00
+NBSTC-200,Siliguri – Krishnanagar,NBSTC,govt,NBSTC,up,,Krishnanagar,কৃষ্ণনগর,Nadia,
+NBSTC-201,Siliguri – Krishnanagar,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,05:30
+NBSTC-201,Siliguri – Krishnanagar,NBSTC,govt,NBSTC,up,,Krishnanagar,কৃষ্ণনগর,Nadia,
+NBSTC-202,Siliguri – Omarpur,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,05:45
+NBSTC-202,Siliguri – Omarpur,NBSTC,govt,NBSTC,up,,Omarpur,,Murshidabad,
+NBSTC-203,Siliguri – Omarpur,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:00
+NBSTC-203,Siliguri – Omarpur,NBSTC,govt,NBSTC,up,,Omarpur,,Murshidabad,
+NBSTC-204,Siliguri – Omarpur,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:45
+NBSTC-204,Siliguri – Omarpur,NBSTC,govt,NBSTC,up,,Omarpur,,Murshidabad,
+NBSTC-205,Siliguri – Raghunathganj,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:30
+NBSTC-205,Siliguri – Raghunathganj,NBSTC,govt,NBSTC,up,,Raghunathganj,রঘুনাথগঞ্জ,Murshidabad,
+NBSTC-206,Siliguri – Raiganj,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,06:30
+NBSTC-206,Siliguri – Raiganj,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-207,Siliguri – Raiganj,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-207,Siliguri – Raiganj,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-208,Siliguri – Ranchi,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,11:00
+NBSTC-208,Siliguri – Ranchi,NBSTC,govt,NBSTC,up,,Ranchi,রাঁচি,Jharkhand,
+NBSTC-209,Siliguri – Sitai,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,12:00
+NBSTC-209,Siliguri – Sitai,NBSTC,govt,NBSTC,up,,Sitai,সিতাই,Cooch Behar,
+NBSTC-210,Siliguri – Sitai,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,05:00
+NBSTC-210,Siliguri – Sitai,NBSTC,govt,NBSTC,up,,Sitai,সিতাই,Cooch Behar,
+NBSTC-211,Siliguri – Sitai,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,06:00
+NBSTC-211,Siliguri – Sitai,NBSTC,govt,NBSTC,up,,Sitai,সিতাই,Cooch Behar,
+NBSTC-212,Siliguri – Sitai,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,07:50
+NBSTC-212,Siliguri – Sitai,NBSTC,govt,NBSTC,up,,Sitai,সিতাই,Cooch Behar,
+NBSTC-213,Siliguri – Dinhata,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,05:20
+NBSTC-213,Siliguri – Dinhata,NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,
+NBSTC-214,Siliguri – Dinhata,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,05:45
+NBSTC-214,Siliguri – Dinhata,NBSTC,govt,NBSTC,up,,Dinhata,দিনহাটা,Cooch Behar,
+NBSTC-215,Siliguri – Jiaganj,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,06:30
+NBSTC-215,Siliguri – Jiaganj,NBSTC,govt,NBSTC,up,,Jiaganj,জিয়াগঞ্জ,Murshidabad,
+NBSTC-216,Siliguri – Beldanga,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,05:30
+NBSTC-216,Siliguri – Beldanga,NBSTC,govt,NBSTC,up,,Beldanga,বেলডাঙা,Murshidabad,
+NBSTC-217,Siliguri – Beldanga,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,06:00
+NBSTC-217,Siliguri – Beldanga,NBSTC,govt,NBSTC,up,,Beldanga,বেলডাঙা,Murshidabad,
+NBSTC-218,Siliguri – Beldanga,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,05:30
+NBSTC-218,Siliguri – Beldanga,NBSTC,govt,NBSTC,up,,Beldanga,বেলডাঙা,Murshidabad,
+NBSTC-219,Siliguri – Sagardighi,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,06:15
+NBSTC-219,Siliguri – Sagardighi,NBSTC,govt,NBSTC,up,,Sagardighi,সাগরদিঘি,Murshidabad,
+NBSTC-220,Siliguri – Tarapith,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,05:15
+NBSTC-220,Siliguri – Tarapith,NBSTC,govt,NBSTC,up,,Tarapith,তারাপীঠ,Birbhum,
+NBSTC-221,Siliguri – Harishchandrapur,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,08:30
+NBSTC-221,Siliguri – Harishchandrapur,NBSTC,govt,NBSTC,up,,Harishchandrapur,হরিশ্চন্দ্রপুর,Malda,
+NBSTC-222,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,07:00
+NBSTC-222,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-223,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,07:15
+NBSTC-223,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-224,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,07:30
+NBSTC-224,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-225,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,07:45
+NBSTC-225,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-226,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,08:00
+NBSTC-226,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-227,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,08:15
+NBSTC-227,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-228,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,08:30
+NBSTC-228,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-229,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,08:45
+NBSTC-229,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-230,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,09:10
+NBSTC-230,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-231,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,09:40
+NBSTC-231,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-232,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,10:10
+NBSTC-232,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-233,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,10:40
+NBSTC-233,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-234,Jalpaiguri – Malbazar,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,07:00
+NBSTC-234,Jalpaiguri – Malbazar,NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,
+NBSTC-235,Jalpaiguri – Malbazar,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,07:30
+NBSTC-235,Jalpaiguri – Malbazar,NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,
+NBSTC-236,Jalpaiguri – Malbazar,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,08:00
+NBSTC-236,Jalpaiguri – Malbazar,NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,
+NBSTC-237,Jalpaiguri – Malbazar,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,08:20
+NBSTC-237,Jalpaiguri – Malbazar,NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,
+NBSTC-238,Jalpaiguri – Malbazar,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,08:40
+NBSTC-238,Jalpaiguri – Malbazar,NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,
+NBSTC-239,Jalpaiguri – Malbazar,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,09:00
+NBSTC-239,Jalpaiguri – Malbazar,NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,
+NBSTC-240,Jalpaiguri – Malbazar,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,09:15
+NBSTC-240,Jalpaiguri – Malbazar,NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,
+NBSTC-241,Jalpaiguri – Dewanganj,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,
+NBSTC-241,Jalpaiguri – Dewanganj,NBSTC,govt,NBSTC,up,,Dewanganj,,,
+NBSTC-242,Jalpaiguri – Haldibari,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,07:00
+NBSTC-242,Jalpaiguri – Haldibari,NBSTC,govt,NBSTC,up,,Haldibari,হলদিবাড়ি,Cooch Behar,
+NBSTC-243,Jalpaiguri – Haldibari,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,08:00
+NBSTC-243,Jalpaiguri – Haldibari,NBSTC,govt,NBSTC,up,,Haldibari,হলদিবাড়ি,Cooch Behar,
+NBSTC-244,Jalpaiguri – Haldibari,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,08:30
+NBSTC-244,Jalpaiguri – Haldibari,NBSTC,govt,NBSTC,up,,Haldibari,হলদিবাড়ি,Cooch Behar,
+NBSTC-245,Jalpaiguri – Haldibari,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,09:00
+NBSTC-245,Jalpaiguri – Haldibari,NBSTC,govt,NBSTC,up,,Haldibari,হলদিবাড়ি,Cooch Behar,
+NBSTC-246,Jalpaiguri – Haldibari,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,09:15
+NBSTC-246,Jalpaiguri – Haldibari,NBSTC,govt,NBSTC,up,,Haldibari,হলদিবাড়ি,Cooch Behar,
+NBSTC-247,Jalpaiguri – Haldibari,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,07:30
+NBSTC-247,Jalpaiguri – Haldibari,NBSTC,govt,NBSTC,up,,Haldibari,হলদিবাড়ি,Cooch Behar,
+NBSTC-248,Jalpaiguri – Satkura,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,08:00
+NBSTC-248,Jalpaiguri – Satkura,NBSTC,govt,NBSTC,up,,Satkura,,,
+NBSTC-249,Jalpaiguri – Chaulhati,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,06:30
+NBSTC-249,Jalpaiguri – Chaulhati,NBSTC,govt,NBSTC,up,,Chaulhati,,,
+NBSTC-250,Jalpaiguri – Chaulhati,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,07:30
+NBSTC-250,Jalpaiguri – Chaulhati,NBSTC,govt,NBSTC,up,,Chaulhati,,,
+NBSTC-251,Jalpaiguri – Tapan,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,07:00
+NBSTC-251,Jalpaiguri – Tapan,NBSTC,govt,NBSTC,up,,Tapan,তপন,Dakshin Dinajpur,
+NBSTC-252,Jalpaiguri – Kardaha,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,07:50
+NBSTC-252,Jalpaiguri – Kardaha,NBSTC,govt,NBSTC,up,,Kardaha,,,
+NBSTC-253,Jalpaiguri – Balurghat,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,08:30
+NBSTC-253,Jalpaiguri – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-254,Jalpaiguri – Malda,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,07:10
+NBSTC-254,Jalpaiguri – Malda,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-255,Jalpaiguri – Malda,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,08:30
+NBSTC-255,Jalpaiguri – Malda,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-256,Jalpaiguri – Farakka,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,06:00
+NBSTC-256,Jalpaiguri – Farakka,NBSTC,govt,NBSTC,up,,Farakka,ফারাক্কা,Murshidabad,
+NBSTC-257,Jalpaiguri – Gangarampur,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,06:00
+NBSTC-257,Jalpaiguri – Gangarampur,NBSTC,govt,NBSTC,up,,Gangarampur,গঙ্গারামপুর,Dakshin Dinajpur,
+NBSTC-258,Jalpaiguri – Berhampore,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,05:00
+NBSTC-258,Jalpaiguri – Berhampore,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,
+NBSTC-259,Jalpaiguri – Jorai,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,07:00
+NBSTC-259,Jalpaiguri – Jorai,NBSTC,govt,NBSTC,up,,Jorai,,,
+NBSTC-260,Jalpaiguri – Odlabari,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,07:00
+NBSTC-260,Jalpaiguri – Odlabari,NBSTC,govt,NBSTC,up,,Odlabari,ওদলাবাড়ি,Jalpaiguri,
+NBSTC-261,Jalpaiguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,07:55
+NBSTC-261,Jalpaiguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-262,Jalpaiguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,09:20
+NBSTC-262,Jalpaiguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-263,Jalpaiguri – Dhumpara,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,08:15
+NBSTC-263,Jalpaiguri – Dhumpara,NBSTC,govt,NBSTC,up,,Dhumpara,,,
+NBSTC-264,Jalpaiguri – Birpara,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,08:30
+NBSTC-264,Jalpaiguri – Birpara,NBSTC,govt,NBSTC,up,,Birpara,বীরপাড়া,Alipurduar,
+NBSTC-265,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,06:00
+NBSTC-265,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-266,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,06:30
+NBSTC-266,Jalpaiguri – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-267,Malbazar – Balurghat,NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,06:30
+NBSTC-267,Malbazar – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-268,Malbazar – Malda,NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,06:00
+NBSTC-268,Malbazar – Malda,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-269,Malbazar – Islampur,NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,06:50
+NBSTC-269,Malbazar – Islampur,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,
+NBSTC-270,Malbazar – Jorai,NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,06:50
+NBSTC-270,Malbazar – Jorai,NBSTC,govt,NBSTC,up,,Jorai,,,
+NBSTC-271,Malbazar – North Bengal Medical College,NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,07:40
+NBSTC-271,Malbazar – North Bengal Medical College,NBSTC,govt,NBSTC,up,,North Bengal Medical College,উত্তরবঙ্গ মেডিকেল কলেজ,Darjeeling,
+NBSTC-272,Malbazar – Jalpaiguri,NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,07:00
+NBSTC-272,Malbazar – Jalpaiguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,
+NBSTC-273,Malbazar – Jalpaiguri,NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,07:30
+NBSTC-273,Malbazar – Jalpaiguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,
+NBSTC-274,Malbazar – Jalpaiguri,NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,08:00
+NBSTC-274,Malbazar – Jalpaiguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,
+NBSTC-275,Malbazar – Jalpaiguri,NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,08:25
+NBSTC-275,Malbazar – Jalpaiguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,
+NBSTC-276,Malbazar – Jalpaiguri,NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,08:50
+NBSTC-276,Malbazar – Jalpaiguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,
+NBSTC-277,Malbazar – Jalpaiguri,NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,09:15
+NBSTC-277,Malbazar – Jalpaiguri,NBSTC,govt,NBSTC,up,,Jalpaiguri,জলপাইগুড়ি,Jalpaiguri,
+NBSTC-278,Malbazar – Siliguri,NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,08:00
+NBSTC-278,Malbazar – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-279,Maynaguri – Farakka,NBSTC,govt,NBSTC,up,,Maynaguri,ময়নাগুড়ি,Jalpaiguri,05:45
+NBSTC-279,Maynaguri – Farakka,NBSTC,govt,NBSTC,up,,Farakka,ফারাক্কা,Murshidabad,
+NBSTC-280,Maynaguri – Farakka,NBSTC,govt,NBSTC,up,,Maynaguri,ময়নাগুড়ি,Jalpaiguri,07:15
+NBSTC-280,Maynaguri – Farakka,NBSTC,govt,NBSTC,up,,Farakka,ফারাক্কা,Murshidabad,
+NBSTC-281,Maynaguri – Omarpur,NBSTC,govt,NBSTC,up,,Maynaguri,ময়নাগুড়ি,Jalpaiguri,04:00
+NBSTC-281,Maynaguri – Omarpur,NBSTC,govt,NBSTC,up,,Omarpur,,Murshidabad,
+NBSTC-282,Maynaguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Maynaguri,ময়নাগুড়ি,Jalpaiguri,06:15
+NBSTC-282,Maynaguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-283,Maynaguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Maynaguri,ময়নাগুড়ি,Jalpaiguri,07:30
+NBSTC-283,Maynaguri – Cooch Behar,NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-284,Darjeeling – Jaigaon,NBSTC,govt,NBSTC,up,,Darjeeling,দার্জিলিং,Darjeeling,07:30
+NBSTC-284,Darjeeling – Jaigaon,NBSTC,govt,NBSTC,up,,Jaigaon,জয়গাঁ,Alipurduar,
+NBSTC-285,Darjeeling – Siliguri,NBSTC,govt,NBSTC,up,,Darjeeling,দার্জিলিং,Darjeeling,07:45
+NBSTC-285,Darjeeling – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-286,Darjeeling – Siliguri,NBSTC,govt,NBSTC,up,,Darjeeling,দার্জিলিং,Darjeeling,13:00
+NBSTC-286,Darjeeling – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-287,Darjeeling – Siliguri,NBSTC,govt,NBSTC,up,,Darjeeling,দার্জিলিং,Darjeeling,14:00
+NBSTC-287,Darjeeling – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-288,Darjeeling – Islampur,NBSTC,govt,NBSTC,up,,Darjeeling,দার্জিলিং,Darjeeling,13:30
+NBSTC-288,Darjeeling – Islampur,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,
+NBSTC-289,Darjeeling – Siliguri,NBSTC,govt,NBSTC,up,,Darjeeling,দার্জিলিং,Darjeeling,09:00
+NBSTC-289,Darjeeling – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-290,Islampur – Balurghat,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,05:00
+NBSTC-290,Islampur – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-291,Islampur – Balurghat,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,06:00
+NBSTC-291,Islampur – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-292,Islampur – Malda,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,07:00
+NBSTC-292,Islampur – Malda,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-293,Islampur – Raiganj (via Siliguri),NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,06:30
+NBSTC-293,Islampur – Raiganj (via Siliguri),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-293,Islampur – Raiganj (via Siliguri),NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-294,Islampur – Hili (via Siliguri),NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,07:30
+NBSTC-294,Islampur – Hili (via Siliguri),NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-294,Islampur – Hili (via Siliguri),NBSTC,govt,NBSTC,up,,Hili,হিলি,Dakshin Dinajpur,
+NBSTC-295,Islampur – Siliguri,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,07:30
+NBSTC-295,Islampur – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-296,Islampur – Siliguri,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,08:00
+NBSTC-296,Islampur – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-297,Islampur – Siliguri,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,08:30
+NBSTC-297,Islampur – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-298,Islampur – Siliguri,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,09:00
+NBSTC-298,Islampur – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-299,Islampur – Siliguri,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,09:30
+NBSTC-299,Islampur – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-300,Islampur – Siliguri,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,10:00
+NBSTC-300,Islampur – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-301,Islampur – Siliguri,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,11:00
+NBSTC-301,Islampur – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-302,Raiganj – Barasat,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,07:00
+NBSTC-302,Raiganj – Barasat,NBSTC,govt,NBSTC,up,,Barasat,বারাসাত,North 24 Parganas,
+NBSTC-303,Raiganj – Kolkata,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,04:15
+NBSTC-303,Raiganj – Kolkata,NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-304,Raiganj – Kolkata,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,06:15
+NBSTC-304,Raiganj – Kolkata,NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-305,Raiganj – Kolkata (via Kaliaganj),NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,04:30
+NBSTC-305,Raiganj – Kolkata (via Kaliaganj),NBSTC,govt,NBSTC,up,,Kaliaganj,কালিয়াগঞ্জ,Uttar Dinajpur,
+NBSTC-305,Raiganj – Kolkata (via Kaliaganj),NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-306,Raiganj – Kolkata,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,19:30
+NBSTC-306,Raiganj – Kolkata,NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-307,Raiganj – Alipurduar,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,04:30
+NBSTC-307,Raiganj – Alipurduar,NBSTC,govt,NBSTC,up,,Alipurduar,আলিপুরদুয়ার,Alipurduar,
+NBSTC-308,Raiganj – Falakata,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,03:45
+NBSTC-308,Raiganj – Falakata,NBSTC,govt,NBSTC,up,,Falakata,ফালাকাটা,Alipurduar,
+NBSTC-309,Raiganj – Dhupguri,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,05:45
+NBSTC-309,Raiganj – Dhupguri,NBSTC,govt,NBSTC,up,,Dhupguri,ধূপগুড়ি,Jalpaiguri,
+NBSTC-310,Raiganj – Dhupguri,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,06:45
+NBSTC-310,Raiganj – Dhupguri,NBSTC,govt,NBSTC,up,,Dhupguri,ধূপগুড়ি,Jalpaiguri,
+NBSTC-311,Raiganj – Berhampore,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,04:45
+NBSTC-311,Raiganj – Berhampore,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,
+NBSTC-312,Raiganj – Berhampore,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,07:30
+NBSTC-312,Raiganj – Berhampore,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,
+NBSTC-313,Raiganj – Berhampore,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,08:00
+NBSTC-313,Raiganj – Berhampore,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,
+NBSTC-314,Raiganj – Siliguri,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,04:45
+NBSTC-314,Raiganj – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-315,Raiganj – Siliguri,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,05:15
+NBSTC-315,Raiganj – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-316,Raiganj – Siliguri,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,05:45
+NBSTC-316,Raiganj – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-317,Raiganj – Siliguri,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,07:30
+NBSTC-317,Raiganj – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-318,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,05:00
+NBSTC-318,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-319,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,06:15
+NBSTC-319,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-320,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,07:00
+NBSTC-320,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-321,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,08:00
+NBSTC-321,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-322,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,08:30
+NBSTC-322,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-323,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,09:15
+NBSTC-323,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-324,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,10:15
+NBSTC-324,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-325,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,11:20
+NBSTC-325,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-326,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,12:10
+NBSTC-326,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-327,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,13:00
+NBSTC-327,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-328,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,14:00
+NBSTC-328,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-329,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,17:00
+NBSTC-329,Raiganj – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-330,Raiganj – Hili,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,07:30
+NBSTC-330,Raiganj – Hili,NBSTC,govt,NBSTC,up,,Hili,হিলি,Dakshin Dinajpur,
+NBSTC-331,Raiganj – Hili,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,10:45
+NBSTC-331,Raiganj – Hili,NBSTC,govt,NBSTC,up,,Hili,হিলি,Dakshin Dinajpur,
+NBSTC-332,Raiganj – Dhubri (via Gangarampur),NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,16:00
+NBSTC-332,Raiganj – Dhubri (via Gangarampur),NBSTC,govt,NBSTC,up,,Gangarampur,গঙ্গারামপুর,Dakshin Dinajpur,
+NBSTC-332,Raiganj – Dhubri (via Gangarampur),NBSTC,govt,NBSTC,up,,Dhubri,ধুবড়ি,Assam,
+NBSTC-333,Raiganj – Chanchal,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,07:00
+NBSTC-333,Raiganj – Chanchal,NBSTC,govt,NBSTC,up,,Chanchal,চাঁচল,Malda,
+NBSTC-334,Raiganj – Chanchal,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,14:00
+NBSTC-334,Raiganj – Chanchal,NBSTC,govt,NBSTC,up,,Chanchal,চাঁচল,Malda,
+NBSTC-335,Raiganj – Rasakhowa,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,07:00
+NBSTC-335,Raiganj – Rasakhowa,NBSTC,govt,NBSTC,up,,Rasakhowa,,Uttar Dinajpur,
+NBSTC-336,Raiganj – Rasakhowa,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,13:00
+NBSTC-336,Raiganj – Rasakhowa,NBSTC,govt,NBSTC,up,,Rasakhowa,,Uttar Dinajpur,
+NBSTC-337,Raiganj – Malda (via Bharatpur),NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,08:30
+NBSTC-337,Raiganj – Malda (via Bharatpur),NBSTC,govt,NBSTC,up,,Bharatpur,,Murshidabad,
+NBSTC-337,Raiganj – Malda (via Bharatpur),NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-338,Raiganj – Bharatpur,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,17:10
+NBSTC-338,Raiganj – Bharatpur,NBSTC,govt,NBSTC,up,,Bharatpur,,Murshidabad,
+NBSTC-339,Raiganj – Bharatpur,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,09:30
+NBSTC-339,Raiganj – Bharatpur,NBSTC,govt,NBSTC,up,,Bharatpur,,Murshidabad,
+NBSTC-340,Malda – Kolkata,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,05:00
+NBSTC-340,Malda – Kolkata,NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-341,Malda – Kolkata,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,05:30
+NBSTC-341,Malda – Kolkata,NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-342,Malda – Kolkata,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,06:20
+NBSTC-342,Malda – Kolkata,NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-343,Malda – Jaigaon,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,05:00
+NBSTC-343,Malda – Jaigaon,NBSTC,govt,NBSTC,up,,Jaigaon,জয়গাঁ,Alipurduar,
+NBSTC-344,Malda – Dhupguri,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,05:30
+NBSTC-344,Malda – Dhupguri,NBSTC,govt,NBSTC,up,,Dhupguri,ধূপগুড়ি,Jalpaiguri,
+NBSTC-345,Malda – Siliguri,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,10:30
+NBSTC-345,Malda – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-346,Malda – Siliguri,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,12:00
+NBSTC-346,Malda – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-347,Malda – Balurghat,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,05:30
+NBSTC-347,Malda – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-348,Malda – Balurghat,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,06:00
+NBSTC-348,Malda – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-349,Malda – Balurghat,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,06:45
+NBSTC-349,Malda – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-350,Malda – Balurghat,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,07:00
+NBSTC-350,Malda – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-351,Malda – Balurghat,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,08:30
+NBSTC-351,Malda – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-352,Malda – Balurghat,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,11:00
+NBSTC-352,Malda – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-353,Malda – Balurghat,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,12:00
+NBSTC-353,Malda – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-354,Malda – Balurghat,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,13:00
+NBSTC-354,Malda – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-355,Malda – Mahadebpur (via Balurghat),NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,08:00
+NBSTC-355,Malda – Mahadebpur (via Balurghat),NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-355,Malda – Mahadebpur (via Balurghat),NBSTC,govt,NBSTC,up,,Mahadebpur,,,
+NBSTC-356,Malda – Mahadebpur (via Balurghat),NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,10:15
+NBSTC-356,Malda – Mahadebpur (via Balurghat),NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-356,Malda – Mahadebpur (via Balurghat),NBSTC,govt,NBSTC,up,,Mahadebpur,,,
+NBSTC-357,Malda – Balurghat (via Mahadebpur),NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,08:15
+NBSTC-357,Malda – Balurghat (via Mahadebpur),NBSTC,govt,NBSTC,up,,Mahadebpur,,,
+NBSTC-357,Malda – Balurghat (via Mahadebpur),NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-358,Malda – Balurghat (via Mahadebpur),NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,16:00
+NBSTC-358,Malda – Balurghat (via Mahadebpur),NBSTC,govt,NBSTC,up,,Mahadebpur,,,
+NBSTC-358,Malda – Balurghat (via Mahadebpur),NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-359,Malda – Hili,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,05:00
+NBSTC-359,Malda – Hili,NBSTC,govt,NBSTC,up,,Hili,হিলি,Dakshin Dinajpur,
+NBSTC-360,Malda – Hili,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,07:45
+NBSTC-360,Malda – Hili,NBSTC,govt,NBSTC,up,,Hili,হিলি,Dakshin Dinajpur,
+NBSTC-361,Malda – Hili,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,08:50
+NBSTC-361,Malda – Hili,NBSTC,govt,NBSTC,up,,Hili,হিলি,Dakshin Dinajpur,
+NBSTC-362,Malda – Hili,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,07:30
+NBSTC-362,Malda – Hili,NBSTC,govt,NBSTC,up,,Hili,হিলি,Dakshin Dinajpur,
+NBSTC-363,Malda – Raiganj,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,07:20
+NBSTC-363,Malda – Raiganj,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-364,Malda – Raiganj,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,06:30
+NBSTC-364,Malda – Raiganj,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-365,Malda – Raiganj,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,08:00
+NBSTC-365,Malda – Raiganj,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-366,Malda – Raiganj,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,13:00
+NBSTC-366,Malda – Raiganj,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-367,Malda – Raiganj,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,14:00
+NBSTC-367,Malda – Raiganj,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-368,Malda – Raiganj,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,15:00
+NBSTC-368,Malda – Raiganj,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-369,Malda – Raiganj (via Chanchal),NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,06:30
+NBSTC-369,Malda – Raiganj (via Chanchal),NBSTC,govt,NBSTC,up,,Chanchal,চাঁচল,Malda,
+NBSTC-369,Malda – Raiganj (via Chanchal),NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-370,Malda – Raiganj (via Chanchal),NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,01:00
+NBSTC-370,Malda – Raiganj (via Chanchal),NBSTC,govt,NBSTC,up,,Chanchal,চাঁচল,Malda,
+NBSTC-370,Malda – Raiganj (via Chanchal),NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-371,Malda – Berhampore,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,08:00
+NBSTC-371,Malda – Berhampore,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,
+NBSTC-372,Malda – Berhampore,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,10:30
+NBSTC-372,Malda – Berhampore,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,
+NBSTC-373,Balurghat – Kolkata (via Molla),NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,05:10
+NBSTC-373,Balurghat – Kolkata (via Molla),NBSTC,govt,NBSTC,up,,Molla,,,
+NBSTC-373,Balurghat – Kolkata (via Molla),NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-374,Balurghat – Kolkata,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,04:45
+NBSTC-374,Balurghat – Kolkata,NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-375,Balurghat – Kolkata,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,18:30
+NBSTC-375,Balurghat – Kolkata,NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-376,Balurghat – Siliguri,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,05:00
+NBSTC-376,Balurghat – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-377,Balurghat – Kolkata (via Tapan),NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,05:30
+NBSTC-377,Balurghat – Kolkata (via Tapan),NBSTC,govt,NBSTC,up,,Tapan,তপন,Dakshin Dinajpur,
+NBSTC-377,Balurghat – Kolkata (via Tapan),NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-378,Balurghat – Asansol,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,06:30
+NBSTC-378,Balurghat – Asansol,NBSTC,govt,NBSTC,up,,Asansol,আসানসোল,Paschim Bardhaman,
+NBSTC-379,Balurghat – Krishnanagar,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,09:15
+NBSTC-379,Balurghat – Krishnanagar,NBSTC,govt,NBSTC,up,,Krishnanagar,কৃষ্ণনগর,Nadia,
+NBSTC-380,Balurghat – Malda (via Molla),NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,05:00
+NBSTC-380,Balurghat – Malda (via Molla),NBSTC,govt,NBSTC,up,,Molla,,,
+NBSTC-380,Balurghat – Malda (via Molla),NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-381,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,07:00
+NBSTC-381,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-382,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,07:45
+NBSTC-382,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-383,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,08:30
+NBSTC-383,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-384,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,09:45
+NBSTC-384,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-385,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,10:15
+NBSTC-385,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-386,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,10:40
+NBSTC-386,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-387,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,11:35
+NBSTC-387,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-388,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,13:30
+NBSTC-388,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-389,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,02:30
+NBSTC-389,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-390,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,15:00
+NBSTC-390,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-391,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,16:30
+NBSTC-391,Balurghat – Malda,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-392,Balurghat – Raiganj,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,06:05
+NBSTC-392,Balurghat – Raiganj,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-393,Balurghat – Raiganj,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,08:50
+NBSTC-393,Balurghat – Raiganj,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-394,Balurghat – Raiganj,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,09:30
+NBSTC-394,Balurghat – Raiganj,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-395,Balurghat – Raiganj,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,11:20
+NBSTC-395,Balurghat – Raiganj,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-396,Balurghat – Raiganj,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,13:45
+NBSTC-396,Balurghat – Raiganj,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-397,Chanchal – Kolkata,NBSTC,govt,NBSTC,up,,Chanchal,চাঁচল,Malda,04:45
+NBSTC-397,Chanchal – Kolkata,NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-398,Chanchal – Siliguri,NBSTC,govt,NBSTC,up,,Chanchal,চাঁচল,Malda,05:30
+NBSTC-398,Chanchal – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-399,Chanchal – Asansol,NBSTC,govt,NBSTC,up,,Chanchal,চাঁচল,Malda,05:30
+NBSTC-399,Chanchal – Asansol,NBSTC,govt,NBSTC,up,,Asansol,আসানসোল,Paschim Bardhaman,
+NBSTC-400,Chanchal – Kalna,NBSTC,govt,NBSTC,up,,Chanchal,চাঁচল,Malda,08:30
+NBSTC-400,Chanchal – Kalna,NBSTC,govt,NBSTC,up,,Kalna,কালনা,Purba Bardhaman,
+NBSTC-401,Chanchal – Berhampore,NBSTC,govt,NBSTC,up,,Chanchal,চাঁচল,Malda,06:30
+NBSTC-401,Chanchal – Berhampore,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,
+NBSTC-402,Chanchal – Raiganj,NBSTC,govt,NBSTC,up,,Chanchal,চাঁচল,Malda,07:00
+NBSTC-402,Chanchal – Raiganj,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-403,Chanchal – Raiganj,NBSTC,govt,NBSTC,up,,Chanchal,চাঁচল,Malda,08:30
+NBSTC-403,Chanchal – Raiganj,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-404,Chanchal – Balurghat,NBSTC,govt,NBSTC,up,,Chanchal,চাঁচল,Malda,07:15
+NBSTC-404,Chanchal – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-405,Chanchal – Malda,NBSTC,govt,NBSTC,up,,Chanchal,চাঁচল,Malda,06:00
+NBSTC-405,Chanchal – Malda,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-407,Farakka – Siliguri,NBSTC,govt,NBSTC,up,,Farakka,ফারাক্কা,Murshidabad,05:45
+NBSTC-407,Farakka – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-408,Farakka – Kolkata (via Samserganj),NBSTC,govt,NBSTC,up,,Farakka,ফারাক্কা,Murshidabad,05:30
+NBSTC-408,Farakka – Kolkata (via Samserganj),NBSTC,govt,NBSTC,up,,Samserganj,সামশেরগঞ্জ,Murshidabad,
+NBSTC-408,Farakka – Kolkata (via Samserganj),NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-409,Farakka – Kolkata,NBSTC,govt,NBSTC,up,,Farakka,ফারাক্কা,Murshidabad,06:45
+NBSTC-409,Farakka – Kolkata,NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-410,Farakka – Siliguri,NBSTC,govt,NBSTC,up,,Farakka,ফারাক্কা,Murshidabad,08:00
+NBSTC-410,Farakka – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-411,Farakka – Balurghat,NBSTC,govt,NBSTC,up,,Farakka,ফারাক্কা,Murshidabad,06:00
+NBSTC-411,Farakka – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-412,Farakka – Balurghat,NBSTC,govt,NBSTC,up,,Farakka,ফারাক্কা,Murshidabad,07:00
+NBSTC-412,Farakka – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-413,Farakka – Balurghat,NBSTC,govt,NBSTC,up,,Farakka,ফারাক্কা,Murshidabad,07:45
+NBSTC-413,Farakka – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-414,Farakka – Balurghat,NBSTC,govt,NBSTC,up,,Farakka,ফারাক্কা,Murshidabad,06:30
+NBSTC-414,Farakka – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-415,Farakka – Raiganj,NBSTC,govt,NBSTC,up,,Farakka,ফারাক্কা,Murshidabad,08:15
+NBSTC-415,Farakka – Raiganj,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-416,Berhampore – Cooch Behar,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,06:30
+NBSTC-416,Berhampore – Cooch Behar,NBSTC,govt,NBSTC,up,,Cooch Behar,কোচবিহার,Cooch Behar,
+NBSTC-417,Berhampore – Dhupguri,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,04:30
+NBSTC-417,Berhampore – Dhupguri,NBSTC,govt,NBSTC,up,,Dhupguri,ধূপগুড়ি,Jalpaiguri,
+NBSTC-418,Berhampore – Dewanganj,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,05:00
+NBSTC-418,Berhampore – Dewanganj,NBSTC,govt,NBSTC,up,,Dewanganj,,,
+NBSTC-419,Berhampore – Haldibari,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,05:30
+NBSTC-419,Berhampore – Haldibari,NBSTC,govt,NBSTC,up,,Haldibari,হলদিবাড়ি,Cooch Behar,
+NBSTC-420,Berhampore – Malbazar,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,05:20
+NBSTC-420,Berhampore – Malbazar,NBSTC,govt,NBSTC,up,,Malbazar,মালবাজার,Jalpaiguri,
+NBSTC-421,Berhampore – Siliguri,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,06:00
+NBSTC-421,Berhampore – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-422,Berhampore – Siliguri,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,06:20
+NBSTC-422,Berhampore – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-423,Berhampore – Siliguri,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,07:40
+NBSTC-423,Berhampore – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-424,Berhampore – Siliguri,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,07:50
+NBSTC-424,Berhampore – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-425,Berhampore – Siliguri,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,09:00
+NBSTC-425,Berhampore – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-426,Berhampore – Siliguri,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,10:00
+NBSTC-426,Berhampore – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-427,Berhampore – Dalkhola,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,11:00
+NBSTC-427,Berhampore – Dalkhola,NBSTC,govt,NBSTC,up,,Dalkhola,ডালখোলা,Uttar Dinajpur,
+NBSTC-428,Berhampore – Balurghat,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,07:00
+NBSTC-428,Berhampore – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-429,Berhampore – Rasakhowa,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,08:30
+NBSTC-429,Berhampore – Rasakhowa,NBSTC,govt,NBSTC,up,,Rasakhowa,,Uttar Dinajpur,
+NBSTC-430,Berhampore – Rasakhowa,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,10:30
+NBSTC-430,Berhampore – Rasakhowa,NBSTC,govt,NBSTC,up,,Rasakhowa,,Uttar Dinajpur,
+NBSTC-431,Berhampore – Islampur,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,09:00
+NBSTC-431,Berhampore – Islampur,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,
+NBSTC-432,Berhampore – Islampur,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,11:30
+NBSTC-432,Berhampore – Islampur,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,
+NBSTC-433,Berhampore – Sahapur,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,07:20
+NBSTC-433,Berhampore – Sahapur,NBSTC,govt,NBSTC,up,,Sahapur,,,
+NBSTC-434,Berhampore – Chakulia,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,09:30
+NBSTC-434,Berhampore – Chakulia,NBSTC,govt,NBSTC,up,,Chakulia,,Uttar Dinajpur,
+NBSTC-435,Berhampore – Krishnanagar,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,09:00
+NBSTC-435,Berhampore – Krishnanagar,NBSTC,govt,NBSTC,up,,Krishnanagar,কৃষ্ণনগর,Nadia,
+NBSTC-436,Berhampore – Kolkata (via Kandi),NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,05:30
+NBSTC-436,Berhampore – Kolkata (via Kandi),NBSTC,govt,NBSTC,up,,Kandi,কান্দি,Murshidabad,
+NBSTC-436,Berhampore – Kolkata (via Kandi),NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-437,Berhampore – Kolkata (via Kandi),NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,06:00
+NBSTC-437,Berhampore – Kolkata (via Kandi),NBSTC,govt,NBSTC,up,,Kandi,কান্দি,Murshidabad,
+NBSTC-437,Berhampore – Kolkata (via Kandi),NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-438,Berhampore – Kolkata (via Kuli),NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,05:00
+NBSTC-438,Berhampore – Kolkata (via Kuli),NBSTC,govt,NBSTC,up,,Kuli,,,
+NBSTC-438,Berhampore – Kolkata (via Kuli),NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-439,Berhampore – Kolkata (via Raghunathganj),NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,06:00
+NBSTC-439,Berhampore – Kolkata (via Raghunathganj),NBSTC,govt,NBSTC,up,,Raghunathganj,রঘুনাথগঞ্জ,Murshidabad,
+NBSTC-439,Berhampore – Kolkata (via Raghunathganj),NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-440,Berhampore – Kharagpur,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,05:00
+NBSTC-440,Berhampore – Kharagpur,NBSTC,govt,NBSTC,up,,Kharagpur,খড়্গপুর,Paschim Medinipur,
+NBSTC-441,Berhampore – Pachthupi (via Kolkata),NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,05:30
+NBSTC-441,Berhampore – Pachthupi (via Kolkata),NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-441,Berhampore – Pachthupi (via Kolkata),NBSTC,govt,NBSTC,up,,Pachthupi,,,
+NBSTC-442,Berhampore – Raiganj,NBSTC,govt,NBSTC,up,,Berhampore,বহরমপুর,Murshidabad,08:00
+NBSTC-442,Berhampore – Raiganj,NBSTC,govt,NBSTC,up,,Raiganj,রায়গঞ্জ,Uttar Dinajpur,
+NBSTC-443,Suri – Kolkata,NBSTC,govt,NBSTC,up,,Suri,সিউড়ি,Birbhum,05:30
+NBSTC-443,Suri – Kolkata,NBSTC,govt,NBSTC,up,,Kolkata,কলকাতা,Kolkata,
+NBSTC-444,Suri – Siliguri,NBSTC,govt,NBSTC,up,,Suri,সিউড়ি,Birbhum,05:00
+NBSTC-444,Suri – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-445,Suri – Siliguri,NBSTC,govt,NBSTC,up,,Suri,সিউড়ি,Birbhum,06:00
+NBSTC-445,Suri – Siliguri,NBSTC,govt,NBSTC,up,,Siliguri,শিলিগুড়ি,Darjeeling,
+NBSTC-446,Suri – Islampur,NBSTC,govt,NBSTC,up,,Suri,সিউড়ি,Birbhum,07:00
+NBSTC-446,Suri – Islampur,NBSTC,govt,NBSTC,up,,Islampur,ইসলামপুর,Uttar Dinajpur,
+NBSTC-447,Suri – Balurghat,NBSTC,govt,NBSTC,up,,Suri,সিউড়ি,Birbhum,06:15
+NBSTC-447,Suri – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-448,Suri – Balurghat,NBSTC,govt,NBSTC,up,,Suri,সিউড়ি,Birbhum,07:00
+NBSTC-448,Suri – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-449,Suri – Balurghat,NBSTC,govt,NBSTC,up,,Suri,সিউড়ি,Birbhum,07:45
+NBSTC-449,Suri – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-450,Suri – Hili,NBSTC,govt,NBSTC,up,,Suri,সিউড়ি,Birbhum,06:30
+NBSTC-450,Suri – Hili,NBSTC,govt,NBSTC,up,,Hili,হিলি,Dakshin Dinajpur,
+NBSTC-451,Suri – Pathar Chapri (via Malda),NBSTC,govt,NBSTC,up,,Suri,সিউড়ি,Birbhum,04:00
+NBSTC-451,Suri – Pathar Chapri (via Malda),NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-451,Suri – Pathar Chapri (via Malda),NBSTC,govt,NBSTC,up,,Pathar Chapri,,,
+NBSTC-452,Ultadanga – Balurghat,NBSTC,govt,NBSTC,up,,Ultadanga,উল্টোডাঙা,Kolkata,07:00
+NBSTC-452,Ultadanga – Balurghat,NBSTC,govt,NBSTC,up,,Balurghat,বালুরঘাট,Dakshin Dinajpur,
+NBSTC-453,Ultadanga – Tapan,NBSTC,govt,NBSTC,up,,Ultadanga,উল্টোডাঙা,Kolkata,07:45
+NBSTC-453,Ultadanga – Tapan,NBSTC,govt,NBSTC,up,,Tapan,তপন,Dakshin Dinajpur,
+NBSTC-454,Ultadanga – Malda (via Bardhaman),NBSTC,govt,NBSTC,up,,Ultadanga,উল্টোডাঙা,Kolkata,08:10
+NBSTC-454,Ultadanga – Malda (via Bardhaman),NBSTC,govt,NBSTC,up,,Bardhaman,বর্ধমান,Purba Bardhaman,
+NBSTC-454,Ultadanga – Malda (via Bardhaman),NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-455,Ultadanga – Malda,NBSTC,govt,NBSTC,up,,Ultadanga,উল্টোডাঙা,Kolkata,05:00
+NBSTC-455,Ultadanga – Malda,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-456,Ultadanga – Malda,NBSTC,govt,NBSTC,up,,Ultadanga,উল্টোডাঙা,Kolkata,06:30
+NBSTC-456,Ultadanga – Malda,NBSTC,govt,NBSTC,up,,Malda,মালদা,Malda,
+NBSTC-457,Ultadanga – Kandi,NBSTC,govt,NBSTC,up,,Ultadanga,উল্টোডাঙা,Kolkata,02:15
+NBSTC-457,Ultadanga – Kandi,NBSTC,govt,NBSTC,up,,Kandi,কান্দি,Murshidabad,
+NBSTC-458,Ultadanga – Nagar,NBSTC,govt,NBSTC,up,,Ultadanga,উল্টোডাঙা,Kolkata,05:00
+NBSTC-458,Ultadanga – Nagar,NBSTC,govt,NBSTC,up,,Nagar,,,
+NBSTC-459,Ultadanga – Shabolda,NBSTC,govt,NBSTC,up,,Ultadanga,উল্টোডাঙা,Kolkata,16:15
+NBSTC-459,Ultadanga – Shabolda,NBSTC,govt,NBSTC,up,,Shabolda,,,

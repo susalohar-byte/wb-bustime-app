@@ -9,10 +9,10 @@ import { useApp } from '@/state/app-state';
 import { Txt } from './ui';
 
 /** "in 25m" pill that pulses when the bus is close. `now` is passed in so a parent ticker drives updates. */
-export function Countdown({ min, now, runsToday }: { min: number; now: number; runsToday: boolean }) {
+export function Countdown({ min, now, runsToday }: { min: number | null; now: number; runsToday: boolean }) {
   const { t, n, theme } = useApp();
-  const diff = minutesUntil(min, now);
-  const soon = runsToday && diff >= 0 && diff <= 30;
+  const diff = min == null ? 0 : minutesUntil(min, now);
+  const soon = min != null && runsToday && diff >= 0 && diff <= 30;
   const pulse = useSharedValue(1);
   useEffect(() => {
     pulse.set(soon ? withRepeat(withTiming(0.35, { duration: 700 }), -1, true) : 1);
@@ -21,7 +21,10 @@ export function Countdown({ min, now, runsToday }: { min: number; now: number; r
 
   let label: string;
   let color: string;
-  if (!runsToday) {
+  if (min == null) {
+    label = t('timeUnknown');
+    color = theme.textFaint;
+  } else if (!runsToday) {
     label = t('notToday');
     color = theme.textFaint;
   } else if (diff < 0) {
@@ -46,7 +49,7 @@ export function Countdown({ min, now, runsToday }: { min: number; now: number; r
         paddingVertical: 5,
         borderRadius: radius.pill,
       }}>
-      {soon || diff === 0 ? (
+      {soon || (min != null && runsToday && diff === 0) ? (
         <Animated.View style={[{ width: 7, height: 7, borderRadius: 4, backgroundColor: color }, dot]} />
       ) : null}
       <Txt variant="caption" color={color} style={{ fontWeight: '800' }}>

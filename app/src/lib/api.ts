@@ -165,7 +165,7 @@ function demoSearch(fromId: string, toId: string): SearchResult[] {
       origin_name: nameOf(t.stops[0].stop_id), destination_name: nameOf(t.stops[t.stops.length - 1].stop_id),
     });
   }
-  return out.sort((x, y) => (x.dep_min % 1440) - (y.dep_min % 1440));
+  return out.sort((x, y) => ((x.dep_min ?? 0) % 1440) - ((y.dep_min ?? 0) % 1440));
 }
 
 function demoDepartures(stopId: string): Departure[] {
@@ -181,7 +181,7 @@ function demoDepartures(stopId: string): Departure[] {
       is_last: i === t.stops.length - 1,
     });
   }
-  return out.sort((x, y) => (x.time_min % 1440) - (y.time_min % 1440));
+  return out.sort((x, y) => ((x.time_min ?? 0) % 1440) - ((y.time_min ?? 0) % 1440));
 }
 
 function demoTrip(id: string): TripDetail {

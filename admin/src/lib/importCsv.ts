@@ -23,7 +23,8 @@ export interface ParsedStop {
   name_bn: string | null;
   district: string | null;
   /** minutes, rolled over midnight within the trip */
-  time: number;
+  /** null = time not published for this stop */
+  time: number | null;
 }
 
 export interface ParsedTrip {
@@ -105,8 +106,8 @@ export function parseImportCsv(text: string): ParseResult {
     if (!key) rowErrs.push('trip_key is empty');
     if (!stopName) rowErrs.push('stop_name is empty');
     const t = parseHHMM(timeRaw);
-    if (!timeRaw) rowErrs.push('time is empty');
-    else if (t === null) rowErrs.push(`time “${timeRaw}” is not HH:MM`);
+    // a blank time means "not published" for that stop (allowed)
+    if (timeRaw && t === null) rowErrs.push(`time “${timeRaw}” is not HH:MM`);
     if (busTypeRaw && !(BUS_TYPES as readonly string[]).includes(busTypeRaw))
       rowErrs.push(`bus_type “${busTypeRaw}” must be one of ${BUS_TYPES.join(', ')}`);
     let dir: Direction = 'up';
@@ -144,7 +145,7 @@ export function parseImportCsv(text: string): ParseResult {
       if (trip) trip.errors.push(`line ${line}: ${rowErrs.join('; ')}`);
       continue;
     }
-    if (trip && t !== null) {
+    if (trip) {
       const district = orNull(get(r, 'district'));
       if (trip.stops.some((s) => stopKey(s.name, s.district) === stopKey(stopName, district))) {
         const m = `stop “${stopName}” appears twice in trip “${key}”`;
@@ -174,7 +175,9 @@ export function parseImportCsv(text: string): ParseResult {
       trip.errors.push(m);
       result.rowErrors.push({ line: trip.firstLine, message: m });
     }
-    const span = trip.stops.length ? trip.stops[trip.stops.length - 1]!.time - trip.stops[0]!.time : 0;
+    const timed = trip.stops.filter((s) => s.time != null);
+    if (timed.length === 0 && trip.errors.length === 0) result.warnings.push({ line: trip.firstLine, message: `trip “${trip.key}” has no times at all` });
+    const span = timed.length ? timed[timed.length - 1]!.time! - timed[0]!.time! : 0;
     if (span > 24 * 60) result.warnings.push({ line: trip.firstLine, message: `trip “${trip.key}” spans more than 24 hours — check the times/order` });
   }
   result.rowErrors.sort((a, b) => a.line - b.line);

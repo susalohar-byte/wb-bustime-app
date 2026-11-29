@@ -28,8 +28,8 @@ export interface SearchResult {
   bus_type: BusType;
   days: number[];
   fare: number | null;
-  dep_min: number;
-  arr_min: number;
+  dep_min: number | null;
+  arr_min: number | null;
   stops_between: number;
   origin_name: string;
   destination_name: string;
@@ -42,7 +42,7 @@ export interface Departure {
   bus_name: string | null;
   bus_type: BusType;
   days: number[];
-  time_min: number;
+  time_min: number | null;
   origin_name: string;
   destination_name: string;
   is_last: boolean;
@@ -67,6 +67,7 @@ export interface TripDetail {
   direction: 'up' | 'down';
   days: number[];
   fare: number | null;
+  source?: string | null;
   contact_phone: string | null;
   notes: string | null;
   stops: TripStop[];
@@ -78,8 +79,8 @@ export interface RouteTrip {
   bus_type: BusType;
   direction: 'up' | 'down';
   days: number[];
-  first_min: number;
-  last_min: number;
+  first_min: number | null;
+  last_min: number | null;
   origin_id: string;
   destination_id: string;
 }

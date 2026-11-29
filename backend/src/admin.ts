@@ -225,7 +225,7 @@ adminApi.put('/routes/:id/stops', async (c) => {
 // ------------------------------------------------------------------ trips
 const TRIP: Spec = {
   route_id: 'reqtext', bus_name: 'text', bus_number: 'text', operator: 'text', bus_type: 'bustype',
-  direction: 'direction', days: 'days', fare: 'num', contact_phone: 'text', notes: 'text', is_active: 'bool',
+  direction: 'direction', days: 'days', fare: 'num', contact_phone: 'text', notes: 'text', is_active: 'bool', source: 'text',
 };
 
 adminApi.get('/trips', async (c) => {
@@ -239,7 +239,7 @@ adminApi.get('/trips', async (c) => {
       (SELECT s.name FROM trip_stops x JOIN stops s ON s.id = x.stop_id WHERE x.trip_id = t.id ORDER BY x.seq DESC LIMIT 1) AS destination_name
     FROM trips t JOIN routes r ON r.id = t.route_id
     ${routeId ? 'WHERE t.route_id = ?1' : ''}
-    ORDER BY r.name, t.direction, COALESCE(first_min, 99999) % 1440`;
+    ORDER BY r.name, t.direction, first_min IS NULL, first_min % 1440`;
   const stmt = routeId ? db.prepare(sql).bind(routeId) : db.prepare(sql);
   return c.json(outAll((await stmt.all()).results));
 });
@@ -295,7 +295,6 @@ function tripStopStmts(db: D1Database, tripId: string, rows: TimeRow[]) {
     const arr = r.arr_min == null || (r.arr_min as unknown) === '' ? null : Number(r.arr_min);
     const dep = r.dep_min == null || (r.dep_min as unknown) === '' ? null : Number(r.dep_min);
     if (!r.stop_id) throw new HttpError(400, `Row ${i + 1}: stop_id is required`);
-    if (arr == null && dep == null) throw new HttpError(400, `Row ${i + 1}: arrival or departure time is required`);
     for (const v of [arr, dep]) if (v != null && (!Number.isInteger(v) || v < 0 || v > 4320)) throw new HttpError(400, `Row ${i + 1}: invalid time`);
     return insertStmt(db, 'trip_stops', { trip_id: tripId, seq: i + 1, stop_id: r.stop_id, arr_min: arr, dep_min: dep });
   });
@@ -431,7 +430,9 @@ interface ImportRow {
   stop_name: string;
   stop_name_bn?: string | null;
   district?: string | null;
-  time_min: number;
+  /** minutes after midnight; null/omitted = time not known for this stop */
+  time_min?: number | null;
+  source?: string | null;
 }
 
 /**
@@ -465,7 +466,7 @@ adminApi.post('/import', async (c) => {
     if (!r || !String(r.trip_key ?? '').trim()) throw new HttpError(400, `Row ${i + 1}: trip_key is required`);
     if (!String(r.route_name ?? '').trim()) throw new HttpError(400, `Row ${i + 1}: route_name is required`);
     if (!String(r.stop_name ?? '').trim()) throw new HttpError(400, `Row ${i + 1}: stop_name is required`);
-    if (!Number.isInteger(r.time_min) || r.time_min < 0 || r.time_min > 4320) throw new HttpError(400, `Row ${i + 1}: invalid time`);
+    if (r.time_min != null && (!Number.isInteger(r.time_min) || r.time_min < 0 || r.time_min > 4320)) throw new HttpError(400, `Row ${i + 1}: invalid time`);
     if (r.bus_type && !BUS_TYPES.includes(r.bus_type as (typeof BUS_TYPES)[number])) throw new HttpError(400, `Row ${i + 1}: invalid bus_type`);
     const k = String(r.trip_key).trim();
     trips.set(k, [...(trips.get(k) ?? []), r]);
@@ -508,8 +509,11 @@ adminApi.post('/import', async (c) => {
       const firstT = list[0].time_min;
       const lastT = list[list.length - 1].time_min;
       ordered.forEach((r, i) => {
-        // minutes from the route's first ("up") stop
-        const off = direction === 'down' ? lastT - r.time_min : r.time_min - firstT;
+        // minutes from the route's first ("up") stop; 0 when the times aren't known
+        const off =
+          r.time_min == null || firstT == null || lastT == null
+            ? 0
+            : direction === 'down' ? lastT - r.time_min : r.time_min - firstT;
         stmts.push(insertStmt(db, 'route_stops', { id: uuid(), route_id: routeId, stop_id: ids[i], seq: i + 1, offset_min: Math.max(0, off), distance_km: null }));
       });
       routesWithStops.add(routeId);
@@ -521,11 +525,12 @@ adminApi.post('/import', async (c) => {
       insertStmt(db, 'trips', {
         id: tripId, route_id: routeId, bus_name: first.bus_name?.trim() || null, operator: first.operator?.trim() || null,
         bus_type: first.bus_type || 'ordinary', direction, days: normDays(first.days),
+        source: first.source?.trim() || null,
       }),
     );
     summary.trips_created++;
     list.forEach((r, i) => {
-      stmts.push(insertStmt(db, 'trip_stops', { trip_id: tripId, seq: i + 1, stop_id: stopIdsForTrip[i], arr_min: r.time_min, dep_min: r.time_min }));
+      stmts.push(insertStmt(db, 'trip_stops', { trip_id: tripId, seq: i + 1, stop_id: stopIdsForTrip[i], arr_min: r.time_min ?? null, dep_min: r.time_min ?? null }));
       summary.trip_stops_created++;
     });
   }

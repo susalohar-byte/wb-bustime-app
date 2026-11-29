@@ -54,12 +54,14 @@ export default function TripScreen() {
   const toStop = stops.find((s) => s.stop.id === to);
   const a = fromStop ?? stops[0];
   const b = toStop ?? stops[stops.length - 1];
-  const depA = a ? a.dep_min ?? a.arr_min ?? 0 : 0;
-  const arrB = b ? b.arr_min ?? b.dep_min ?? 0 : 0;
+  const depA = a ? a.dep_min ?? a.arr_min ?? null : null;
+  const arrB = b ? b.arr_min ?? b.dep_min ?? null : null;
   const saved = isTripSaved(trip.id);
   const routeName = settings.lang === 'bn' && trip.route_name_bn ? trip.route_name_bn : trip.route_name;
 
-  const status = !today
+  const status = progress.state === 'unknown'
+    ? { label: t('timeUnknown'), color: theme.textFaint, icon: 'help-circle-outline' as const }
+    : !today
     ? { label: t('notToday'), color: theme.textFaint, icon: 'calendar-outline' as const }
     : progress.state === 'before'
       ? { label: t('notStarted'), color: theme.primary, icon: 'hourglass-outline' as const }
@@ -109,8 +111,8 @@ export default function TripScreen() {
                       bus_type: trip.bus_type,
                       from_id: fromStop?.stop.id,
                       to_id: toStop?.stop.id,
-                      dep_min: depA,
-                      arr_min: arrB,
+                      dep_min: depA ?? undefined,
+                      arr_min: arrB ?? undefined,
                     });
                   }}
                 />
@@ -120,7 +122,7 @@ export default function TripScreen() {
           />
           <Animated.View entering={FadeInDown.springify()} style={{ paddingHorizontal: 20, paddingBottom: 60 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <BusTypeBadge type={trip.bus_type} />
+              <BusTypeBadge type={trip.bus_type} onDark />
               <Txt variant="caption" color="rgba(255,255,255,0.85)">
                 {daysLabel}
               </Txt>
@@ -155,7 +157,7 @@ export default function TripScreen() {
                 <View style={{ alignItems: 'center', paddingHorizontal: 8 }}>
                   <Ionicons name="bus" size={20} color={theme.primary} />
                   <Txt variant="caption" dim>
-                    {n(fmtDuration(arrB - depA))}
+                    {depA != null && arrB != null ? n(fmtDuration(arrB - depA)) : ''}
                   </Txt>
                 </View>
                 <View style={{ flex: 1, alignItems: 'flex-end' }}>
@@ -177,6 +179,11 @@ export default function TripScreen() {
           </Animated.View>
 
           {stale ? <View style={{ marginTop: 12 }}><OfflineBanner /></View> : null}
+          {progress.state === 'unknown' ? (
+            <Txt variant="caption" dim style={{ marginTop: 12, lineHeight: 18 }}>
+              ℹ️ {t('timeUnknownHint')}
+            </Txt>
+          ) : null}
 
           <Txt variant="heading" style={{ marginTop: 22, marginBottom: 8 }}>
             {t('timeline')}
@@ -185,7 +192,7 @@ export default function TripScreen() {
             <TripTimeline
               stops={stops}
               progress={progress}
-              live={today}
+              live={today && progress.state !== 'unknown'}
               fromId={fromStop?.stop.id}
               toId={toStop?.stop.id}
               onStopPress={(sid) => router.push({ pathname: '/stop/[id]', params: { id: sid } })}

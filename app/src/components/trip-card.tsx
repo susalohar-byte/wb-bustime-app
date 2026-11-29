@@ -14,7 +14,7 @@ import { PressableScale, Txt } from './ui';
 export function TripCard({ r, now, onPress }: { r: SearchResult; now: number; onPress: () => void }) {
   const { theme, time, t, n, isTripSaved } = useApp();
   const today = runsOn(r.days, todayWeekday());
-  const dur = r.arr_min - r.dep_min;
+  const dur = r.arr_min != null && r.dep_min != null ? r.arr_min - r.dep_min : null;
   const color = busTypeColor[r.bus_type] ?? theme.primary;
   const saved = isTripSaved(r.trip_id);
 
@@ -52,7 +52,7 @@ export function TripCard({ r, now, onPress }: { r: SearchResult; now: number; on
           </View>
           <View style={styles.middle}>
             <Txt variant="caption" faint>
-              {n(fmtDuration(dur))}
+              {dur != null ? n(fmtDuration(dur)) : ' '}
             </Txt>
             <View style={styles.lineWrap}>
               <View style={[styles.endDot, { borderColor: theme.primary }]} />

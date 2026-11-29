@@ -23,13 +23,16 @@ const LINE_X = 86;
 export interface Progress {
   /** -1 = not started, stops.length = finished, otherwise fractional index of bus position */
   pos: number;
-  state: 'before' | 'running' | 'after';
+  /** 'unknown' = some stop times are not published, so no live position */
+  state: 'before' | 'running' | 'after' | 'unknown';
 }
 
 const stopTime = (s: TripStop) => s.dep_min ?? s.arr_min ?? 0;
+const hasTime = (s: TripStop) => s.dep_min != null || s.arr_min != null;
 
 export function computeProgress(stops: TripStop[], now: number): Progress {
   if (stops.length === 0) return { pos: -1, state: 'before' };
+  if (stops.some((s) => s.arr_min == null && s.dep_min == null)) return { pos: -1, state: 'unknown' };
   const times = stops.map((s, i) => (i === 0 ? stopTime(s) : s.arr_min ?? s.dep_min ?? 0));
   // trips that cross midnight: shift "now" into the trip's day if needed
   let t = now;
@@ -103,7 +106,7 @@ export function TripTimeline({
         const isEnd = i === 0 || i === stops.length - 1;
         const inJourney = fromIdx >= 0 && toIdx >= 0 && i >= fromIdx && i <= toIdx;
         const isFromTo = i === fromIdx || i === toIdx;
-        const tm = i === 0 ? stopTime(s) : s.arr_min ?? s.dep_min;
+        const tm = !hasTime(s) ? null : i === 0 ? stopTime(s) : s.arr_min ?? s.dep_min;
         return (
           <Animated.View key={`${s.seq}-${s.stop.id}`} entering={FadeInLeft.delay(Math.min(i, 12) * 40).springify()}>
             <Pressable

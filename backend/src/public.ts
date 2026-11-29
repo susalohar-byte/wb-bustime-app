@@ -87,7 +87,7 @@ publicApi.get('/search', (c) => {
        JOIN trips t  ON t.id = a.trip_id AND t.is_active = 1
        JOIN routes r ON r.id = t.route_id AND r.is_active = 1
        WHERE a.stop_id = ?1 AND b.stop_id = ?2
-       ORDER BY COALESCE(a.dep_min, a.arr_min) % 1440`,
+       ORDER BY COALESCE(a.dep_min, a.arr_min) IS NULL, COALESCE(a.dep_min, a.arr_min) % 1440`,
     )
       .bind(from, to)
       .all();
@@ -106,7 +106,7 @@ publicApi.get('/stops/:id/departures', (c) =>
        JOIN trips t  ON t.id = a.trip_id AND t.is_active = 1
        JOIN routes r ON r.id = t.route_id AND r.is_active = 1
        WHERE a.stop_id = ?1
-       ORDER BY COALESCE(a.dep_min, a.arr_min) % 1440`,
+       ORDER BY COALESCE(a.dep_min, a.arr_min) IS NULL, COALESCE(a.dep_min, a.arr_min) % 1440`,
     )
       .bind(c.req.param('id'))
       .all();
@@ -169,7 +169,7 @@ publicApi.get('/routes/:id', (c) =>
                   (SELECT stop_id FROM trip_stops WHERE trip_id = t.id ORDER BY seq DESC LIMIT 1) AS destination_id
            FROM trips t WHERE t.route_id = ?1 AND t.is_active = 1
              AND EXISTS (SELECT 1 FROM trip_stops WHERE trip_id = t.id)
-           ORDER BY first_min % 1440`,
+           ORDER BY first_min IS NULL, first_min % 1440`,
         )
         .bind(id),
     ]);

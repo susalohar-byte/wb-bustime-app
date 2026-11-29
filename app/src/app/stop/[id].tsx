@@ -38,7 +38,7 @@ export default function StopScreen() {
   const list = useMemo(() => {
     let rows = data ?? [];
     if (dest) rows = rows.filter((d) => d.destination_name === dest);
-    if (onlyUpcoming) rows = rows.filter((d) => runsOn(d.days, weekday) && minutesUntil(d.time_min, now) >= 0);
+    if (onlyUpcoming) rows = rows.filter((d) => d.time_min == null || (runsOn(d.days, weekday) && minutesUntil(d.time_min, now) >= 0));
     return rows;
   }, [data, dest, onlyUpcoming, now, weekday]);
 

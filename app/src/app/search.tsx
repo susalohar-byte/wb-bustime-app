@@ -33,7 +33,7 @@ export default function SearchScreen() {
 
   const weekday = todayWeekday();
   const upcomingCount = useMemo(
-    () => (data ?? []).filter((r) => runsOn(r.days, weekday) && minutesUntil(r.dep_min, now) >= 0).length,
+    () => (data ?? []).filter((r) => r.dep_min != null && runsOn(r.days, weekday) && minutesUntil(r.dep_min, now) >= 0).length,
     [data, now, weekday],
   );
   const effectiveMode: Mode = mode ?? (upcomingCount > 0 ? 'upcoming' : 'all');
@@ -42,7 +42,8 @@ export default function SearchScreen() {
   const list = useMemo(() => {
     let rows = data ?? [];
     if (type) rows = rows.filter((r) => r.bus_type === type);
-    if (effectiveMode === 'upcoming') rows = rows.filter((r) => runsOn(r.days, weekday) && minutesUntil(r.dep_min, now) >= 0);
+    // buses whose time isn't published stay visible (at the end) in both views
+    if (effectiveMode === 'upcoming') rows = rows.filter((r) => r.dep_min == null || (runsOn(r.days, weekday) && minutesUntil(r.dep_min, now) >= 0));
     return rows;
   }, [data, type, effectiveMode, now, weekday]);
 

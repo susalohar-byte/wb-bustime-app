@@ -36,7 +36,8 @@ function fmt(min: number | null | undefined): string {
   const h = Math.floor(m / 60);
   return `${h % 12 === 0 ? 12 : h % 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
 }
-function dur(mins: number): string {
+function dur(mins: number | null): string {
+  if (mins == null || !Number.isFinite(mins) || mins < 0) return '';
   const h = Math.floor(mins / 60);
   const m = mins % 60;
   return h ? (m ? `${h}h ${m}m` : `${h}h`) : `${m}m`;
@@ -195,21 +196,22 @@ site.get('/bus/:pair', (c) =>
                 COALESCE(a.dep_min, a.arr_min) AS dep, COALESCE(b.arr_min, b.dep_min) AS arr
          FROM trip_stops a JOIN trip_stops b ON b.trip_id = a.trip_id AND b.seq > a.seq
          JOIN trips t ON t.id = a.trip_id AND t.is_active = 1 JOIN routes r ON r.id = t.route_id AND r.is_active = 1
-         WHERE a.stop_id = ?1 AND b.stop_id = ?2 ORDER BY COALESCE(a.dep_min, a.arr_min) % 1440`,
+         WHERE a.stop_id = ?1 AND b.stop_id = ?2 ORDER BY COALESCE(a.dep_min, a.arr_min) IS NULL, COALESCE(a.dep_min, a.arr_min) % 1440`,
       )
       .bind(from.id, to.id)
-      .all<{ id: string; bus_name: string | null; bus_type: string; days: string; fare: number | null; route_name: string; dep: number; arr: number }>();
+      .all<{ id: string; bus_name: string | null; bus_type: string; days: string; fare: number | null; route_name: string; dep: number | null; arr: number | null }>();
 
     const fBn = from.name_bn ?? from.name;
     const tBn = to.name_bn ?? to.name;
     const n = results.length;
-    const first = n ? fmt(results[0].dep) : '';
-    const last = n ? fmt(results[n - 1].dep) : '';
+    const timed = results.filter((r) => r.dep != null);
+    const first = timed.length ? fmt(timed[0].dep) : '';
+    const last = timed.length ? fmt(timed[timed.length - 1].dep) : '';
     const rows = results
       .map(
         (r) => `<tr>
   <td class="t">${fmt(r.dep)}</td>
-  <td class="t">${fmt(r.arr)}<div class="muted">${dur(r.arr - r.dep)}</div></td>
+  <td class="t">${fmt(r.arr)}<div class="muted">${r.arr != null && r.dep != null ? dur(r.arr - r.dep) : ''}</div></td>
   <td><a href="/trip/${encodeURIComponent(r.id)}?from=${encodeURIComponent(from!.id)}&to=${encodeURIComponent(to!.id)}"><b>${esc(r.bus_name || r.route_name)}</b></a>
       <div class="muted"><span class="pill">${esc(TYPE[r.bus_type] ?? r.bus_type)}</span> ${esc(daysLabel(r.days))}${r.fare != null ? ` · ₹${esc(r.fare)}` : ''}</div></td>
 </tr>`,
@@ -217,7 +219,7 @@ site.get('/bus/:pair', (c) =>
       .join('');
 
     const desc = n
-      ? `${n} buses from ${from.name} to ${to.name}. First bus ${first}, last bus ${last}. ${fBn} থেকে ${tBn} বাসের সময়সূচি, স্টপেজ ও ভাড়া।`
+      ? `${n} buses from ${from.name} to ${to.name}.${first ? ` First bus ${first}, last bus ${last}.` : ''} ${fBn} থেকে ${tBn} বাসের সময়সূচি, স্টপেজ ও ভাড়া।`
       : `Bus timings from ${from.name} to ${to.name}. ${fBn} থেকে ${tBn} বাসের সময়।`;
     const reverse = `/bus/${idx.slugOf.get(to.id)}-to-${idx.slugOf.get(from.id)}`;
 
@@ -253,10 +255,10 @@ site.get('/bus-stop/:slug', (c) =>
                 (SELECT x.stop_id FROM trip_stops x WHERE x.trip_id = t.id ORDER BY x.seq DESC LIMIT 1) AS dest_id,
                 (SELECT s.name FROM trip_stops x JOIN stops s ON s.id = x.stop_id WHERE x.trip_id = t.id ORDER BY x.seq DESC LIMIT 1) AS dest
          FROM trip_stops a JOIN trips t ON t.id = a.trip_id AND t.is_active = 1 JOIN routes r ON r.id = t.route_id AND r.is_active = 1
-         WHERE a.stop_id = ?1 ORDER BY COALESCE(a.dep_min, a.arr_min) % 1440`,
+         WHERE a.stop_id = ?1 ORDER BY COALESCE(a.dep_min, a.arr_min) IS NULL, COALESCE(a.dep_min, a.arr_min) % 1440`,
       )
       .bind(stop.id)
-      .all<{ id: string; bus_name: string | null; bus_type: string; days: string; route_name: string; tm: number; dest_id: string; dest: string }>();
+      .all<{ id: string; bus_name: string | null; bus_type: string; days: string; route_name: string; tm: number | null; dest_id: string; dest: string }>();
 
     const rows = results
       .map(
@@ -298,7 +300,7 @@ site.get('/bus-route/:slug', (c) =>
           `SELECT t.id, t.bus_name, t.bus_type, t.direction,
                   (SELECT COALESCE(dep_min, arr_min) FROM trip_stops WHERE trip_id = t.id ORDER BY seq LIMIT 1) AS first_min,
                   (SELECT COALESCE(arr_min, dep_min) FROM trip_stops WHERE trip_id = t.id ORDER BY seq DESC LIMIT 1) AS last_min
-           FROM trips t WHERE t.route_id = ?1 AND t.is_active = 1 ORDER BY t.direction, first_min % 1440`,
+           FROM trips t WHERE t.route_id = ?1 AND t.is_active = 1 ORDER BY t.direction, first_min IS NULL, first_min % 1440`,
         )
         .bind(route.id),
     ]);
