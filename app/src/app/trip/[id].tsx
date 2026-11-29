@@ -1,0 +1,264 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { LinearGradient } from 'expo-linear-gradient';
+import { router, useLocalSearchParams } from 'expo-router';
+import React, { useMemo } from 'react';
+import { Linking, RefreshControl, ScrollView, Share, StyleSheet, View } from 'react-native';
+import Animated, { FadeInDown } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { AdBanner } from '@/ads/ad-banner';
+import { BusTypeBadge } from '@/components/bus-type-badge';
+import { HeaderIcon, ScreenHeader } from '@/components/screen-header';
+import { computeProgress, TripTimeline } from '@/components/trip-timeline';
+import { Card, ErrorState, haptic, OfflineBanner, PressableScale, Skeleton, Txt } from '@/components/ui';
+import { useFetch } from '@/hooks/use-fetch';
+import { useNow } from '@/hooks/use-now';
+import { fetchTrip } from '@/lib/api';
+import { WEEKDAYS } from '@/lib/i18n';
+import { radius } from '@/lib/theme';
+import { fmtDuration, fmtTime, runsOn, todayWeekday } from '@/lib/time';
+import { useApp } from '@/state/app-state';
+
+export default function TripScreen() {
+  const { id, from, to } = useLocalSearchParams<{ id: string; from?: string; to?: string }>();
+  const { theme, t, n, time, stopName, settings, config, toggleSavedTrip, isTripSaved } = useApp();
+  const insets = useSafeAreaInsets();
+  const now = useNow();
+  const { data: trip, error, loading, stale, refreshing, refresh, reload } = useFetch(id ?? null, () => fetchTrip(id));
+
+  const today = trip ? runsOn(trip.days, todayWeekday()) : false;
+  const progress = useMemo(() => computeProgress(trip?.stops ?? [], now), [trip, now]);
+
+  if (loading) {
+    return (
+      <View style={{ flex: 1, backgroundColor: theme.bg }}>
+        <ScreenHeader />
+        <View style={{ padding: 16, gap: 12 }}>
+          <Skeleton height={120} />
+          <Skeleton height={380} />
+        </View>
+      </View>
+    );
+  }
+  if (error || !trip) {
+    return (
+      <View style={{ flex: 1, backgroundColor: theme.bg }}>
+        <ScreenHeader />
+        <ErrorState onRetry={reload} />
+      </View>
+    );
+  }
+
+  const stops = trip.stops;
+  const fromStop = stops.find((s) => s.stop.id === from);
+  const toStop = stops.find((s) => s.stop.id === to);
+  const a = fromStop ?? stops[0];
+  const b = toStop ?? stops[stops.length - 1];
+  const depA = a ? a.dep_min ?? a.arr_min ?? 0 : 0;
+  const arrB = b ? b.arr_min ?? b.dep_min ?? 0 : 0;
+  const saved = isTripSaved(trip.id);
+  const routeName = settings.lang === 'bn' && trip.route_name_bn ? trip.route_name_bn : trip.route_name;
+
+  const status = !today
+    ? { label: t('notToday'), color: theme.textFaint, icon: 'calendar-outline' as const }
+    : progress.state === 'before'
+      ? { label: t('notStarted'), color: theme.primary, icon: 'hourglass-outline' as const }
+      : progress.state === 'after'
+        ? { label: t('reached'), color: theme.success, icon: 'checkmark-circle' as const }
+        : { label: t('onTheWay'), color: theme.accent, icon: 'navigate' as const };
+
+  const daysLabel =
+    !trip.days.length || trip.days.length === 7
+      ? t('daysAll')
+      : trip.days
+          .slice()
+          .sort()
+          .map((d) => WEEKDAYS[settings.lang][d])
+          .join(', ');
+
+  const onShare = async () => {
+    const lines = stops.map((s) => `${fmtTime(s.dep_min ?? s.arr_min, settings.use24)}  ${s.stop.name}`);
+    const msg = `🚌 ${trip.bus_name ?? ''} (${trip.route_name})\n${lines.join('\n')}\n\n${config.share_text ?? 'WB BusTime'}`;
+    try {
+      await Share.share({ message: msg });
+    } catch {}
+  };
+
+  return (
+    <View style={{ flex: 1, backgroundColor: theme.bg }}>
+      <ScrollView
+        contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor="#fff" />}>
+        <LinearGradient colors={theme.heroGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
+          <ScreenHeader
+            transparent
+            light
+            right={
+              <>
+                <HeaderIcon
+                  light
+                  icon={saved ? 'heart' : 'heart-outline'}
+                  color={saved ? '#FFD1E1' : undefined}
+                  label={t('save')}
+                  onPress={() => {
+                    haptic('success');
+                    toggleSavedTrip({
+                      trip_id: trip.id,
+                      bus_name: trip.bus_name,
+                      route_name: trip.route_name,
+                      bus_type: trip.bus_type,
+                      from_id: fromStop?.stop.id,
+                      to_id: toStop?.stop.id,
+                      dep_min: depA,
+                      arr_min: arrB,
+                    });
+                  }}
+                />
+                <HeaderIcon light icon="share-social-outline" label={t('share')} onPress={onShare} />
+              </>
+            }
+          />
+          <Animated.View entering={FadeInDown.springify()} style={{ paddingHorizontal: 20, paddingBottom: 60 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <BusTypeBadge type={trip.bus_type} />
+              <Txt variant="caption" color="rgba(255,255,255,0.85)">
+                {daysLabel}
+              </Txt>
+            </View>
+            <Txt variant="display" color="#fff" style={{ marginTop: 8 }} numberOfLines={2}>
+              {trip.bus_name || routeName}
+            </Txt>
+            <PressableScale onPress={() => router.push({ pathname: '/route/[id]', params: { id: trip.route_id } })}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 }}>
+                <Ionicons name="git-branch-outline" size={14} color="rgba(255,255,255,0.85)" />
+                <Txt variant="label" color="rgba(255,255,255,0.9)">
+                  {routeName}
+                </Txt>
+                <Ionicons name="chevron-forward" size={14} color="rgba(255,255,255,0.85)" />
+              </View>
+            </PressableScale>
+          </Animated.View>
+        </LinearGradient>
+
+        <View style={{ paddingHorizontal: 16, marginTop: -44 }}>
+          <Animated.View entering={FadeInDown.delay(100).springify()}>
+            <Card style={{ borderRadius: radius.xl }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <View style={{ flex: 1 }}>
+                  <Txt variant="caption" faint numberOfLines={1}>
+                    {stopName(a?.stop)}
+                  </Txt>
+                  <Txt variant="mono" style={{ fontSize: 26 }}>
+                    {time(depA)}
+                  </Txt>
+                </View>
+                <View style={{ alignItems: 'center', paddingHorizontal: 8 }}>
+                  <Ionicons name="bus" size={20} color={theme.primary} />
+                  <Txt variant="caption" dim>
+                    {n(fmtDuration(arrB - depA))}
+                  </Txt>
+                </View>
+                <View style={{ flex: 1, alignItems: 'flex-end' }}>
+                  <Txt variant="caption" faint numberOfLines={1}>
+                    {stopName(b?.stop)}
+                  </Txt>
+                  <Txt variant="mono" style={{ fontSize: 26 }}>
+                    {time(arrB)}
+                  </Txt>
+                </View>
+              </View>
+              <View style={[styles.status, { backgroundColor: status.color + '1A' }]}>
+                <Ionicons name={status.icon} size={16} color={status.color} />
+                <Txt variant="label" color={status.color}>
+                  {status.label}
+                </Txt>
+              </View>
+            </Card>
+          </Animated.View>
+
+          {stale ? <View style={{ marginTop: 12 }}><OfflineBanner /></View> : null}
+
+          <Txt variant="heading" style={{ marginTop: 22, marginBottom: 8 }}>
+            {t('timeline')}
+          </Txt>
+          <Card style={{ paddingHorizontal: 6 }}>
+            <TripTimeline
+              stops={stops}
+              progress={progress}
+              live={today}
+              fromId={fromStop?.stop.id}
+              toId={toStop?.stop.id}
+              onStopPress={(sid) => router.push({ pathname: '/stop/[id]', params: { id: sid } })}
+            />
+          </Card>
+
+          <AdBanner placement="trip" />
+
+          <Card style={{ marginTop: 12, gap: 12 }}>
+            {trip.operator ? <InfoRow icon="business-outline" label={t('operator')} value={trip.operator} /> : null}
+            {trip.bus_number ? <InfoRow icon="pricetag-outline" label={t('busNo')} value={trip.bus_number} /> : null}
+            {trip.fare != null ? <InfoRow icon="cash-outline" label={t('fare')} value={`₹${n(trip.fare)}`} /> : null}
+            <InfoRow icon="calendar-outline" label={t('runs')} value={daysLabel} />
+            {trip.notes ? <InfoRow icon="document-text-outline" label="" value={trip.notes} /> : null}
+            {trip.contact_phone ? (
+              <PressableScale
+                onPress={() => void Linking.openURL(`tel:${trip.contact_phone}`).catch(() => {})}
+                style={[styles.action, { backgroundColor: theme.success + '1A' }]}>
+                <Ionicons name="call" size={18} color={theme.success} />
+                <Txt variant="label" color={theme.success}>
+                  {t('call')} {trip.contact_phone}
+                </Txt>
+              </PressableScale>
+            ) : null}
+          </Card>
+
+          <PressableScale
+            onPress={() =>
+              router.push({
+                pathname: '/report',
+                params: { kind: 'timing', tripId: trip.id, context: `${trip.bus_name ?? ''} • ${trip.route_name}` },
+              })
+            }
+            style={[styles.action, { marginTop: 12, backgroundColor: theme.warning + '1A' }]}>
+            <Ionicons name="flag-outline" size={18} color={theme.warning} />
+            <Txt variant="label" color={theme.warning}>
+              {t('reportTiming')}
+            </Txt>
+          </PressableScale>
+        </View>
+      </ScrollView>
+    </View>
+  );
+}
+
+function InfoRow({ icon, label, value }: { icon: React.ComponentProps<typeof Ionicons>['name']; label: string; value: string }) {
+  const { theme } = useApp();
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <Ionicons name={icon} size={18} color={theme.primary} />
+      {label ? (
+        <Txt dim style={{ width: 90 }}>
+          {label}
+        </Txt>
+      ) : null}
+      <Txt variant="label" style={{ flex: 1 }}>
+        {value}
+      </Txt>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  hero: { borderBottomLeftRadius: 32, borderBottomRightRadius: 32 },
+  status: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    alignSelf: 'flex-start',
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: radius.pill,
+    marginTop: 14,
+  },
+  action: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 14, borderRadius: radius.md },
+});

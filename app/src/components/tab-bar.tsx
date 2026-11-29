@@ -1,0 +1,116 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import React, { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import type { TKey } from '@/lib/i18n';
+import { radius } from '@/lib/theme';
+import { useApp } from '@/state/app-state';
+
+import { haptic, Txt, type IconName } from './ui';
+
+const TABS: Record<string, { icon: IconName; iconActive: IconName; label: TKey }> = {
+  index: { icon: 'home-outline', iconActive: 'home', label: 'home' },
+  routes: { icon: 'git-branch-outline', iconActive: 'git-branch', label: 'routes' },
+  stops: { icon: 'location-outline', iconActive: 'location', label: 'stops' },
+  saved: { icon: 'heart-outline', iconActive: 'heart', label: 'saved' },
+  settings: { icon: 'options-outline', iconActive: 'options', label: 'settings' },
+};
+
+export const TAB_BAR_SPACE = 96;
+
+interface TabBarProps {
+  state: { index: number; routes: { key: string; name: string }[] };
+  navigation: {
+    emit: (e: { type: 'tabPress'; target: string; canPreventDefault: true }) => { defaultPrevented: boolean };
+    navigate: (name: string) => void;
+  };
+}
+
+export function TabBar({ state, navigation }: TabBarProps) {
+  const { theme, t } = useApp();
+  const insets = useSafeAreaInsets();
+  const [w, setW] = useState(0);
+  const count = state.routes.length;
+  const tabW = w / Math.max(1, count);
+  const x = useSharedValue(0);
+
+  useEffect(() => {
+    x.set(withSpring(state.index * tabW, { damping: 18, stiffness: 180 }));
+  }, [state.index, tabW, x]);
+
+  const indicator = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
+
+  return (
+    <View style={[styles.wrap, { bottom: Math.max(insets.bottom, 10) }]} pointerEvents="box-none">
+      <View
+        onLayout={(e: LayoutChangeEvent) => setW(e.nativeEvent.layout.width)}
+        style={[
+          styles.bar,
+          {
+            backgroundColor: theme.dark ? 'rgba(23,19,44,0.97)' : 'rgba(255,255,255,0.97)',
+            borderColor: theme.border,
+            shadowColor: theme.shadow,
+          },
+        ]}>
+        {w > 0 ? (
+          <Animated.View style={[styles.indicatorWrap, { width: tabW }, indicator]}>
+            <View style={[styles.indicator, { backgroundColor: theme.primary + (theme.dark ? '33' : '1C') }]} />
+          </Animated.View>
+        ) : null}
+        {state.routes.map((route, i) => {
+          const cfg = TABS[route.name];
+          if (!cfg) return null;
+          const focused = state.index === i;
+          return (
+            <Pressable
+              key={route.key}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: focused }}
+              accessibilityLabel={t(cfg.label)}
+              onPress={() => {
+                const ev = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
+                if (!focused && !ev.defaultPrevented) {
+                  haptic('light');
+                  navigation.navigate(route.name);
+                }
+              }}
+              style={styles.tab}>
+              <Ionicons
+                name={focused ? cfg.iconActive : cfg.icon}
+                size={22}
+                color={focused ? theme.primary : theme.textFaint}
+              />
+              <Txt
+                variant="caption"
+                numberOfLines={1}
+                style={{ fontSize: 10.5, fontWeight: focused ? '800' : '600', marginTop: 2 }}
+                color={focused ? theme.primary : theme.textFaint}>
+                {t(cfg.label)}
+              </Txt>
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrap: { position: 'absolute', left: 14, right: 14 },
+  bar: {
+    flexDirection: 'row',
+    height: 64,
+    borderRadius: radius.xl,
+    borderWidth: StyleSheet.hairlineWidth,
+    shadowOpacity: 0.18,
+    shadowRadius: 20,
+    shadowOffset: { width: 0, height: 10 },
+    elevation: 12,
+    overflow: 'hidden',
+  },
+  indicatorWrap: { position: 'absolute', top: 0, bottom: 0, left: 0, padding: 7 },
+  indicator: { flex: 1, borderRadius: radius.lg },
+  tab: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+});
