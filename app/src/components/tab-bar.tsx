@@ -22,13 +22,14 @@ export const TAB_BAR_SPACE = 96;
 
 interface TabBarProps {
   state: { index: number; routes: { key: string; name: string }[] };
-  navigation: {
+  /** Expo Router's JS tabs pass `emitter` + `navigateToTab` (there is no `navigation` prop). */
+  emitter: {
     emit: (e: { type: 'tabPress'; target: string; canPreventDefault: true }) => { defaultPrevented: boolean };
-    navigate: (name: string) => void;
   };
+  navigateToTab: (routeKey: string) => void;
 }
 
-export function TabBar({ state, navigation }: TabBarProps) {
+export function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
   const { theme } = useApp();
   const insets = useSafeAreaInsets();
   const [w, setW] = useState(0);
@@ -70,10 +71,10 @@ export function TabBar({ state, navigation }: TabBarProps) {
               accessibilityState={{ selected: focused }}
               accessibilityLabel={cfg.label}
               onPress={() => {
-                const ev = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
+                const ev = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
                 if (!focused && !ev.defaultPrevented) {
                   haptic('light');
-                  navigation.navigate(route.name);
+                  navigateToTab(route.key);
                 }
               }}
               style={styles.tab}>

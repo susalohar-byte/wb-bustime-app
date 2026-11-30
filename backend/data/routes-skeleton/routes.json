@@ -1,0 +1,5180 @@
+[
+ {
+  "code": "BNK-PRL",
+  "name": "Bankura – Purulia",
+  "name_bn": "বাঁকুড়া – পুরুলিয়া",
+  "stops": [
+   {
+    "name": "Bankura",
+    "name_bn": "বাঁকুড়া",
+    "district": "Bankura",
+    "km": 0
+   },
+   {
+    "name": "Chhatna",
+    "name_bn": "ছাতনা",
+    "district": "Bankura",
+    "km": 13
+   },
+   {
+    "name": "Hura",
+    "name_bn": "হুড়া",
+    "district": "Purulia",
+    "km": 52
+   },
+   {
+    "name": "Purulia",
+    "name_bn": "পুরুলিয়া",
+    "district": "Purulia",
+    "km": 80
+   }
+  ],
+  "source": "NH 314; Chhatna; Hura, Purulia (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BNK-MDN-TLD",
+  "name": "Bankura – Medinipur (via Taldangra, Simlapal, Sarenga, Goaltore)",
+  "name_bn": "বাঁকুড়া – মেদিনীপুর (ভায়া তালডাংরা, সিমলাপাল, সারেঙ্গা, গোয়ালতোড়)",
+  "stops": [
+   {
+    "name": "Bankura",
+    "name_bn": "বাঁকুড়া",
+    "district": "Bankura",
+    "km": 0
+   },
+   {
+    "name": "Taldangra",
+    "name_bn": "তালডাংরা",
+    "district": "Bankura",
+    "km": 25
+   },
+   {
+    "name": "Simlapal",
+    "name_bn": "সিমলাপাল",
+    "district": "Bankura",
+    "km": 38
+   },
+   {
+    "name": "Sarenga",
+    "name_bn": "সারেঙ্গা",
+    "district": "Bankura",
+    "km": 56
+   },
+   {
+    "name": "Goaltore",
+    "name_bn": "গোয়ালতোড়",
+    "district": "Paschim Medinipur",
+    "km": 80
+   },
+   {
+    "name": "Pirakata",
+    "name_bn": "পিড়াকাটা",
+    "district": "Paschim Medinipur",
+    "km": 104
+   },
+   {
+    "name": "Bhadutala",
+    "name_bn": "ভাদুতলা",
+    "district": "Paschim Medinipur",
+    "km": 118
+   },
+   {
+    "name": "Medinipur",
+    "name_bn": "মেদিনীপুর",
+    "district": "Paschim Medinipur",
+    "km": 128
+   }
+  ],
+  "source": "SH 9 (Bankura–Taldangra–Simlapal), SH 4 (Sarenga–Goaltore), NH 14 (Bhadutala–Midnapore) (Wikipedia); Simlapal–Sarenga and Goaltore–Pirakata–Bhadutala links from geographic knowledge",
+  "confidence": "medium"
+ },
+ {
+  "code": "BNK-MDN-BSN",
+  "name": "Bankura – Medinipur (via Bishnupur, Garhbeta)",
+  "name_bn": "বাঁকুড়া – মেদিনীপুর (ভায়া বিষ্ণুপুর, গড়বেতা)",
+  "stops": [
+   {
+    "name": "Bankura",
+    "name_bn": "বাঁকুড়া",
+    "district": "Bankura",
+    "km": 0
+   },
+   {
+    "name": "Onda",
+    "name_bn": "ওন্দা",
+    "district": "Bankura",
+    "km": 19
+   },
+   {
+    "name": "Bishnupur",
+    "name_bn": "বিষ্ণুপুর",
+    "district": "Bankura",
+    "km": 34
+   },
+   {
+    "name": "Garhbeta",
+    "name_bn": "গড়বেতা",
+    "district": "Paschim Medinipur",
+    "km": 66
+   },
+   {
+    "name": "Chandrakona Road",
+    "name_bn": "চন্দ্রকোনা রোড",
+    "district": "Paschim Medinipur",
+    "km": 79
+   },
+   {
+    "name": "Salboni",
+    "name_bn": "শালবনি",
+    "district": "Paschim Medinipur",
+    "km": 97
+   },
+   {
+    "name": "Bhadutala",
+    "name_bn": "ভাদুতলা",
+    "district": "Paschim Medinipur",
+    "km": 109
+   },
+   {
+    "name": "Medinipur",
+    "name_bn": "মেদিনীপুর",
+    "district": "Paschim Medinipur",
+    "km": 120
+   }
+  ],
+  "source": "NH 14 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BNK-KGP",
+  "name": "Bankura – Kharagpur",
+  "name_bn": "বাঁকুড়া – খড়্গপুর",
+  "stops": [
+   {
+    "name": "Bankura",
+    "name_bn": "বাঁকুড়া",
+    "district": "Bankura",
+    "km": 0
+   },
+   {
+    "name": "Onda",
+    "name_bn": "ওন্দা",
+    "district": "Bankura",
+    "km": 19
+   },
+   {
+    "name": "Bishnupur",
+    "name_bn": "বিষ্ণুপুর",
+    "district": "Bankura",
+    "km": 34
+   },
+   {
+    "name": "Garhbeta",
+    "name_bn": "গড়বেতা",
+    "district": "Paschim Medinipur",
+    "km": 66
+   },
+   {
+    "name": "Chandrakona Road",
+    "name_bn": "চন্দ্রকোনা রোড",
+    "district": "Paschim Medinipur",
+    "km": 79
+   },
+   {
+    "name": "Salboni",
+    "name_bn": "শালবনি",
+    "district": "Paschim Medinipur",
+    "km": 97
+   },
+   {
+    "name": "Medinipur",
+    "name_bn": "মেদিনীপুর",
+    "district": "Paschim Medinipur",
+    "km": 120
+   },
+   {
+    "name": "Kharagpur",
+    "name_bn": "খড়্গপুর",
+    "district": "Paschim Medinipur",
+    "km": 134
+   }
+  ],
+  "source": "NH 14 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "MDN-KGP",
+  "name": "Medinipur – Kharagpur",
+  "name_bn": "মেদিনীপুর – খড়্গপুর",
+  "stops": [
+   {
+    "name": "Medinipur",
+    "name_bn": "মেদিনীপুর",
+    "district": "Paschim Medinipur",
+    "km": 0
+   },
+   {
+    "name": "Kharagpur",
+    "name_bn": "খড়্গপুর",
+    "district": "Paschim Medinipur",
+    "km": 14
+   }
+  ],
+  "source": "NH 14 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KGP-MNB",
+  "name": "Kharagpur – Manbazar",
+  "name_bn": "খড়্গপুর – মানবাজার",
+  "stops": [
+   {
+    "name": "Kharagpur",
+    "name_bn": "খড়্গপুর",
+    "district": "Paschim Medinipur",
+    "km": 0
+   },
+   {
+    "name": "Medinipur",
+    "name_bn": "মেদিনীপুর",
+    "district": "Paschim Medinipur",
+    "km": 14
+   },
+   {
+    "name": "Bhadutala",
+    "name_bn": "ভাদুতলা",
+    "district": "Paschim Medinipur",
+    "km": 25
+   },
+   {
+    "name": "Pirakata",
+    "name_bn": "পিড়াকাটা",
+    "district": "Paschim Medinipur",
+    "km": 39
+   },
+   {
+    "name": "Goaltore",
+    "name_bn": "গোয়ালতোড়",
+    "district": "Paschim Medinipur",
+    "km": 63
+   },
+   {
+    "name": "Sarenga",
+    "name_bn": "সারেঙ্গা",
+    "district": "Bankura",
+    "km": 87
+   },
+   {
+    "name": "Raipur",
+    "name_bn": "রাইপুর",
+    "district": "Bankura",
+    "km": 98
+   },
+   {
+    "name": "Khatra",
+    "name_bn": "খাতড়া",
+    "district": "Bankura",
+    "km": 124
+   },
+   {
+    "name": "Manbazar",
+    "name_bn": "মানবাজার",
+    "district": "Purulia",
+    "km": 168
+   }
+  ],
+  "source": "SH 4 (Goaltore–Sarenga–Raipur Bazar–Khatra–Manbazar), NH 14 (Wikipedia); Bhadutala–Pirakata–Goaltore link from geographic knowledge",
+  "confidence": "medium"
+ },
+ {
+  "code": "MNB-PRL",
+  "name": "Manbazar – Purulia",
+  "name_bn": "মানবাজার – পুরুলিয়া",
+  "stops": [
+   {
+    "name": "Manbazar",
+    "name_bn": "মানবাজার",
+    "district": "Purulia",
+    "km": 0
+   },
+   {
+    "name": "Kenda",
+    "name_bn": "কেন্দা",
+    "district": "Purulia",
+    "km": 24
+   },
+   {
+    "name": "Purulia",
+    "name_bn": "পুরুলিয়া",
+    "district": "Purulia",
+    "km": 46
+   }
+  ],
+  "source": "SH 5 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KGP-PRL",
+  "name": "Kharagpur – Purulia (via Manbazar)",
+  "name_bn": "খড়্গপুর – পুরুলিয়া (ভায়া মানবাজার)",
+  "stops": [
+   {
+    "name": "Kharagpur",
+    "name_bn": "খড়্গপুর",
+    "district": "Paschim Medinipur",
+    "km": 0
+   },
+   {
+    "name": "Medinipur",
+    "name_bn": "মেদিনীপুর",
+    "district": "Paschim Medinipur",
+    "km": 14
+   },
+   {
+    "name": "Bhadutala",
+    "name_bn": "ভাদুতলা",
+    "district": "Paschim Medinipur",
+    "km": 25
+   },
+   {
+    "name": "Pirakata",
+    "name_bn": "পিড়াকাটা",
+    "district": "Paschim Medinipur",
+    "km": 39
+   },
+   {
+    "name": "Goaltore",
+    "name_bn": "গোয়ালতোড়",
+    "district": "Paschim Medinipur",
+    "km": 63
+   },
+   {
+    "name": "Sarenga",
+    "name_bn": "সারেঙ্গা",
+    "district": "Bankura",
+    "km": 87
+   },
+   {
+    "name": "Raipur",
+    "name_bn": "রাইপুর",
+    "district": "Bankura",
+    "km": 98
+   },
+   {
+    "name": "Khatra",
+    "name_bn": "খাতড়া",
+    "district": "Bankura",
+    "km": 124
+   },
+   {
+    "name": "Manbazar",
+    "name_bn": "মানবাজার",
+    "district": "Purulia",
+    "km": 168
+   },
+   {
+    "name": "Kenda",
+    "name_bn": "কেন্দা",
+    "district": "Purulia",
+    "km": 192
+   },
+   {
+    "name": "Purulia",
+    "name_bn": "পুরুলিয়া",
+    "district": "Purulia",
+    "km": 214
+   }
+  ],
+  "source": "SH 4, SH 5, NH 14 (Wikipedia); Bhadutala–Pirakata–Goaltore link from geographic knowledge",
+  "confidence": "medium"
+ },
+ {
+  "code": "PRL-MDN",
+  "name": "Purulia – Medinipur (via Manbazar, Khatra, Goaltore)",
+  "name_bn": "পুরুলিয়া – মেদিনীপুর (ভায়া মানবাজার, খাতড়া, গোয়ালতোড়)",
+  "stops": [
+   {
+    "name": "Purulia",
+    "name_bn": "পুরুলিয়া",
+    "district": "Purulia",
+    "km": 0
+   },
+   {
+    "name": "Kenda",
+    "name_bn": "কেন্দা",
+    "district": "Purulia",
+    "km": 22
+   },
+   {
+    "name": "Manbazar",
+    "name_bn": "মানবাজার",
+    "district": "Purulia",
+    "km": 46
+   },
+   {
+    "name": "Khatra",
+    "name_bn": "খাতড়া",
+    "district": "Bankura",
+    "km": 90
+   },
+   {
+    "name": "Raipur",
+    "name_bn": "রাইপুর",
+    "district": "Bankura",
+    "km": 116
+   },
+   {
+    "name": "Sarenga",
+    "name_bn": "সারেঙ্গা",
+    "district": "Bankura",
+    "km": 127
+   },
+   {
+    "name": "Goaltore",
+    "name_bn": "গোয়ালতোড়",
+    "district": "Paschim Medinipur",
+    "km": 151
+   },
+   {
+    "name": "Chandrakona Road",
+    "name_bn": "চন্দ্রকোনা রোড",
+    "district": "Paschim Medinipur",
+    "km": 172
+   },
+   {
+    "name": "Salboni",
+    "name_bn": "শালবনি",
+    "district": "Paschim Medinipur",
+    "km": 190
+   },
+   {
+    "name": "Medinipur",
+    "name_bn": "মেদিনীপুর",
+    "district": "Paschim Medinipur",
+    "km": 213
+   }
+  ],
+  "source": "SH 5 (Purulia–Manbazar), SH 4 (Manbazar–Chandrakona Road), NH 14 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BNK-BDW",
+  "name": "Bankura – Bandwan",
+  "name_bn": "বাঁকুড়া – বান্দোয়ান",
+  "stops": [
+   {
+    "name": "Bankura",
+    "name_bn": "বাঁকুড়া",
+    "district": "Bankura",
+    "km": 0
+   },
+   {
+    "name": "Indpur",
+    "name_bn": "ইন্দপুর",
+    "district": "Bankura",
+    "km": 20
+   },
+   {
+    "name": "Khatra",
+    "name_bn": "খাতড়া",
+    "district": "Bankura",
+    "km": 38
+   },
+   {
+    "name": "Ranibandh",
+    "name_bn": "রানিবাঁধ",
+    "district": "Bankura",
+    "km": 58
+   },
+   {
+    "name": "Jhilimili",
+    "name_bn": "ঝিলিমিলি",
+    "district": "Bankura",
+    "km": 74
+   },
+   {
+    "name": "Bandwan",
+    "name_bn": "বান্দোয়ান",
+    "district": "Purulia",
+    "km": 95
+   }
+  ],
+  "source": "SH 2 (Bankura–Indpur–Khatra), Ranibandh ('on the Khatra–Jhilimili Road'), SH 5 (Jhilimili–Bandwan) (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BNK-MKT",
+  "name": "Bankura – Mukutmanipur",
+  "name_bn": "বাঁকুড়া – মুকুটমণিপুর",
+  "stops": [
+   {
+    "name": "Bankura",
+    "name_bn": "বাঁকুড়া",
+    "district": "Bankura",
+    "km": 0
+   },
+   {
+    "name": "Indpur",
+    "name_bn": "ইন্দপুর",
+    "district": "Bankura",
+    "km": 20
+   },
+   {
+    "name": "Khatra",
+    "name_bn": "খাতড়া",
+    "district": "Bankura",
+    "km": 38
+   },
+   {
+    "name": "Mukutmanipur",
+    "name_bn": "মুকুটমণিপুর",
+    "district": "Bankura",
+    "km": 50
+   }
+  ],
+  "source": "SH 2 (Wikipedia); Khatra–Mukutmanipur from geographic knowledge",
+  "confidence": "medium"
+ },
+ {
+  "code": "BNK-DGP",
+  "name": "Bankura – Durgapur",
+  "name_bn": "বাঁকুড়া – দুর্গাপুর",
+  "stops": [
+   {
+    "name": "Bankura",
+    "name_bn": "বাঁকুড়া",
+    "district": "Bankura",
+    "km": 0
+   },
+   {
+    "name": "Beliatore",
+    "name_bn": "বেলিয়াতোড়",
+    "district": "Bankura",
+    "km": 21
+   },
+   {
+    "name": "Barjora",
+    "name_bn": "বড়জোড়া",
+    "district": "Bankura",
+    "km": 33
+   },
+   {
+    "name": "Durgapur",
+    "name_bn": "দুর্গাপুর",
+    "district": "Paschim Bardhaman",
+    "km": 45
+   }
+  ],
+  "source": "SH 9 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BNK-ARB",
+  "name": "Bankura – Arambagh",
+  "name_bn": "বাঁকুড়া – আরামবাগ",
+  "stops": [
+   {
+    "name": "Bankura",
+    "name_bn": "বাঁকুড়া",
+    "district": "Bankura",
+    "km": 0
+   },
+   {
+    "name": "Onda",
+    "name_bn": "ওন্দা",
+    "district": "Bankura",
+    "km": 19
+   },
+   {
+    "name": "Bishnupur",
+    "name_bn": "বিষ্ণুপুর",
+    "district": "Bankura",
+    "km": 34
+   },
+   {
+    "name": "Joypur (Bankura)",
+    "name_bn": "জয়পুর",
+    "district": "Bankura",
+    "km": 48
+   },
+   {
+    "name": "Kotulpur",
+    "name_bn": "কোতুলপুর",
+    "district": "Bankura",
+    "km": 68
+   },
+   {
+    "name": "Arambagh",
+    "name_bn": "আরামবাগ",
+    "district": "Hooghly",
+    "km": 90
+   }
+  ],
+  "source": "NH 14, SH 2 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BSN-ARB-JRB",
+  "name": "Bishnupur – Arambagh (via Joyrambati)",
+  "name_bn": "বিষ্ণুপুর – আরামবাগ (ভায়া জয়রামবাটী)",
+  "stops": [
+   {
+    "name": "Bishnupur",
+    "name_bn": "বিষ্ণুপুর",
+    "district": "Bankura",
+    "km": 0
+   },
+   {
+    "name": "Joypur (Bankura)",
+    "name_bn": "জয়পুর",
+    "district": "Bankura",
+    "km": 14
+   },
+   {
+    "name": "Kotulpur",
+    "name_bn": "কোতুলপুর",
+    "district": "Bankura",
+    "km": 34
+   },
+   {
+    "name": "Joyrambati",
+    "name_bn": "জয়রামবাটী",
+    "district": "Bankura",
+    "km": 44
+   },
+   {
+    "name": "Kamarpukur",
+    "name_bn": "কামারপুকুর",
+    "district": "Hooghly",
+    "km": 50
+   },
+   {
+    "name": "Arambagh",
+    "name_bn": "আরামবাগ",
+    "district": "Hooghly",
+    "km": 63
+   }
+  ],
+  "source": "SH 2, SH 7 (Kamarpukur–Arambagh) (Wikipedia); Kotulpur–Joyrambati–Kamarpukur link from geographic knowledge",
+  "confidence": "medium"
+ },
+ {
+  "code": "BSN-KHT",
+  "name": "Bishnupur – Khatra",
+  "name_bn": "বিষ্ণুপুর – খাতড়া",
+  "stops": [
+   {
+    "name": "Bishnupur",
+    "name_bn": "বিষ্ণুপুর",
+    "district": "Bankura",
+    "km": 0
+   },
+   {
+    "name": "Taldangra",
+    "name_bn": "তালডাংরা",
+    "district": "Bankura",
+    "km": 24
+   },
+   {
+    "name": "Simlapal",
+    "name_bn": "সিমলাপাল",
+    "district": "Bankura",
+    "km": 37
+   },
+   {
+    "name": "Khatra",
+    "name_bn": "খাতড়া",
+    "district": "Bankura",
+    "km": 60
+   }
+  ],
+  "source": "SH 2 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BNK-ASN",
+  "name": "Bankura – Asansol",
+  "name_bn": "বাঁকুড়া – আসানসোল",
+  "stops": [
+   {
+    "name": "Bankura",
+    "name_bn": "বাঁকুড়া",
+    "district": "Bankura",
+    "km": 0
+   },
+   {
+    "name": "Amarkanan",
+    "name_bn": "অমরকানন",
+    "district": "Bankura",
+    "km": 18
+   },
+   {
+    "name": "Gangajalghati",
+    "name_bn": "গঙ্গাজলঘাটি",
+    "district": "Bankura",
+    "km": 22
+   },
+   {
+    "name": "Mejia",
+    "name_bn": "মেজিয়া",
+    "district": "Bankura",
+    "km": 38
+   },
+   {
+    "name": "Raniganj",
+    "name_bn": "রানিগঞ্জ",
+    "district": "Paschim Bardhaman",
+    "km": 50
+   },
+   {
+    "name": "Asansol",
+    "name_bn": "আসানসোল",
+    "district": "Paschim Bardhaman",
+    "km": 68
+   }
+  ],
+  "source": "NH 14, NH 19 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BNK-RGP",
+  "name": "Bankura – Raghunathpur",
+  "name_bn": "বাঁকুড়া – রঘুনাথপুর",
+  "stops": [
+   {
+    "name": "Bankura",
+    "name_bn": "বাঁকুড়া",
+    "district": "Bankura",
+    "km": 0
+   },
+   {
+    "name": "Chhatna",
+    "name_bn": "ছাতনা",
+    "district": "Bankura",
+    "km": 13
+   },
+   {
+    "name": "Saltora",
+    "name_bn": "শালতোড়া",
+    "district": "Bankura",
+    "km": 45
+   },
+   {
+    "name": "Santuri",
+    "name_bn": "সাঁতুড়ি",
+    "district": "Purulia",
+    "km": 58
+   },
+   {
+    "name": "Raghunathpur",
+    "name_bn": "রঘুনাথপুর",
+    "district": "Purulia",
+    "km": 76
+   }
+  ],
+  "source": "SH 8 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BNK-BDN-SNM",
+  "name": "Bankura – Bardhaman (via Sonamukhi)",
+  "name_bn": "বাঁকুড়া – বর্ধমান (ভায়া সোনামুখী)",
+  "stops": [
+   {
+    "name": "Bankura",
+    "name_bn": "বাঁকুড়া",
+    "district": "Bankura",
+    "km": 0
+   },
+   {
+    "name": "Beliatore",
+    "name_bn": "বেলিয়াতোড়",
+    "district": "Bankura",
+    "km": 21
+   },
+   {
+    "name": "Sonamukhi",
+    "name_bn": "সোনামুখী",
+    "district": "Bankura",
+    "km": 42
+   },
+   {
+    "name": "Patrasayer",
+    "name_bn": "পাত্রসায়ের",
+    "district": "Bankura",
+    "km": 60
+   },
+   {
+    "name": "Khandaghosh",
+    "name_bn": "খণ্ডঘোষ",
+    "district": "Purba Bardhaman",
+    "km": 90
+   },
+   {
+    "name": "Bardhaman",
+    "name_bn": "বর্ধমান",
+    "district": "Purba Bardhaman",
+    "km": 104
+   }
+  ],
+  "source": "SH 8; Khandaghosh (Wikipedia: SH 8 here is the Bardhaman–Bankura Road)",
+  "confidence": "high"
+ },
+ {
+  "code": "BNK-JGM",
+  "name": "Bankura – Jhargram",
+  "name_bn": "বাঁকুড়া – ঝাড়গ্রাম",
+  "stops": [
+   {
+    "name": "Bankura",
+    "name_bn": "বাঁকুড়া",
+    "district": "Bankura",
+    "km": 0
+   },
+   {
+    "name": "Taldangra",
+    "name_bn": "তালডাংরা",
+    "district": "Bankura",
+    "km": 25
+   },
+   {
+    "name": "Simlapal",
+    "name_bn": "সিমলাপাল",
+    "district": "Bankura",
+    "km": 38
+   },
+   {
+    "name": "Raipur",
+    "name_bn": "রাইপুর",
+    "district": "Bankura",
+    "km": 58
+   },
+   {
+    "name": "Phulkusma",
+    "name_bn": "ফুলকুসমা",
+    "district": "Bankura",
+    "km": 70
+   },
+   {
+    "name": "Silda",
+    "name_bn": "শিলদা",
+    "district": "Jhargram",
+    "km": 90
+   },
+   {
+    "name": "Binpur",
+    "name_bn": "বিনপুর",
+    "district": "Jhargram",
+    "km": 101
+   },
+   {
+    "name": "Dahijuri",
+    "name_bn": "দহিজুড়ি",
+    "district": "Jhargram",
+    "km": 108
+   },
+   {
+    "name": "Jhargram",
+    "name_bn": "ঝাড়গ্রাম",
+    "district": "Jhargram",
+    "km": 118
+   }
+  ],
+  "source": "SH 9, SH 5 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "PRL-ASN",
+  "name": "Purulia – Asansol (via Raghunathpur)",
+  "name_bn": "পুরুলিয়া – আসানসোল (ভায়া রঘুনাথপুর)",
+  "stops": [
+   {
+    "name": "Purulia",
+    "name_bn": "পুরুলিয়া",
+    "district": "Purulia",
+    "km": 0
+   },
+   {
+    "name": "Raghunathpur",
+    "name_bn": "রঘুনাথপুর",
+    "district": "Purulia",
+    "km": 43
+   },
+   {
+    "name": "Parbelia",
+    "name_bn": "পারবেলিয়া",
+    "district": "Purulia",
+    "km": 68
+   },
+   {
+    "name": "Dishergarh",
+    "name_bn": "ডিসেরগড়",
+    "district": "Paschim Bardhaman",
+    "km": 72
+   },
+   {
+    "name": "Neamatpur",
+    "name_bn": "নিয়ামতপুর",
+    "district": "Paschim Bardhaman",
+    "km": 82
+   },
+   {
+    "name": "Asansol",
+    "name_bn": "আসানসোল",
+    "district": "Paschim Bardhaman",
+    "km": 90
+   }
+  ],
+  "source": "SH 5; NH 218 (NH 218A Purulia–Raghunathpur–Dishergarh–Neamatpur) (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "PRL-JLD",
+  "name": "Purulia – Jhalda",
+  "name_bn": "পুরুলিয়া – ঝালদা",
+  "stops": [
+   {
+    "name": "Purulia",
+    "name_bn": "পুরুলিয়া",
+    "district": "Purulia",
+    "km": 0
+   },
+   {
+    "name": "Jhalda",
+    "name_bn": "ঝালদা",
+    "district": "Purulia",
+    "km": 45
+   }
+  ],
+  "source": "NH 314 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "PRL-RNC",
+  "name": "Purulia – Ranchi",
+  "name_bn": "পুরুলিয়া – রাঁচি",
+  "stops": [
+   {
+    "name": "Purulia",
+    "name_bn": "পুরুলিয়া",
+    "district": "Purulia",
+    "km": 0
+   },
+   {
+    "name": "Jhalda",
+    "name_bn": "ঝালদা",
+    "district": "Purulia",
+    "km": 45
+   },
+   {
+    "name": "Tulin",
+    "name_bn": "তুলিন",
+    "district": "Purulia",
+    "km": 52
+   },
+   {
+    "name": "Muri",
+    "name_bn": "মুরি",
+    "district": "Jharkhand",
+    "km": 56
+   },
+   {
+    "name": "Ranchi",
+    "name_bn": "রাঁচি",
+    "district": "Jharkhand",
+    "km": 118
+   }
+  ],
+  "source": "NH 314 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "PRL-BGM",
+  "name": "Purulia – Baghmundi",
+  "name_bn": "পুরুলিয়া – বাঘমুন্ডি",
+  "stops": [
+   {
+    "name": "Purulia",
+    "name_bn": "পুরুলিয়া",
+    "district": "Purulia",
+    "km": 0
+   },
+   {
+    "name": "Balarampur",
+    "name_bn": "বলরামপুর",
+    "district": "Purulia",
+    "km": 33
+   },
+   {
+    "name": "Baghmundi",
+    "name_bn": "বাঘমুন্ডি",
+    "district": "Purulia",
+    "km": 62
+   }
+  ],
+  "source": "NH 18, SH 4 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "JLD-BLR",
+  "name": "Jhalda – Balarampur",
+  "name_bn": "ঝালদা – বলরামপুর",
+  "stops": [
+   {
+    "name": "Jhalda",
+    "name_bn": "ঝালদা",
+    "district": "Purulia",
+    "km": 0
+   },
+   {
+    "name": "Baghmundi",
+    "name_bn": "বাঘমুন্ডি",
+    "district": "Purulia",
+    "km": 33
+   },
+   {
+    "name": "Balarampur",
+    "name_bn": "বলরামপুর",
+    "district": "Purulia",
+    "km": 62
+   }
+  ],
+  "source": "SH 4 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BLR-MNB",
+  "name": "Balarampur – Manbazar",
+  "name_bn": "বলরামপুর – মানবাজার",
+  "stops": [
+   {
+    "name": "Balarampur",
+    "name_bn": "বলরামপুর",
+    "district": "Purulia",
+    "km": 0
+   },
+   {
+    "name": "Barabazar",
+    "name_bn": "বরাবাজার",
+    "district": "Purulia",
+    "km": 25
+   },
+   {
+    "name": "Manbazar",
+    "name_bn": "মানবাজার",
+    "district": "Purulia",
+    "km": 55
+   }
+  ],
+  "source": "SH 4 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "PRL-BDW",
+  "name": "Purulia – Bandwan (via Barabazar)",
+  "name_bn": "পুরুলিয়া – বান্দোয়ান (ভায়া বরাবাজার)",
+  "stops": [
+   {
+    "name": "Purulia",
+    "name_bn": "পুরুলিয়া",
+    "district": "Purulia",
+    "km": 0
+   },
+   {
+    "name": "Chakoltore",
+    "name_bn": "চাকলতোড়",
+    "district": "Purulia",
+    "km": 14
+   },
+   {
+    "name": "Barabazar",
+    "name_bn": "বরাবাজার",
+    "district": "Purulia",
+    "km": 38
+   },
+   {
+    "name": "Bandwan",
+    "name_bn": "বান্দোয়ান",
+    "district": "Purulia",
+    "km": 72
+   }
+  ],
+  "source": "NH 218 (NH 218B Purulia–Chaklator–Barabazar–Banduan); Bandwan (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "MNB-BDW",
+  "name": "Manbazar – Bandwan",
+  "name_bn": "মানবাজার – বান্দোয়ান",
+  "stops": [
+   {
+    "name": "Manbazar",
+    "name_bn": "মানবাজার",
+    "district": "Purulia",
+    "km": 0
+   },
+   {
+    "name": "Bandwan",
+    "name_bn": "বান্দোয়ান",
+    "district": "Purulia",
+    "km": 33
+   }
+  ],
+  "source": "SH 5 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "PRL-JSR",
+  "name": "Purulia – Jamshedpur (Tatanagar)",
+  "name_bn": "পুরুলিয়া – জামশেদপুর (টাটানগর)",
+  "stops": [
+   {
+    "name": "Purulia",
+    "name_bn": "পুরুলিয়া",
+    "district": "Purulia",
+    "km": 0
+   },
+   {
+    "name": "Balarampur",
+    "name_bn": "বলরামপুর",
+    "district": "Purulia",
+    "km": 33
+   },
+   {
+    "name": "Chandil",
+    "name_bn": "চান্ডিল",
+    "district": "Jharkhand",
+    "km": 62
+   },
+   {
+    "name": "Jamshedpur (Tatanagar)",
+    "name_bn": "জামশেদপুর (টাটানগর)",
+    "district": "Jharkhand",
+    "km": 90
+   }
+  ],
+  "source": "NH 18 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "PRL-DHN",
+  "name": "Purulia – Dhanbad",
+  "name_bn": "পুরুলিয়া – ধানবাদ",
+  "stops": [
+   {
+    "name": "Purulia",
+    "name_bn": "পুরুলিয়া",
+    "district": "Purulia",
+    "km": 0
+   },
+   {
+    "name": "Chas",
+    "name_bn": "চাস",
+    "district": "Jharkhand",
+    "km": 56
+   },
+   {
+    "name": "Dhanbad",
+    "name_bn": "ধানবাদ",
+    "district": "Jharkhand",
+    "km": 98
+   }
+  ],
+  "source": "NH 18 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "HUR-RGP",
+  "name": "Hura – Raghunathpur",
+  "name_bn": "হুড়া – রঘুনাথপুর",
+  "stops": [
+   {
+    "name": "Hura",
+    "name_bn": "হুড়া",
+    "district": "Purulia",
+    "km": 0
+   },
+   {
+    "name": "Kashipur",
+    "name_bn": "কাশীপুর",
+    "district": "Purulia",
+    "km": 17
+   },
+   {
+    "name": "Adra",
+    "name_bn": "আদ্রা",
+    "district": "Purulia",
+    "km": 30
+   },
+   {
+    "name": "Raghunathpur",
+    "name_bn": "রঘুনাথপুর",
+    "district": "Purulia",
+    "km": 37
+   }
+  ],
+  "source": "Hura, Raghunathpur (Wikipedia: Kashipur–Hura Road, Raghunathpur–Adra–Hura road)",
+  "confidence": "medium"
+ },
+ {
+  "code": "MDN-JGM",
+  "name": "Medinipur – Jhargram",
+  "name_bn": "মেদিনীপুর – ঝাড়গ্রাম",
+  "stops": [
+   {
+    "name": "Medinipur",
+    "name_bn": "মেদিনীপুর",
+    "district": "Paschim Medinipur",
+    "km": 0
+   },
+   {
+    "name": "Dherua",
+    "name_bn": "ধেড়ুয়া",
+    "district": "Paschim Medinipur",
+    "km": 18
+   },
+   {
+    "name": "Jhargram",
+    "name_bn": "ঝাড়গ্রাম",
+    "district": "Jhargram",
+    "km": 40
+   }
+  ],
+  "source": "Jhargram (Wikipedia: 'Medinipur 40 km over Dherua–Medinipur Road')",
+  "confidence": "high"
+ },
+ {
+  "code": "JGM-KGP",
+  "name": "Jhargram – Kharagpur",
+  "name_bn": "ঝাড়গ্রাম – খড়্গপুর",
+  "stops": [
+   {
+    "name": "Jhargram",
+    "name_bn": "ঝাড়গ্রাম",
+    "district": "Jhargram",
+    "km": 0
+   },
+   {
+    "name": "Lodhasuli",
+    "name_bn": "লোধাশুলি",
+    "district": "Jhargram",
+    "km": 15
+   },
+   {
+    "name": "Kharagpur",
+    "name_bn": "খড়্গপুর",
+    "district": "Paschim Medinipur",
+    "km": 44
+   }
+  ],
+  "source": "SH 5, NH 49; Lodhasuli (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "JGM-BLP",
+  "name": "Jhargram – Belpahari",
+  "name_bn": "ঝাড়গ্রাম – বেলপাহাড়ি",
+  "stops": [
+   {
+    "name": "Jhargram",
+    "name_bn": "ঝাড়গ্রাম",
+    "district": "Jhargram",
+    "km": 0
+   },
+   {
+    "name": "Dahijuri",
+    "name_bn": "দহিজুড়ি",
+    "district": "Jhargram",
+    "km": 10
+   },
+   {
+    "name": "Binpur",
+    "name_bn": "বিনপুর",
+    "district": "Jhargram",
+    "km": 17
+   },
+   {
+    "name": "Silda",
+    "name_bn": "শিলদা",
+    "district": "Jhargram",
+    "km": 28
+   },
+   {
+    "name": "Belpahari",
+    "name_bn": "বেলপাহাড়ি",
+    "district": "Jhargram",
+    "km": 40
+   }
+  ],
+  "source": "SH 5 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "JGM-BDW",
+  "name": "Jhargram – Bandwan",
+  "name_bn": "ঝাড়গ্রাম – বান্দোয়ান",
+  "stops": [
+   {
+    "name": "Jhargram",
+    "name_bn": "ঝাড়গ্রাম",
+    "district": "Jhargram",
+    "km": 0
+   },
+   {
+    "name": "Dahijuri",
+    "name_bn": "দহিজুড়ি",
+    "district": "Jhargram",
+    "km": 10
+   },
+   {
+    "name": "Binpur",
+    "name_bn": "বিনপুর",
+    "district": "Jhargram",
+    "km": 17
+   },
+   {
+    "name": "Silda",
+    "name_bn": "শিলদা",
+    "district": "Jhargram",
+    "km": 28
+   },
+   {
+    "name": "Belpahari",
+    "name_bn": "বেলপাহাড়ি",
+    "district": "Jhargram",
+    "km": 40
+   },
+   {
+    "name": "Jhilimili",
+    "name_bn": "ঝিলিমিলি",
+    "district": "Bankura",
+    "km": 66
+   },
+   {
+    "name": "Bandwan",
+    "name_bn": "বান্দোয়ান",
+    "district": "Purulia",
+    "km": 87
+   }
+  ],
+  "source": "SH 5 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "JGM-GPB",
+  "name": "Jhargram – Gopiballavpur",
+  "name_bn": "ঝাড়গ্রাম – গোপীবল্লভপুর",
+  "stops": [
+   {
+    "name": "Jhargram",
+    "name_bn": "ঝাড়গ্রাম",
+    "district": "Jhargram",
+    "km": 0
+   },
+   {
+    "name": "Chilkigarh",
+    "name_bn": "চিল্কিগড়",
+    "district": "Jhargram",
+    "km": 13
+   },
+   {
+    "name": "Gopiballavpur",
+    "name_bn": "গোপীবল্লভপুর",
+    "district": "Jhargram",
+    "km": 42
+   }
+  ],
+  "source": "SH 9 (Gidhni–Chilkigarh–Gopiballavpur) (Wikipedia); Jhargram–Chilkigarh link from geographic knowledge",
+  "confidence": "medium"
+ },
+ {
+  "code": "GPB-NYG",
+  "name": "Gopiballavpur – Nayagram",
+  "name_bn": "গোপীবল্লভপুর – নয়াগ্রাম",
+  "stops": [
+   {
+    "name": "Gopiballavpur",
+    "name_bn": "গোপীবল্লভপুর",
+    "district": "Jhargram",
+    "km": 0
+   },
+   {
+    "name": "Nayagram",
+    "name_bn": "নয়াগ্রাম",
+    "district": "Jhargram",
+    "km": 25
+   }
+  ],
+  "source": "SH 9 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "MDN-GTL",
+  "name": "Medinipur – Ghatal",
+  "name_bn": "মেদিনীপুর – ঘাটাল",
+  "stops": [
+   {
+    "name": "Medinipur",
+    "name_bn": "মেদিনীপুর",
+    "district": "Paschim Medinipur",
+    "km": 0
+   },
+   {
+    "name": "Keshpur",
+    "name_bn": "কেশপুর",
+    "district": "Paschim Medinipur",
+    "km": 24
+   },
+   {
+    "name": "Chandrakona",
+    "name_bn": "চন্দ্রকোনা",
+    "district": "Paschim Medinipur",
+    "km": 44
+   },
+   {
+    "name": "Khirpai",
+    "name_bn": "ক্ষীরপাই",
+    "district": "Paschim Medinipur",
+    "km": 52
+   },
+   {
+    "name": "Ghatal",
+    "name_bn": "ঘাটাল",
+    "district": "Paschim Medinipur",
+    "km": 61
+   }
+  ],
+  "source": "SH 7, SH 4 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "MDN-ARB",
+  "name": "Medinipur – Arambagh",
+  "name_bn": "মেদিনীপুর – আরামবাগ",
+  "stops": [
+   {
+    "name": "Medinipur",
+    "name_bn": "মেদিনীপুর",
+    "district": "Paschim Medinipur",
+    "km": 0
+   },
+   {
+    "name": "Keshpur",
+    "name_bn": "কেশপুর",
+    "district": "Paschim Medinipur",
+    "km": 24
+   },
+   {
+    "name": "Chandrakona",
+    "name_bn": "চন্দ্রকোনা",
+    "district": "Paschim Medinipur",
+    "km": 44
+   },
+   {
+    "name": "Khirpai",
+    "name_bn": "ক্ষীরপাই",
+    "district": "Paschim Medinipur",
+    "km": 52
+   },
+   {
+    "name": "Kamarpukur",
+    "name_bn": "কামারপুকুর",
+    "district": "Hooghly",
+    "km": 80
+   },
+   {
+    "name": "Arambagh",
+    "name_bn": "আরামবাগ",
+    "district": "Hooghly",
+    "km": 93
+   }
+  ],
+  "source": "SH 7 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "GTL-CKR",
+  "name": "Ghatal – Goaltore",
+  "name_bn": "ঘাটাল – গোয়ালতোড়",
+  "stops": [
+   {
+    "name": "Ghatal",
+    "name_bn": "ঘাটাল",
+    "district": "Paschim Medinipur",
+    "km": 0
+   },
+   {
+    "name": "Khirpai",
+    "name_bn": "ক্ষীরপাই",
+    "district": "Paschim Medinipur",
+    "km": 9
+   },
+   {
+    "name": "Chandrakona",
+    "name_bn": "চন্দ্রকোনা",
+    "district": "Paschim Medinipur",
+    "km": 17
+   },
+   {
+    "name": "Chandrakona Road",
+    "name_bn": "চন্দ্রকোনা রোড",
+    "district": "Paschim Medinipur",
+    "km": 38
+   },
+   {
+    "name": "Goaltore",
+    "name_bn": "গোয়ালতোড়",
+    "district": "Paschim Medinipur",
+    "km": 59
+   }
+  ],
+  "source": "SH 4 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "GTL-TMK",
+  "name": "Ghatal – Tamluk",
+  "name_bn": "ঘাটাল – তমলুক",
+  "stops": [
+   {
+    "name": "Ghatal",
+    "name_bn": "ঘাটাল",
+    "district": "Paschim Medinipur",
+    "km": 0
+   },
+   {
+    "name": "Daspur",
+    "name_bn": "দাসপুর",
+    "district": "Paschim Medinipur",
+    "km": 12
+   },
+   {
+    "name": "Panskura",
+    "name_bn": "পাঁশকুড়া",
+    "district": "Purba Medinipur",
+    "km": 34
+   },
+   {
+    "name": "Tamluk",
+    "name_bn": "তমলুক",
+    "district": "Purba Medinipur",
+    "km": 58
+   }
+  ],
+  "source": "SH 4 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KGP-DTN",
+  "name": "Kharagpur – Dantan",
+  "name_bn": "খড়্গপুর – দাঁতন",
+  "stops": [
+   {
+    "name": "Kharagpur",
+    "name_bn": "খড়্গপুর",
+    "district": "Paschim Medinipur",
+    "km": 0
+   },
+   {
+    "name": "Narayangarh",
+    "name_bn": "নারায়ণগড়",
+    "district": "Paschim Medinipur",
+    "km": 22
+   },
+   {
+    "name": "Belda",
+    "name_bn": "বেলদা",
+    "district": "Paschim Medinipur",
+    "km": 33
+   },
+   {
+    "name": "Dantan",
+    "name_bn": "দাঁতন",
+    "district": "Paschim Medinipur",
+    "km": 53
+   }
+  ],
+  "source": "NH 16; Narayangarh, Belda, Dantan (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KGP-CTI",
+  "name": "Kharagpur – Contai",
+  "name_bn": "খড়্গপুর – কাঁথি",
+  "stops": [
+   {
+    "name": "Kharagpur",
+    "name_bn": "খড়্গপুর",
+    "district": "Paschim Medinipur",
+    "km": 0
+   },
+   {
+    "name": "Narayangarh",
+    "name_bn": "নারায়ণগড়",
+    "district": "Paschim Medinipur",
+    "km": 22
+   },
+   {
+    "name": "Belda",
+    "name_bn": "বেলদা",
+    "district": "Paschim Medinipur",
+    "km": 33
+   },
+   {
+    "name": "Egra",
+    "name_bn": "এগরা",
+    "district": "Purba Medinipur",
+    "km": 62
+   },
+   {
+    "name": "Contai",
+    "name_bn": "কাঁথি",
+    "district": "Purba Medinipur",
+    "km": 90
+   }
+  ],
+  "source": "NH 16, SH 5; Belda (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KGP-DGH",
+  "name": "Kharagpur – Digha (via Belda, Egra)",
+  "name_bn": "খড়্গপুর – দিঘা (ভায়া বেলদা, এগরা)",
+  "stops": [
+   {
+    "name": "Kharagpur",
+    "name_bn": "খড়্গপুর",
+    "district": "Paschim Medinipur",
+    "km": 0
+   },
+   {
+    "name": "Narayangarh",
+    "name_bn": "নারায়ণগড়",
+    "district": "Paschim Medinipur",
+    "km": 22
+   },
+   {
+    "name": "Belda",
+    "name_bn": "বেলদা",
+    "district": "Paschim Medinipur",
+    "km": 33
+   },
+   {
+    "name": "Egra",
+    "name_bn": "এগরা",
+    "district": "Purba Medinipur",
+    "km": 62
+   },
+   {
+    "name": "Ramnagar",
+    "name_bn": "রামনগর",
+    "district": "Purba Medinipur",
+    "km": 90
+   },
+   {
+    "name": "Digha",
+    "name_bn": "দিঘা",
+    "district": "Purba Medinipur",
+    "km": 101
+   }
+  ],
+  "source": "NH 16, SH 5; Ramnagar (Wikipedia: Egra–Ramnagar Road meets SH 4 at Ramnagar); SH 4",
+  "confidence": "high"
+ },
+ {
+  "code": "KGP-DGH-CTI",
+  "name": "Kharagpur – Digha (via Egra, Contai)",
+  "name_bn": "খড়্গপুর – দিঘা (ভায়া এগরা, কাঁথি)",
+  "stops": [
+   {
+    "name": "Kharagpur",
+    "name_bn": "খড়্গপুর",
+    "district": "Paschim Medinipur",
+    "km": 0
+   },
+   {
+    "name": "Narayangarh",
+    "name_bn": "নারায়ণগড়",
+    "district": "Paschim Medinipur",
+    "km": 22
+   },
+   {
+    "name": "Belda",
+    "name_bn": "বেলদা",
+    "district": "Paschim Medinipur",
+    "km": 33
+   },
+   {
+    "name": "Egra",
+    "name_bn": "এগরা",
+    "district": "Purba Medinipur",
+    "km": 62
+   },
+   {
+    "name": "Contai",
+    "name_bn": "কাঁথি",
+    "district": "Purba Medinipur",
+    "km": 90
+   },
+   {
+    "name": "Ramnagar",
+    "name_bn": "রামনগর",
+    "district": "Purba Medinipur",
+    "km": 111
+   },
+   {
+    "name": "Digha",
+    "name_bn": "দিঘা",
+    "district": "Purba Medinipur",
+    "km": 122
+   }
+  ],
+  "source": "NH 16, SH 5, NH 116B / SH 4 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KGP-KSY",
+  "name": "Kharagpur – Belda (via Keshiary)",
+  "name_bn": "খড়্গপুর – বেলদা (ভায়া কেশিয়াড়ি)",
+  "stops": [
+   {
+    "name": "Kharagpur",
+    "name_bn": "খড়্গপুর",
+    "district": "Paschim Medinipur",
+    "km": 0
+   },
+   {
+    "name": "Salua",
+    "name_bn": "সালুয়া",
+    "district": "Paschim Medinipur",
+    "km": 6
+   },
+   {
+    "name": "Keshiary",
+    "name_bn": "কেশিয়াড়ি",
+    "district": "Paschim Medinipur",
+    "km": 25
+   },
+   {
+    "name": "Belda",
+    "name_bn": "বেলদা",
+    "district": "Paschim Medinipur",
+    "km": 45
+   }
+  ],
+  "source": "SH 5 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KGP-JSR",
+  "name": "Kharagpur – Jamshedpur (Tatanagar)",
+  "name_bn": "খড়্গপুর – জামশেদপুর (টাটানগর)",
+  "stops": [
+   {
+    "name": "Kharagpur",
+    "name_bn": "খড়্গপুর",
+    "district": "Paschim Medinipur",
+    "km": 0
+   },
+   {
+    "name": "Lodhasuli",
+    "name_bn": "লোধাশুলি",
+    "district": "Jhargram",
+    "km": 28
+   },
+   {
+    "name": "Baharagora",
+    "name_bn": "বহরাগোড়া",
+    "district": "Jharkhand",
+    "km": 82
+   },
+   {
+    "name": "Ghatshila",
+    "name_bn": "ঘাটশিলা",
+    "district": "Jharkhand",
+    "km": 125
+   },
+   {
+    "name": "Jamshedpur (Tatanagar)",
+    "name_bn": "জামশেদপুর (টাটানগর)",
+    "district": "Jharkhand",
+    "km": 168
+   }
+  ],
+  "source": "NH 49, NH 18 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "SRI-BLP",
+  "name": "Suri – Bolpur",
+  "name_bn": "সিউড়ি – বোলপুর",
+  "stops": [
+   {
+    "name": "Suri",
+    "name_bn": "সিউড়ি",
+    "district": "Birbhum",
+    "km": 0
+   },
+   {
+    "name": "Purandarpur",
+    "name_bn": "পুরন্দরপুর",
+    "district": "Birbhum",
+    "km": 12
+   },
+   {
+    "name": "Panrui",
+    "name_bn": "পাঁড়ুই",
+    "district": "Birbhum",
+    "km": 22
+   },
+   {
+    "name": "Bolpur",
+    "name_bn": "বোলপুর",
+    "district": "Birbhum",
+    "km": 35
+   }
+  ],
+  "source": "NH 14 (Suri–Purandarpur–Panrui sub-route); Bolpur (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "SRI-RPH",
+  "name": "Suri – Rampurhat",
+  "name_bn": "সিউড়ি – রামপুরহাট",
+  "stops": [
+   {
+    "name": "Suri",
+    "name_bn": "সিউড়ি",
+    "district": "Birbhum",
+    "km": 0
+   },
+   {
+    "name": "Mohammad Bazar",
+    "name_bn": "মহম্মদবাজার",
+    "district": "Birbhum",
+    "km": 12
+   },
+   {
+    "name": "Deucha",
+    "name_bn": "দেউচা",
+    "district": "Birbhum",
+    "km": 20
+   },
+   {
+    "name": "Mallarpur",
+    "name_bn": "মল্লারপুর",
+    "district": "Birbhum",
+    "km": 33
+   },
+   {
+    "name": "Rampurhat",
+    "name_bn": "রামপুরহাট",
+    "district": "Birbhum",
+    "km": 45
+   }
+  ],
+  "source": "NH 14 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "RPH-MRI",
+  "name": "Rampurhat – Murarai",
+  "name_bn": "রামপুরহাট – মুরারই",
+  "stops": [
+   {
+    "name": "Rampurhat",
+    "name_bn": "রামপুরহাট",
+    "district": "Birbhum",
+    "km": 0
+   },
+   {
+    "name": "Nalhati",
+    "name_bn": "নলহাটি",
+    "district": "Birbhum",
+    "km": 15
+   },
+   {
+    "name": "Murarai",
+    "name_bn": "মুরারই",
+    "district": "Birbhum",
+    "km": 33
+   }
+  ],
+  "source": "NH 14, SH 7 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "RPH-MGM",
+  "name": "Rampurhat – Morgram",
+  "name_bn": "রামপুরহাট – মোরগ্রাম",
+  "stops": [
+   {
+    "name": "Rampurhat",
+    "name_bn": "রামপুরহাট",
+    "district": "Birbhum",
+    "km": 0
+   },
+   {
+    "name": "Nalhati",
+    "name_bn": "নলহাটি",
+    "district": "Birbhum",
+    "km": 15
+   },
+   {
+    "name": "Morgram",
+    "name_bn": "মোরগ্রাম",
+    "district": "Murshidabad",
+    "km": 35
+   }
+  ],
+  "source": "NH 14 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "RPH-TRP",
+  "name": "Rampurhat – Tarapith",
+  "name_bn": "রামপুরহাট – তারাপীঠ",
+  "stops": [
+   {
+    "name": "Rampurhat",
+    "name_bn": "রামপুরহাট",
+    "district": "Birbhum",
+    "km": 0
+   },
+   {
+    "name": "Tarapith",
+    "name_bn": "তারাপীঠ",
+    "district": "Birbhum",
+    "km": 9
+   }
+  ],
+  "source": "Tarapith (Wikipedia)",
+  "confidence": "medium"
+ },
+ {
+  "code": "SRI-ASN",
+  "name": "Suri – Asansol",
+  "name_bn": "সিউড়ি – আসানসোল",
+  "stops": [
+   {
+    "name": "Suri",
+    "name_bn": "সিউড়ি",
+    "district": "Birbhum",
+    "km": 0
+   },
+   {
+    "name": "Dubrajpur",
+    "name_bn": "দুবরাজপুর",
+    "district": "Birbhum",
+    "km": 20
+   },
+   {
+    "name": "Pandabeswar",
+    "name_bn": "পাণ্ডবেশ্বর",
+    "district": "Paschim Bardhaman",
+    "km": 40
+   },
+   {
+    "name": "Raniganj",
+    "name_bn": "রানিগঞ্জ",
+    "district": "Paschim Bardhaman",
+    "km": 62
+   },
+   {
+    "name": "Asansol",
+    "name_bn": "আসানসোল",
+    "district": "Paschim Bardhaman",
+    "km": 80
+   }
+  ],
+  "source": "NH 14, NH 19 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "SRI-DGP",
+  "name": "Suri – Durgapur",
+  "name_bn": "সিউড়ি – দুর্গাপুর",
+  "stops": [
+   {
+    "name": "Suri",
+    "name_bn": "সিউড়ি",
+    "district": "Birbhum",
+    "km": 0
+   },
+   {
+    "name": "Dubrajpur",
+    "name_bn": "দুবরাজপুর",
+    "district": "Birbhum",
+    "km": 20
+   },
+   {
+    "name": "Hetampur",
+    "name_bn": "হেতমপুর",
+    "district": "Birbhum",
+    "km": 24
+   },
+   {
+    "name": "Ilambazar",
+    "name_bn": "ইলামবাজার",
+    "district": "Birbhum",
+    "km": 44
+   },
+   {
+    "name": "Kanksa",
+    "name_bn": "কাঁকসা",
+    "district": "Paschim Bardhaman",
+    "km": 67
+   },
+   {
+    "name": "Panagarh",
+    "name_bn": "পানাগড়",
+    "district": "Paschim Bardhaman",
+    "km": 71
+   },
+   {
+    "name": "Durgapur",
+    "name_bn": "দুর্গাপুর",
+    "district": "Paschim Bardhaman",
+    "km": 88
+   }
+  ],
+  "source": "Panagarh–Morgram Highway; SH 14; NH 19 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BLP-DGP",
+  "name": "Bolpur – Durgapur",
+  "name_bn": "বোলপুর – দুর্গাপুর",
+  "stops": [
+   {
+    "name": "Bolpur",
+    "name_bn": "বোলপুর",
+    "district": "Birbhum",
+    "km": 0
+   },
+   {
+    "name": "Ilambazar",
+    "name_bn": "ইলামবাজার",
+    "district": "Birbhum",
+    "km": 17
+   },
+   {
+    "name": "Kanksa",
+    "name_bn": "কাঁকসা",
+    "district": "Paschim Bardhaman",
+    "km": 40
+   },
+   {
+    "name": "Panagarh",
+    "name_bn": "পানাগড়",
+    "district": "Paschim Bardhaman",
+    "km": 44
+   },
+   {
+    "name": "Durgapur",
+    "name_bn": "দুর্গাপুর",
+    "district": "Paschim Bardhaman",
+    "km": 61
+   }
+  ],
+  "source": "SH 14; Bolpur, Ilambazar (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "SRI-SNT",
+  "name": "Suri – Sainthia",
+  "name_bn": "সিউড়ি – সাঁইথিয়া",
+  "stops": [
+   {
+    "name": "Suri",
+    "name_bn": "সিউড়ি",
+    "district": "Birbhum",
+    "km": 0
+   },
+   {
+    "name": "Sainthia",
+    "name_bn": "সাঁইথিয়া",
+    "district": "Birbhum",
+    "km": 18
+   }
+  ],
+  "source": "Sainthia (Wikipedia); direct Suri–Sainthia road from geographic knowledge",
+  "confidence": "medium"
+ },
+ {
+  "code": "SNT-BHP",
+  "name": "Sainthia – Berhampore",
+  "name_bn": "সাঁইথিয়া – বহরমপুর",
+  "stops": [
+   {
+    "name": "Sainthia",
+    "name_bn": "সাঁইথিয়া",
+    "district": "Birbhum",
+    "km": 0
+   },
+   {
+    "name": "Kotasur",
+    "name_bn": "কোটাসুর",
+    "district": "Birbhum",
+    "km": 10
+   },
+   {
+    "name": "Kandi",
+    "name_bn": "কান্দি",
+    "district": "Murshidabad",
+    "km": 45
+   },
+   {
+    "name": "Gokarna",
+    "name_bn": "গোকর্ণ",
+    "district": "Murshidabad",
+    "km": 55
+   },
+   {
+    "name": "Berhampore",
+    "name_bn": "বহরমপুর",
+    "district": "Murshidabad",
+    "km": 75
+   }
+  ],
+  "source": "SH 11 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "RPH-BLP",
+  "name": "Rampurhat – Bolpur",
+  "name_bn": "রামপুরহাট – বোলপুর",
+  "stops": [
+   {
+    "name": "Rampurhat",
+    "name_bn": "রামপুরহাট",
+    "district": "Birbhum",
+    "km": 0
+   },
+   {
+    "name": "Mallarpur",
+    "name_bn": "মল্লারপুর",
+    "district": "Birbhum",
+    "km": 12
+   },
+   {
+    "name": "Sainthia",
+    "name_bn": "সাঁইথিয়া",
+    "district": "Birbhum",
+    "km": 32
+   },
+   {
+    "name": "Ahmadpur",
+    "name_bn": "আহমদপুর",
+    "district": "Birbhum",
+    "km": 45
+   },
+   {
+    "name": "Bolpur",
+    "name_bn": "বোলপুর",
+    "district": "Birbhum",
+    "km": 65
+   }
+  ],
+  "source": "NH 14, NH 114 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BLP-BDN",
+  "name": "Bolpur – Bardhaman",
+  "name_bn": "বোলপুর – বর্ধমান",
+  "stops": [
+   {
+    "name": "Bolpur",
+    "name_bn": "বোলপুর",
+    "district": "Birbhum",
+    "km": 0
+   },
+   {
+    "name": "Bhedia",
+    "name_bn": "ভেদিয়া",
+    "district": "Purba Bardhaman",
+    "km": 12
+   },
+   {
+    "name": "Guskara",
+    "name_bn": "গুসকরা",
+    "district": "Purba Bardhaman",
+    "km": 22
+   },
+   {
+    "name": "Talit",
+    "name_bn": "তালিত",
+    "district": "Purba Bardhaman",
+    "km": 45
+   },
+   {
+    "name": "Bardhaman",
+    "name_bn": "বর্ধমান",
+    "district": "Purba Bardhaman",
+    "km": 52
+   }
+  ],
+  "source": "NH 114 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "SRI-KTW",
+  "name": "Suri – Katwa",
+  "name_bn": "সিউড়ি – কাটোয়া",
+  "stops": [
+   {
+    "name": "Suri",
+    "name_bn": "সিউড়ি",
+    "district": "Birbhum",
+    "km": 0
+   },
+   {
+    "name": "Purandarpur",
+    "name_bn": "পুরন্দরপুর",
+    "district": "Birbhum",
+    "km": 12
+   },
+   {
+    "name": "Ahmadpur",
+    "name_bn": "আহমদপুর",
+    "district": "Birbhum",
+    "km": 22
+   },
+   {
+    "name": "Labhpur",
+    "name_bn": "লাভপুর",
+    "district": "Birbhum",
+    "km": 33
+   },
+   {
+    "name": "Kirnahar",
+    "name_bn": "কীর্ণাহার",
+    "district": "Birbhum",
+    "km": 44
+   },
+   {
+    "name": "Katwa",
+    "name_bn": "কাটোয়া",
+    "district": "Purba Bardhaman",
+    "km": 78
+   }
+  ],
+  "source": "SH 6 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "SRI-RJN",
+  "name": "Suri – Rajnagar",
+  "name_bn": "সিউড়ি – রাজনগর",
+  "stops": [
+   {
+    "name": "Suri",
+    "name_bn": "সিউড়ি",
+    "district": "Birbhum",
+    "km": 0
+   },
+   {
+    "name": "Rajnagar",
+    "name_bn": "রাজনগর",
+    "district": "Birbhum",
+    "km": 24
+   }
+  ],
+  "source": "SH 6, NH 419 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "SRI-DMK",
+  "name": "Suri – Dumka",
+  "name_bn": "সিউড়ি – দুমকা",
+  "stops": [
+   {
+    "name": "Suri",
+    "name_bn": "সিউড়ি",
+    "district": "Birbhum",
+    "km": 0
+   },
+   {
+    "name": "Massanjore",
+    "name_bn": "ম্যাসাঞ্জোর",
+    "district": "Jharkhand",
+    "km": 35
+   },
+   {
+    "name": "Dumka",
+    "name_bn": "দুমকা",
+    "district": "Jharkhand",
+    "km": 63
+   }
+  ],
+  "source": "Bolpur (Wikipedia: road via Suri to Massanjore and Dumka)",
+  "confidence": "medium"
+ },
+ {
+  "code": "RPH-DMK",
+  "name": "Rampurhat – Dumka",
+  "name_bn": "রামপুরহাট – দুমকা",
+  "stops": [
+   {
+    "name": "Rampurhat",
+    "name_bn": "রামপুরহাট",
+    "district": "Birbhum",
+    "km": 0
+   },
+   {
+    "name": "Dumka",
+    "name_bn": "দুমকা",
+    "district": "Jharkhand",
+    "km": 65
+   }
+  ],
+  "source": "NH 114A (Wikipedia)",
+  "confidence": "medium"
+ },
+ {
+  "code": "KOL-KGP",
+  "name": "Kolkata – Kharagpur",
+  "name_bn": "কলকাতা – খড়্গপুর",
+  "stops": [
+   {
+    "name": "Kolkata",
+    "name_bn": "কলকাতা",
+    "district": "Kolkata",
+    "km": 0
+   },
+   {
+    "name": "Uluberia",
+    "name_bn": "উলুবেড়িয়া",
+    "district": "Howrah",
+    "km": 40
+   },
+   {
+    "name": "Bagnan",
+    "name_bn": "বাগনান",
+    "district": "Howrah",
+    "km": 55
+   },
+   {
+    "name": "Kolaghat",
+    "name_bn": "কোলাঘাট",
+    "district": "Purba Medinipur",
+    "km": 70
+   },
+   {
+    "name": "Mecheda",
+    "name_bn": "মেচেদা",
+    "district": "Purba Medinipur",
+    "km": 74
+   },
+   {
+    "name": "Panskura",
+    "name_bn": "পাঁশকুড়া",
+    "district": "Purba Medinipur",
+    "km": 84
+   },
+   {
+    "name": "Debra",
+    "name_bn": "ডেবরা",
+    "district": "Paschim Medinipur",
+    "km": 105
+   },
+   {
+    "name": "Kharagpur",
+    "name_bn": "খড়্গপুর",
+    "district": "Paschim Medinipur",
+    "km": 130
+   }
+  ],
+  "source": "NH 16; NH 116; Debra (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KOL-MDN",
+  "name": "Kolkata – Medinipur",
+  "name_bn": "কলকাতা – মেদিনীপুর",
+  "stops": [
+   {
+    "name": "Kolkata",
+    "name_bn": "কলকাতা",
+    "district": "Kolkata",
+    "km": 0
+   },
+   {
+    "name": "Uluberia",
+    "name_bn": "উলুবেড়িয়া",
+    "district": "Howrah",
+    "km": 40
+   },
+   {
+    "name": "Bagnan",
+    "name_bn": "বাগনান",
+    "district": "Howrah",
+    "km": 55
+   },
+   {
+    "name": "Kolaghat",
+    "name_bn": "কোলাঘাট",
+    "district": "Purba Medinipur",
+    "km": 70
+   },
+   {
+    "name": "Mecheda",
+    "name_bn": "মেচেদা",
+    "district": "Purba Medinipur",
+    "km": 74
+   },
+   {
+    "name": "Panskura",
+    "name_bn": "পাঁশকুড়া",
+    "district": "Purba Medinipur",
+    "km": 84
+   },
+   {
+    "name": "Debra",
+    "name_bn": "ডেবরা",
+    "district": "Paschim Medinipur",
+    "km": 105
+   },
+   {
+    "name": "Medinipur",
+    "name_bn": "মেদিনীপুর",
+    "district": "Paschim Medinipur",
+    "km": 132
+   }
+  ],
+  "source": "NH 16, NH 14 (Wikipedia)",
+  "confidence": "medium"
+ },
+ {
+  "code": "KOL-DGH",
+  "name": "Kolkata – Digha",
+  "name_bn": "কলকাতা – দিঘা",
+  "stops": [
+   {
+    "name": "Kolkata",
+    "name_bn": "কলকাতা",
+    "district": "Kolkata",
+    "km": 0
+   },
+   {
+    "name": "Uluberia",
+    "name_bn": "উলুবেড়িয়া",
+    "district": "Howrah",
+    "km": 40
+   },
+   {
+    "name": "Bagnan",
+    "name_bn": "বাগনান",
+    "district": "Howrah",
+    "km": 55
+   },
+   {
+    "name": "Kolaghat",
+    "name_bn": "কোলাঘাট",
+    "district": "Purba Medinipur",
+    "km": 70
+   },
+   {
+    "name": "Mecheda",
+    "name_bn": "মেচেদা",
+    "district": "Purba Medinipur",
+    "km": 74
+   },
+   {
+    "name": "Tamluk",
+    "name_bn": "তমলুক",
+    "district": "Purba Medinipur",
+    "km": 90
+   },
+   {
+    "name": "Nandakumar",
+    "name_bn": "নন্দকুমার",
+    "district": "Purba Medinipur",
+    "km": 100
+   },
+   {
+    "name": "Chandipur",
+    "name_bn": "চণ্ডীপুর",
+    "district": "Purba Medinipur",
+    "km": 112
+   },
+   {
+    "name": "Bajkul",
+    "name_bn": "বাজকুল",
+    "district": "Purba Medinipur",
+    "km": 124
+   },
+   {
+    "name": "Contai",
+    "name_bn": "কাঁথি",
+    "district": "Purba Medinipur",
+    "km": 152
+   },
+   {
+    "name": "Ramnagar",
+    "name_bn": "রামনগর",
+    "district": "Purba Medinipur",
+    "km": 173
+   },
+   {
+    "name": "Digha",
+    "name_bn": "দিঘা",
+    "district": "Purba Medinipur",
+    "km": 184
+   }
+  ],
+  "source": "NH 16, NH 116, NH 116B, SH 4 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KOL-HLD",
+  "name": "Kolkata – Haldia",
+  "name_bn": "কলকাতা – হলদিয়া",
+  "stops": [
+   {
+    "name": "Kolkata",
+    "name_bn": "কলকাতা",
+    "district": "Kolkata",
+    "km": 0
+   },
+   {
+    "name": "Uluberia",
+    "name_bn": "উলুবেড়িয়া",
+    "district": "Howrah",
+    "km": 40
+   },
+   {
+    "name": "Bagnan",
+    "name_bn": "বাগনান",
+    "district": "Howrah",
+    "km": 55
+   },
+   {
+    "name": "Kolaghat",
+    "name_bn": "কোলাঘাট",
+    "district": "Purba Medinipur",
+    "km": 70
+   },
+   {
+    "name": "Mecheda",
+    "name_bn": "মেচেদা",
+    "district": "Purba Medinipur",
+    "km": 74
+   },
+   {
+    "name": "Tamluk",
+    "name_bn": "তমলুক",
+    "district": "Purba Medinipur",
+    "km": 90
+   },
+   {
+    "name": "Nandakumar",
+    "name_bn": "নন্দকুমার",
+    "district": "Purba Medinipur",
+    "km": 100
+   },
+   {
+    "name": "Mahishadal",
+    "name_bn": "মহিষাদল",
+    "district": "Purba Medinipur",
+    "km": 112
+   },
+   {
+    "name": "Haldia",
+    "name_bn": "হলদিয়া",
+    "district": "Purba Medinipur",
+    "km": 128
+   }
+  ],
+  "source": "NH 16, NH 116 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KOL-GTL",
+  "name": "Kolkata – Ghatal",
+  "name_bn": "কলকাতা – ঘাটাল",
+  "stops": [
+   {
+    "name": "Kolkata",
+    "name_bn": "কলকাতা",
+    "district": "Kolkata",
+    "km": 0
+   },
+   {
+    "name": "Uluberia",
+    "name_bn": "উলুবেড়িয়া",
+    "district": "Howrah",
+    "km": 40
+   },
+   {
+    "name": "Bagnan",
+    "name_bn": "বাগনান",
+    "district": "Howrah",
+    "km": 55
+   },
+   {
+    "name": "Kolaghat",
+    "name_bn": "কোলাঘাট",
+    "district": "Purba Medinipur",
+    "km": 70
+   },
+   {
+    "name": "Mecheda",
+    "name_bn": "মেচেদা",
+    "district": "Purba Medinipur",
+    "km": 74
+   },
+   {
+    "name": "Panskura",
+    "name_bn": "পাঁশকুড়া",
+    "district": "Purba Medinipur",
+    "km": 84
+   },
+   {
+    "name": "Daspur",
+    "name_bn": "দাসপুর",
+    "district": "Paschim Medinipur",
+    "km": 106
+   },
+   {
+    "name": "Ghatal",
+    "name_bn": "ঘাটাল",
+    "district": "Paschim Medinipur",
+    "km": 118
+   }
+  ],
+  "source": "NH 16, SH 4 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "MCD-CTI",
+  "name": "Mecheda – Contai",
+  "name_bn": "মেচেদা – কাঁথি",
+  "stops": [
+   {
+    "name": "Mecheda",
+    "name_bn": "মেচেদা",
+    "district": "Purba Medinipur",
+    "km": 0
+   },
+   {
+    "name": "Tamluk",
+    "name_bn": "তমলুক",
+    "district": "Purba Medinipur",
+    "km": 16
+   },
+   {
+    "name": "Nandakumar",
+    "name_bn": "নন্দকুমার",
+    "district": "Purba Medinipur",
+    "km": 26
+   },
+   {
+    "name": "Chandipur",
+    "name_bn": "চণ্ডীপুর",
+    "district": "Purba Medinipur",
+    "km": 38
+   },
+   {
+    "name": "Bajkul",
+    "name_bn": "বাজকুল",
+    "district": "Purba Medinipur",
+    "km": 50
+   },
+   {
+    "name": "Contai",
+    "name_bn": "কাঁথি",
+    "district": "Purba Medinipur",
+    "km": 78
+   }
+  ],
+  "source": "NH 116, NH 116B, SH 4 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "CTI-DGH",
+  "name": "Contai – Digha",
+  "name_bn": "কাঁথি – দিঘা",
+  "stops": [
+   {
+    "name": "Contai",
+    "name_bn": "কাঁথি",
+    "district": "Purba Medinipur",
+    "km": 0
+   },
+   {
+    "name": "Ramnagar",
+    "name_bn": "রামনগর",
+    "district": "Purba Medinipur",
+    "km": 21
+   },
+   {
+    "name": "Digha",
+    "name_bn": "দিঘা",
+    "district": "Purba Medinipur",
+    "km": 32
+   }
+  ],
+  "source": "NH 116B, SH 4 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "TMK-HLD",
+  "name": "Tamluk – Haldia",
+  "name_bn": "তমলুক – হলদিয়া",
+  "stops": [
+   {
+    "name": "Tamluk",
+    "name_bn": "তমলুক",
+    "district": "Purba Medinipur",
+    "km": 0
+   },
+   {
+    "name": "Nandakumar",
+    "name_bn": "নন্দকুমার",
+    "district": "Purba Medinipur",
+    "km": 10
+   },
+   {
+    "name": "Mahishadal",
+    "name_bn": "মহিষাদল",
+    "district": "Purba Medinipur",
+    "km": 22
+   },
+   {
+    "name": "Haldia",
+    "name_bn": "হলদিয়া",
+    "district": "Purba Medinipur",
+    "km": 38
+   }
+  ],
+  "source": "NH 116; Nandakumar (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "EGR-CTI",
+  "name": "Egra – Contai",
+  "name_bn": "এগরা – কাঁথি",
+  "stops": [
+   {
+    "name": "Egra",
+    "name_bn": "এগরা",
+    "district": "Purba Medinipur",
+    "km": 0
+   },
+   {
+    "name": "Contai",
+    "name_bn": "কাঁথি",
+    "district": "Purba Medinipur",
+    "km": 28
+   }
+  ],
+  "source": "SH 5 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KOL-ASN",
+  "name": "Kolkata – Asansol",
+  "name_bn": "কলকাতা – আসানসোল",
+  "stops": [
+   {
+    "name": "Kolkata",
+    "name_bn": "কলকাতা",
+    "district": "Kolkata",
+    "km": 0
+   },
+   {
+    "name": "Dankuni",
+    "name_bn": "ডানকুনি",
+    "district": "Hooghly",
+    "km": 18
+   },
+   {
+    "name": "Singur",
+    "name_bn": "সিঙ্গুর",
+    "district": "Hooghly",
+    "km": 34
+   },
+   {
+    "name": "Saktigarh",
+    "name_bn": "শক্তিগড়",
+    "district": "Purba Bardhaman",
+    "km": 92
+   },
+   {
+    "name": "Bardhaman",
+    "name_bn": "বর্ধমান",
+    "district": "Purba Bardhaman",
+    "km": 102
+   },
+   {
+    "name": "Galsi",
+    "name_bn": "গলসি",
+    "district": "Purba Bardhaman",
+    "km": 124
+   },
+   {
+    "name": "Panagarh",
+    "name_bn": "পানাগড়",
+    "district": "Paschim Bardhaman",
+    "km": 148
+   },
+   {
+    "name": "Durgapur",
+    "name_bn": "দুর্গাপুর",
+    "district": "Paschim Bardhaman",
+    "km": 166
+   },
+   {
+    "name": "Andal",
+    "name_bn": "অন্ডাল",
+    "district": "Paschim Bardhaman",
+    "km": 182
+   },
+   {
+    "name": "Raniganj",
+    "name_bn": "রানিগঞ্জ",
+    "district": "Paschim Bardhaman",
+    "km": 194
+   },
+   {
+    "name": "Asansol",
+    "name_bn": "আসানসোল",
+    "district": "Paschim Bardhaman",
+    "km": 212
+   }
+  ],
+  "source": "NH 19; SH 2 (Singur junction) (Wikipedia); intermediate towns from Grand Trunk Road geography",
+  "confidence": "medium"
+ },
+ {
+  "code": "DGP-ASN",
+  "name": "Durgapur – Asansol",
+  "name_bn": "দুর্গাপুর – আসানসোল",
+  "stops": [
+   {
+    "name": "Durgapur",
+    "name_bn": "দুর্গাপুর",
+    "district": "Paschim Bardhaman",
+    "km": 0
+   },
+   {
+    "name": "Andal",
+    "name_bn": "অন্ডাল",
+    "district": "Paschim Bardhaman",
+    "km": 16
+   },
+   {
+    "name": "Raniganj",
+    "name_bn": "রানিগঞ্জ",
+    "district": "Paschim Bardhaman",
+    "km": 28
+   },
+   {
+    "name": "Asansol",
+    "name_bn": "আসানসোল",
+    "district": "Paschim Bardhaman",
+    "km": 46
+   }
+  ],
+  "source": "NH 19 (Wikipedia); Andal from Grand Trunk Road geography",
+  "confidence": "medium"
+ },
+ {
+  "code": "KOL-BDN-MMR",
+  "name": "Kolkata – Bardhaman (via Memari)",
+  "name_bn": "কলকাতা – বর্ধমান (ভায়া মেমারি)",
+  "stops": [
+   {
+    "name": "Kolkata",
+    "name_bn": "কলকাতা",
+    "district": "Kolkata",
+    "km": 0
+   },
+   {
+    "name": "Dankuni",
+    "name_bn": "ডানকুনি",
+    "district": "Hooghly",
+    "km": 18
+   },
+   {
+    "name": "Mogra",
+    "name_bn": "মগরা",
+    "district": "Hooghly",
+    "km": 48
+   },
+   {
+    "name": "Pandua",
+    "name_bn": "পাণ্ডুয়া",
+    "district": "Hooghly",
+    "km": 62
+   },
+   {
+    "name": "Memari",
+    "name_bn": "মেমারি",
+    "district": "Purba Bardhaman",
+    "km": 80
+   },
+   {
+    "name": "Bardhaman",
+    "name_bn": "বর্ধমান",
+    "district": "Purba Bardhaman",
+    "km": 105
+   }
+  ],
+  "source": "SH 13 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KOL-BNK",
+  "name": "Kolkata – Bankura (via Arambagh, Bishnupur)",
+  "name_bn": "কলকাতা – বাঁকুড়া (ভায়া আরামবাগ, বিষ্ণুপুর)",
+  "stops": [
+   {
+    "name": "Kolkata",
+    "name_bn": "কলকাতা",
+    "district": "Kolkata",
+    "km": 0
+   },
+   {
+    "name": "Dankuni",
+    "name_bn": "ডানকুনি",
+    "district": "Hooghly",
+    "km": 18
+   },
+   {
+    "name": "Chanditala",
+    "name_bn": "চণ্ডীতলা",
+    "district": "Hooghly",
+    "km": 28
+   },
+   {
+    "name": "Champadanga",
+    "name_bn": "চাঁপাডাঙ্গা",
+    "district": "Hooghly",
+    "km": 56
+   },
+   {
+    "name": "Arambagh",
+    "name_bn": "আরামবাগ",
+    "district": "Hooghly",
+    "km": 84
+   },
+   {
+    "name": "Kotulpur",
+    "name_bn": "কোতুলপুর",
+    "district": "Bankura",
+    "km": 106
+   },
+   {
+    "name": "Joypur (Bankura)",
+    "name_bn": "জয়পুর",
+    "district": "Bankura",
+    "km": 126
+   },
+   {
+    "name": "Bishnupur",
+    "name_bn": "বিষ্ণুপুর",
+    "district": "Bankura",
+    "km": 140
+   },
+   {
+    "name": "Onda",
+    "name_bn": "ওন্দা",
+    "district": "Bankura",
+    "km": 155
+   },
+   {
+    "name": "Bankura",
+    "name_bn": "বাঁকুড়া",
+    "district": "Bankura",
+    "km": 174
+   }
+  ],
+  "source": "SH 15 (Dankuni–Chanditala–Champadanga), SH 2, NH 14 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "HWH-TKS",
+  "name": "Howrah – Tarakeswar",
+  "name_bn": "হাওড়া – তারকেশ্বর",
+  "stops": [
+   {
+    "name": "Howrah",
+    "name_bn": "হাওড়া",
+    "district": "Howrah",
+    "km": 0
+   },
+   {
+    "name": "Bally",
+    "name_bn": "বালি",
+    "district": "Howrah",
+    "km": 8
+   },
+   {
+    "name": "Dankuni",
+    "name_bn": "ডানকুনি",
+    "district": "Hooghly",
+    "km": 15
+   },
+   {
+    "name": "Chanditala",
+    "name_bn": "চণ্ডীতলা",
+    "district": "Hooghly",
+    "km": 25
+   },
+   {
+    "name": "Champadanga",
+    "name_bn": "চাঁপাডাঙ্গা",
+    "district": "Hooghly",
+    "km": 53
+   },
+   {
+    "name": "Tarakeswar",
+    "name_bn": "তারকেশ্বর",
+    "district": "Hooghly",
+    "km": 61
+   }
+  ],
+  "source": "SH 6, SH 2, SH 15 (Wikipedia)",
+  "confidence": "medium"
+ },
+ {
+  "code": "HWH-ARB",
+  "name": "Howrah – Arambagh",
+  "name_bn": "হাওড়া – আরামবাগ",
+  "stops": [
+   {
+    "name": "Howrah",
+    "name_bn": "হাওড়া",
+    "district": "Howrah",
+    "km": 0
+   },
+   {
+    "name": "Bally",
+    "name_bn": "বালি",
+    "district": "Howrah",
+    "km": 8
+   },
+   {
+    "name": "Dankuni",
+    "name_bn": "ডানকুনি",
+    "district": "Hooghly",
+    "km": 15
+   },
+   {
+    "name": "Chanditala",
+    "name_bn": "চণ্ডীতলা",
+    "district": "Hooghly",
+    "km": 25
+   },
+   {
+    "name": "Champadanga",
+    "name_bn": "চাঁপাডাঙ্গা",
+    "district": "Hooghly",
+    "km": 53
+   },
+   {
+    "name": "Arambagh",
+    "name_bn": "আরামবাগ",
+    "district": "Hooghly",
+    "km": 81
+   }
+  ],
+  "source": "SH 6, SH 2, SH 15 (Wikipedia)",
+  "confidence": "medium"
+ },
+ {
+  "code": "TKS-ARB",
+  "name": "Tarakeswar – Arambagh",
+  "name_bn": "তারকেশ্বর – আরামবাগ",
+  "stops": [
+   {
+    "name": "Tarakeswar",
+    "name_bn": "তারকেশ্বর",
+    "district": "Hooghly",
+    "km": 0
+   },
+   {
+    "name": "Champadanga",
+    "name_bn": "চাঁপাডাঙ্গা",
+    "district": "Hooghly",
+    "km": 8
+   },
+   {
+    "name": "Arambagh",
+    "name_bn": "আরামবাগ",
+    "district": "Hooghly",
+    "km": 36
+   }
+  ],
+  "source": "SH 2 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "HWH-AMT",
+  "name": "Howrah – Amta",
+  "name_bn": "হাওড়া – আমতা",
+  "stops": [
+   {
+    "name": "Howrah",
+    "name_bn": "হাওড়া",
+    "district": "Howrah",
+    "km": 0
+   },
+   {
+    "name": "Domjur",
+    "name_bn": "ডোমজুড়",
+    "district": "Howrah",
+    "km": 16
+   },
+   {
+    "name": "Bargachia",
+    "name_bn": "বড়গাছিয়া",
+    "district": "Howrah",
+    "km": 24
+   },
+   {
+    "name": "Munsirhat",
+    "name_bn": "মুন্সিরহাট",
+    "district": "Howrah",
+    "km": 30
+   },
+   {
+    "name": "Amta",
+    "name_bn": "আমতা",
+    "district": "Howrah",
+    "km": 40
+   }
+  ],
+  "source": "SH 15 (Wikipedia); Howrah–Domjur from geographic knowledge",
+  "confidence": "medium"
+ },
+ {
+  "code": "HWH-CNS",
+  "name": "Howrah – Chinsurah",
+  "name_bn": "হাওড়া – চুঁচুড়া",
+  "stops": [
+   {
+    "name": "Howrah",
+    "name_bn": "হাওড়া",
+    "district": "Howrah",
+    "km": 0
+   },
+   {
+    "name": "Bally",
+    "name_bn": "বালি",
+    "district": "Howrah",
+    "km": 8
+   },
+   {
+    "name": "Uttarpara",
+    "name_bn": "উত্তরপাড়া",
+    "district": "Hooghly",
+    "km": 11
+   },
+   {
+    "name": "Serampore",
+    "name_bn": "শ্রীরামপুর",
+    "district": "Hooghly",
+    "km": 22
+   },
+   {
+    "name": "Chandannagar",
+    "name_bn": "চন্দননগর",
+    "district": "Hooghly",
+    "km": 35
+   },
+   {
+    "name": "Chinsurah",
+    "name_bn": "চুঁচুড়া",
+    "district": "Hooghly",
+    "km": 40
+   }
+  ],
+  "source": "SH 6 / Grand Trunk Road (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "CNS-KTW",
+  "name": "Chinsurah – Katwa",
+  "name_bn": "চুঁচুড়া – কাটোয়া",
+  "stops": [
+   {
+    "name": "Chinsurah",
+    "name_bn": "চুঁচুড়া",
+    "district": "Hooghly",
+    "km": 0
+   },
+   {
+    "name": "Jirat",
+    "name_bn": "জিরাট",
+    "district": "Hooghly",
+    "km": 22
+   },
+   {
+    "name": "Kalna",
+    "name_bn": "কালনা",
+    "district": "Purba Bardhaman",
+    "km": 42
+   },
+   {
+    "name": "Nabadwip",
+    "name_bn": "নবদ্বীপ",
+    "district": "Nadia",
+    "km": 70
+   },
+   {
+    "name": "Katwa",
+    "name_bn": "কাটোয়া",
+    "district": "Purba Bardhaman",
+    "km": 112
+   }
+  ],
+  "source": "SH 6 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BDN-ARB",
+  "name": "Bardhaman – Arambagh",
+  "name_bn": "বর্ধমান – আরামবাগ",
+  "stops": [
+   {
+    "name": "Bardhaman",
+    "name_bn": "বর্ধমান",
+    "district": "Purba Bardhaman",
+    "km": 0
+   },
+   {
+    "name": "Seharabazar",
+    "name_bn": "সেহারাবাজার",
+    "district": "Purba Bardhaman",
+    "km": 24
+   },
+   {
+    "name": "Uchalan",
+    "name_bn": "উচালন",
+    "district": "Purba Bardhaman",
+    "km": 35
+   },
+   {
+    "name": "Arambagh",
+    "name_bn": "আরামবাগ",
+    "district": "Hooghly",
+    "km": 58
+   }
+  ],
+  "source": "SH 7, NH 116A (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BDN-KTW",
+  "name": "Bardhaman – Katwa",
+  "name_bn": "বর্ধমান – কাটোয়া",
+  "stops": [
+   {
+    "name": "Bardhaman",
+    "name_bn": "বর্ধমান",
+    "district": "Purba Bardhaman",
+    "km": 0
+   },
+   {
+    "name": "Bhatar",
+    "name_bn": "ভাতার",
+    "district": "Purba Bardhaman",
+    "km": 20
+   },
+   {
+    "name": "Balgona",
+    "name_bn": "বলগোনা",
+    "district": "Purba Bardhaman",
+    "km": 27
+   },
+   {
+    "name": "Katwa",
+    "name_bn": "কাটোয়া",
+    "district": "Purba Bardhaman",
+    "km": 56
+   }
+  ],
+  "source": "SH 14 (Balgona–Katwa); Bhatar (Wikipedia)",
+  "confidence": "medium"
+ },
+ {
+  "code": "BDN-KLN",
+  "name": "Bardhaman – Kalna",
+  "name_bn": "বর্ধমান – কালনা",
+  "stops": [
+   {
+    "name": "Bardhaman",
+    "name_bn": "বর্ধমান",
+    "district": "Purba Bardhaman",
+    "km": 0
+   },
+   {
+    "name": "Kalna",
+    "name_bn": "কালনা",
+    "district": "Purba Bardhaman",
+    "km": 55
+   }
+  ],
+  "source": "Kalna (Wikipedia); Bardhaman–Kalna Road",
+  "confidence": "medium"
+ },
+ {
+  "code": "BDN-KNJ",
+  "name": "Bardhaman – Krishnanagar",
+  "name_bn": "বর্ধমান – কৃষ্ণনগর",
+  "stops": [
+   {
+    "name": "Bardhaman",
+    "name_bn": "বর্ধমান",
+    "district": "Purba Bardhaman",
+    "km": 0
+   },
+   {
+    "name": "Kusumgram",
+    "name_bn": "কুসুমগ্রাম",
+    "district": "Purba Bardhaman",
+    "km": 30
+   },
+   {
+    "name": "Nadanghat",
+    "name_bn": "নাদনঘাট",
+    "district": "Purba Bardhaman",
+    "km": 48
+   },
+   {
+    "name": "Krishnanagar",
+    "name_bn": "কৃষ্ণনগর",
+    "district": "Nadia",
+    "km": 72
+   }
+  ],
+  "source": "SH 8 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BDN-MGM",
+  "name": "Bardhaman – Morgram",
+  "name_bn": "বর্ধমান – মোরগ্রাম",
+  "stops": [
+   {
+    "name": "Bardhaman",
+    "name_bn": "বর্ধমান",
+    "district": "Purba Bardhaman",
+    "km": 0
+   },
+   {
+    "name": "Nutanhat",
+    "name_bn": "নতুনহাট",
+    "district": "Purba Bardhaman",
+    "km": 42
+   },
+   {
+    "name": "Khargram",
+    "name_bn": "খড়গ্রাম",
+    "district": "Murshidabad",
+    "km": 92
+   },
+   {
+    "name": "Morgram",
+    "name_bn": "মোরগ্রাম",
+    "district": "Murshidabad",
+    "km": 118
+   }
+  ],
+  "source": "SH 7, NH 116A (Wikipedia)",
+  "confidence": "medium"
+ },
+ {
+  "code": "ASN-CRJ",
+  "name": "Asansol – Chittaranjan",
+  "name_bn": "আসানসোল – চিত্তরঞ্জন",
+  "stops": [
+   {
+    "name": "Asansol",
+    "name_bn": "আসানসোল",
+    "district": "Paschim Bardhaman",
+    "km": 0
+   },
+   {
+    "name": "Neamatpur",
+    "name_bn": "নিয়ামতপুর",
+    "district": "Paschim Bardhaman",
+    "km": 8
+   },
+   {
+    "name": "Salanpur",
+    "name_bn": "সালানপুর",
+    "district": "Paschim Bardhaman",
+    "km": 18
+   },
+   {
+    "name": "Rupnarayanpur",
+    "name_bn": "রূপনারায়ণপুর",
+    "district": "Paschim Bardhaman",
+    "km": 26
+   },
+   {
+    "name": "Chittaranjan",
+    "name_bn": "চিত্তরঞ্জন",
+    "district": "Paschim Bardhaman",
+    "km": 30
+   }
+  ],
+  "source": "SH 5 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "ASN-BRK",
+  "name": "Asansol – Barakar",
+  "name_bn": "আসানসোল – বরাকর",
+  "stops": [
+   {
+    "name": "Asansol",
+    "name_bn": "আসানসোল",
+    "district": "Paschim Bardhaman",
+    "km": 0
+   },
+   {
+    "name": "Neamatpur",
+    "name_bn": "নিয়ামতপুর",
+    "district": "Paschim Bardhaman",
+    "km": 8
+   },
+   {
+    "name": "Kulti",
+    "name_bn": "কুলটি",
+    "district": "Paschim Bardhaman",
+    "km": 14
+   },
+   {
+    "name": "Barakar",
+    "name_bn": "বরাকর",
+    "district": "Paschim Bardhaman",
+    "km": 19
+   }
+  ],
+  "source": "Grand Trunk Road / NH 19 (Wikipedia)",
+  "confidence": "medium"
+ },
+ {
+  "code": "KOL-BHP",
+  "name": "Kolkata – Berhampore",
+  "name_bn": "কলকাতা – বহরমপুর",
+  "stops": [
+   {
+    "name": "Kolkata",
+    "name_bn": "কলকাতা",
+    "district": "Kolkata",
+    "km": 0
+   },
+   {
+    "name": "Barasat",
+    "name_bn": "বারাসাত",
+    "district": "North 24 Parganas",
+    "km": 22
+   },
+   {
+    "name": "Chakdaha",
+    "name_bn": "চাকদহ",
+    "district": "Nadia",
+    "km": 60
+   },
+   {
+    "name": "Ranaghat",
+    "name_bn": "রানাঘাট",
+    "district": "Nadia",
+    "km": 74
+   },
+   {
+    "name": "Shantipur",
+    "name_bn": "শান্তিপুর",
+    "district": "Nadia",
+    "km": 90
+   },
+   {
+    "name": "Krishnanagar",
+    "name_bn": "কৃষ্ণনগর",
+    "district": "Nadia",
+    "km": 110
+   },
+   {
+    "name": "Bethuadahari",
+    "name_bn": "বেথুয়াডহরি",
+    "district": "Nadia",
+    "km": 134
+   },
+   {
+    "name": "Plassey",
+    "name_bn": "পলাশি",
+    "district": "Nadia",
+    "km": 152
+   },
+   {
+    "name": "Beldanga",
+    "name_bn": "বেলডাঙা",
+    "district": "Murshidabad",
+    "km": 180
+   },
+   {
+    "name": "Berhampore",
+    "name_bn": "বহরমপুর",
+    "district": "Murshidabad",
+    "km": 198
+   }
+  ],
+  "source": "NH 12 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BHP-MLD",
+  "name": "Berhampore – Malda",
+  "name_bn": "বহরমপুর – মালদা",
+  "stops": [
+   {
+    "name": "Berhampore",
+    "name_bn": "বহরমপুর",
+    "district": "Murshidabad",
+    "km": 0
+   },
+   {
+    "name": "Morgram",
+    "name_bn": "মোরগ্রাম",
+    "district": "Murshidabad",
+    "km": 42
+   },
+   {
+    "name": "Omarpur",
+    "name_bn": "ওমরপুর",
+    "district": "Murshidabad",
+    "km": 56
+   },
+   {
+    "name": "Aurangabad",
+    "name_bn": "ঔরঙ্গাবাদ",
+    "district": "Murshidabad",
+    "km": 74
+   },
+   {
+    "name": "Dhulian",
+    "name_bn": "ধুলিয়ান",
+    "district": "Murshidabad",
+    "km": 84
+   },
+   {
+    "name": "Farakka",
+    "name_bn": "ফারাক্কা",
+    "district": "Murshidabad",
+    "km": 98
+   },
+   {
+    "name": "Kaliachak",
+    "name_bn": "কালিয়াচক",
+    "district": "Malda",
+    "km": 112
+   },
+   {
+    "name": "Malda",
+    "name_bn": "মালদা",
+    "district": "Malda",
+    "km": 132
+   }
+  ],
+  "source": "NH 12 (Wikipedia)",
+  "confidence": "medium"
+ },
+ {
+  "code": "MLD-SLG",
+  "name": "Malda – Siliguri",
+  "name_bn": "মালদা – শিলিগুড়ি",
+  "stops": [
+   {
+    "name": "Malda",
+    "name_bn": "মালদা",
+    "district": "Malda",
+    "km": 0
+   },
+   {
+    "name": "Gazole",
+    "name_bn": "গাজোল",
+    "district": "Malda",
+    "km": 25
+   },
+   {
+    "name": "Itahar",
+    "name_bn": "ইটাহার",
+    "district": "Uttar Dinajpur",
+    "km": 55
+   },
+   {
+    "name": "Raiganj",
+    "name_bn": "রায়গঞ্জ",
+    "district": "Uttar Dinajpur",
+    "km": 75
+   },
+   {
+    "name": "Karandighi",
+    "name_bn": "করণদিঘি",
+    "district": "Uttar Dinajpur",
+    "km": 105
+   },
+   {
+    "name": "Dalkhola",
+    "name_bn": "ডালখোলা",
+    "district": "Uttar Dinajpur",
+    "km": 120
+   },
+   {
+    "name": "Islampur",
+    "name_bn": "ইসলামপুর",
+    "district": "Uttar Dinajpur",
+    "km": 175
+   },
+   {
+    "name": "Bagdogra",
+    "name_bn": "বাগডোগরা",
+    "district": "Darjeeling",
+    "km": 245
+   },
+   {
+    "name": "Siliguri",
+    "name_bn": "শিলিগুড়ি",
+    "district": "Darjeeling",
+    "km": 257
+   }
+  ],
+  "source": "NH 12, NH 27 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KOL-SLG",
+  "name": "Kolkata – Siliguri",
+  "name_bn": "কলকাতা – শিলিগুড়ি",
+  "stops": [
+   {
+    "name": "Kolkata",
+    "name_bn": "কলকাতা",
+    "district": "Kolkata",
+    "km": 0
+   },
+   {
+    "name": "Barasat",
+    "name_bn": "বারাসাত",
+    "district": "North 24 Parganas",
+    "km": 22
+   },
+   {
+    "name": "Ranaghat",
+    "name_bn": "রানাঘাট",
+    "district": "Nadia",
+    "km": 74
+   },
+   {
+    "name": "Krishnanagar",
+    "name_bn": "কৃষ্ণনগর",
+    "district": "Nadia",
+    "km": 110
+   },
+   {
+    "name": "Berhampore",
+    "name_bn": "বহরমপুর",
+    "district": "Murshidabad",
+    "km": 198
+   },
+   {
+    "name": "Farakka",
+    "name_bn": "ফারাক্কা",
+    "district": "Murshidabad",
+    "km": 296
+   },
+   {
+    "name": "Malda",
+    "name_bn": "মালদা",
+    "district": "Malda",
+    "km": 330
+   },
+   {
+    "name": "Gazole",
+    "name_bn": "গাজোল",
+    "district": "Malda",
+    "km": 355
+   },
+   {
+    "name": "Raiganj",
+    "name_bn": "রায়গঞ্জ",
+    "district": "Uttar Dinajpur",
+    "km": 405
+   },
+   {
+    "name": "Dalkhola",
+    "name_bn": "ডালখোলা",
+    "district": "Uttar Dinajpur",
+    "km": 450
+   },
+   {
+    "name": "Islampur",
+    "name_bn": "ইসলামপুর",
+    "district": "Uttar Dinajpur",
+    "km": 505
+   },
+   {
+    "name": "Bagdogra",
+    "name_bn": "বাগডোগরা",
+    "district": "Darjeeling",
+    "km": 575
+   },
+   {
+    "name": "Siliguri",
+    "name_bn": "শিলিগুড়ি",
+    "district": "Darjeeling",
+    "km": 587
+   }
+  ],
+  "source": "NH 12, NH 27 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KOL-BGN",
+  "name": "Kolkata – Bongaon",
+  "name_bn": "কলকাতা – বনগাঁ",
+  "stops": [
+   {
+    "name": "Kolkata",
+    "name_bn": "কলকাতা",
+    "district": "Kolkata",
+    "km": 0
+   },
+   {
+    "name": "Barasat",
+    "name_bn": "বারাসাত",
+    "district": "North 24 Parganas",
+    "km": 22
+   },
+   {
+    "name": "Habra",
+    "name_bn": "হাবড়া",
+    "district": "North 24 Parganas",
+    "km": 45
+   },
+   {
+    "name": "Gaighata",
+    "name_bn": "গাইঘাটা",
+    "district": "North 24 Parganas",
+    "km": 62
+   },
+   {
+    "name": "Bongaon",
+    "name_bn": "বনগাঁ",
+    "district": "North 24 Parganas",
+    "km": 78
+   }
+  ],
+  "source": "NH 112; Jessore Road (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KOL-BSH",
+  "name": "Kolkata – Taki",
+  "name_bn": "কলকাতা – টাকি",
+  "stops": [
+   {
+    "name": "Kolkata",
+    "name_bn": "কলকাতা",
+    "district": "Kolkata",
+    "km": 0
+   },
+   {
+    "name": "Barasat",
+    "name_bn": "বারাসাত",
+    "district": "North 24 Parganas",
+    "km": 22
+   },
+   {
+    "name": "Berachampa",
+    "name_bn": "বেড়াচাঁপা",
+    "district": "North 24 Parganas",
+    "km": 45
+   },
+   {
+    "name": "Basirhat",
+    "name_bn": "বসিরহাট",
+    "district": "North 24 Parganas",
+    "km": 68
+   },
+   {
+    "name": "Taki",
+    "name_bn": "টাকি",
+    "district": "North 24 Parganas",
+    "km": 80
+   }
+  ],
+  "source": "SH 2 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KOL-NMK",
+  "name": "Kolkata – Bakkhali",
+  "name_bn": "কলকাতা – বকখালি",
+  "stops": [
+   {
+    "name": "Kolkata",
+    "name_bn": "কলকাতা",
+    "district": "Kolkata",
+    "km": 0
+   },
+   {
+    "name": "Amtala",
+    "name_bn": "আমতলা",
+    "district": "South 24 Parganas",
+    "km": 24
+   },
+   {
+    "name": "Diamond Harbour",
+    "name_bn": "ডায়মন্ড হারবার",
+    "district": "South 24 Parganas",
+    "km": 50
+   },
+   {
+    "name": "Kulpi",
+    "name_bn": "কুলপি",
+    "district": "South 24 Parganas",
+    "km": 62
+   },
+   {
+    "name": "Kakdwip",
+    "name_bn": "কাকদ্বীপ",
+    "district": "South 24 Parganas",
+    "km": 92
+   },
+   {
+    "name": "Namkhana",
+    "name_bn": "নামখানা",
+    "district": "South 24 Parganas",
+    "km": 107
+   },
+   {
+    "name": "Bakkhali",
+    "name_bn": "বকখালি",
+    "district": "South 24 Parganas",
+    "km": 130
+   }
+  ],
+  "source": "NH 12 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KOL-JNG",
+  "name": "Kolkata – Jaynagar Majilpur",
+  "name_bn": "কলকাতা – জয়নগর মজিলপুর",
+  "stops": [
+   {
+    "name": "Kolkata",
+    "name_bn": "কলকাতা",
+    "district": "Kolkata",
+    "km": 0
+   },
+   {
+    "name": "Garia",
+    "name_bn": "গড়িয়া",
+    "district": "Kolkata",
+    "km": 13
+   },
+   {
+    "name": "Baruipur",
+    "name_bn": "বারুইপুর",
+    "district": "South 24 Parganas",
+    "km": 25
+   },
+   {
+    "name": "Jaynagar Majilpur",
+    "name_bn": "জয়নগর মজিলপুর",
+    "district": "South 24 Parganas",
+    "km": 48
+   }
+  ],
+  "source": "SH 1 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KOL-KLY",
+  "name": "Kolkata – Kalyani",
+  "name_bn": "কলকাতা – কল্যাণী",
+  "stops": [
+   {
+    "name": "Kolkata",
+    "name_bn": "কলকাতা",
+    "district": "Kolkata",
+    "km": 0
+   },
+   {
+    "name": "Barrackpore",
+    "name_bn": "ব্যারাকপুর",
+    "district": "North 24 Parganas",
+    "km": 23
+   },
+   {
+    "name": "Naihati",
+    "name_bn": "নৈহাটি",
+    "district": "North 24 Parganas",
+    "km": 38
+   },
+   {
+    "name": "Kalyani",
+    "name_bn": "কল্যাণী",
+    "district": "Nadia",
+    "km": 52
+   }
+  ],
+  "source": "SH 1 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BRS-BKP",
+  "name": "Barasat – Barrackpore",
+  "name_bn": "বারাসাত – ব্যারাকপুর",
+  "stops": [
+   {
+    "name": "Barasat",
+    "name_bn": "বারাসাত",
+    "district": "North 24 Parganas",
+    "km": 0
+   },
+   {
+    "name": "Barrackpore",
+    "name_bn": "ব্যারাকপুর",
+    "district": "North 24 Parganas",
+    "km": 12
+   }
+  ],
+  "source": "SH 2 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BGN-CKD",
+  "name": "Bongaon – Chakdaha",
+  "name_bn": "বনগাঁ – চাকদহ",
+  "stops": [
+   {
+    "name": "Bongaon",
+    "name_bn": "বনগাঁ",
+    "district": "North 24 Parganas",
+    "km": 0
+   },
+   {
+    "name": "Chakdaha",
+    "name_bn": "চাকদহ",
+    "district": "Nadia",
+    "km": 32
+   }
+  ],
+  "source": "SH 1 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KNJ-NBD",
+  "name": "Krishnanagar – Nabadwip",
+  "name_bn": "কৃষ্ণনগর – নবদ্বীপ",
+  "stops": [
+   {
+    "name": "Krishnanagar",
+    "name_bn": "কৃষ্ণনগর",
+    "district": "Nadia",
+    "km": 0
+   },
+   {
+    "name": "Nabadwip",
+    "name_bn": "নবদ্বীপ",
+    "district": "Nadia",
+    "km": 13
+   }
+  ],
+  "source": "NH 12 (Wikipedia: Krishnanagar crossing towards Nabadwip Dham); Nabadwip",
+  "confidence": "medium"
+ },
+ {
+  "code": "KNJ-RNG",
+  "name": "Krishnanagar – Ranaghat",
+  "name_bn": "কৃষ্ণনগর – রানাঘাট",
+  "stops": [
+   {
+    "name": "Krishnanagar",
+    "name_bn": "কৃষ্ণনগর",
+    "district": "Nadia",
+    "km": 0
+   },
+   {
+    "name": "Badkulla",
+    "name_bn": "বাদকুল্লা",
+    "district": "Nadia",
+    "km": 12
+   },
+   {
+    "name": "Birnagar",
+    "name_bn": "বীরনগর",
+    "district": "Nadia",
+    "km": 19
+   },
+   {
+    "name": "Ranaghat",
+    "name_bn": "রানাঘাট",
+    "district": "Nadia",
+    "km": 27
+   }
+  ],
+  "source": "SH 11 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KNJ-KRP",
+  "name": "Krishnanagar – Karimpur",
+  "name_bn": "কৃষ্ণনগর – করিমপুর",
+  "stops": [
+   {
+    "name": "Krishnanagar",
+    "name_bn": "কৃষ্ণনগর",
+    "district": "Nadia",
+    "km": 0
+   },
+   {
+    "name": "Chapra",
+    "name_bn": "চাপড়া",
+    "district": "Nadia",
+    "km": 20
+   },
+   {
+    "name": "Tehatta",
+    "name_bn": "তেহট্ট",
+    "district": "Nadia",
+    "km": 43
+   },
+   {
+    "name": "Betai",
+    "name_bn": "বেতাই",
+    "district": "Nadia",
+    "km": 55
+   },
+   {
+    "name": "Karimpur",
+    "name_bn": "করিমপুর",
+    "district": "Nadia",
+    "km": 78
+   }
+  ],
+  "source": "SH 11 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KNJ-BGN",
+  "name": "Krishnanagar – Bongaon",
+  "name_bn": "কৃষ্ণনগর – বনগাঁ",
+  "stops": [
+   {
+    "name": "Krishnanagar",
+    "name_bn": "কৃষ্ণনগর",
+    "district": "Nadia",
+    "km": 0
+   },
+   {
+    "name": "Hanskhali",
+    "name_bn": "হাঁসখালি",
+    "district": "Nadia",
+    "km": 17
+   },
+   {
+    "name": "Bagula",
+    "name_bn": "বগুলা",
+    "district": "Nadia",
+    "km": 27
+   },
+   {
+    "name": "Bongaon",
+    "name_bn": "বনগাঁ",
+    "district": "North 24 Parganas",
+    "km": 68
+   }
+  ],
+  "source": "SH 3 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BHP-LGL",
+  "name": "Berhampore – Lalgola",
+  "name_bn": "বহরমপুর – লালগোলা",
+  "stops": [
+   {
+    "name": "Berhampore",
+    "name_bn": "বহরমপুর",
+    "district": "Murshidabad",
+    "km": 0
+   },
+   {
+    "name": "Murshidabad",
+    "name_bn": "মুর্শিদাবাদ",
+    "district": "Murshidabad",
+    "km": 12
+   },
+   {
+    "name": "Bhagawangola",
+    "name_bn": "ভগবানগোলা",
+    "district": "Murshidabad",
+    "km": 34
+   },
+   {
+    "name": "Lalgola",
+    "name_bn": "লালগোলা",
+    "district": "Murshidabad",
+    "km": 46
+   }
+  ],
+  "source": "NH 312; Jiaganj Azimganj (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BHP-KND",
+  "name": "Berhampore – Kandi",
+  "name_bn": "বহরমপুর – কান্দি",
+  "stops": [
+   {
+    "name": "Berhampore",
+    "name_bn": "বহরমপুর",
+    "district": "Murshidabad",
+    "km": 0
+   },
+   {
+    "name": "Gokarna",
+    "name_bn": "গোকর্ণ",
+    "district": "Murshidabad",
+    "km": 20
+   },
+   {
+    "name": "Kandi",
+    "name_bn": "কান্দি",
+    "district": "Murshidabad",
+    "km": 30
+   }
+  ],
+  "source": "SH 11 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "BHP-KRP",
+  "name": "Berhampore – Karimpur",
+  "name_bn": "বহরমপুর – করিমপুর",
+  "stops": [
+   {
+    "name": "Berhampore",
+    "name_bn": "বহরমপুর",
+    "district": "Murshidabad",
+    "km": 0
+   },
+   {
+    "name": "Daulatabad",
+    "name_bn": "দৌলতাবাদ",
+    "district": "Murshidabad",
+    "km": 12
+   },
+   {
+    "name": "Islampur (Murshidabad)",
+    "name_bn": "ইসলামপুর",
+    "district": "Murshidabad",
+    "km": 22
+   },
+   {
+    "name": "Domkal",
+    "name_bn": "ডোমকল",
+    "district": "Murshidabad",
+    "km": 35
+   },
+   {
+    "name": "Jalangi",
+    "name_bn": "জলঙ্গি",
+    "district": "Murshidabad",
+    "km": 52
+   },
+   {
+    "name": "Karimpur",
+    "name_bn": "করিমপুর",
+    "district": "Nadia",
+    "km": 80
+   }
+  ],
+  "source": "SH 11 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "MLD-BLG",
+  "name": "Malda – Hili",
+  "name_bn": "মালদা – হিলি",
+  "stops": [
+   {
+    "name": "Malda",
+    "name_bn": "মালদা",
+    "district": "Malda",
+    "km": 0
+   },
+   {
+    "name": "Gazole",
+    "name_bn": "গাজোল",
+    "district": "Malda",
+    "km": 25
+   },
+   {
+    "name": "Buniadpur",
+    "name_bn": "বুনিয়াদপুর",
+    "district": "Dakshin Dinajpur",
+    "km": 62
+   },
+   {
+    "name": "Gangarampur",
+    "name_bn": "গঙ্গারামপুর",
+    "district": "Dakshin Dinajpur",
+    "km": 80
+   },
+   {
+    "name": "Patiram",
+    "name_bn": "পতিরাম",
+    "district": "Dakshin Dinajpur",
+    "km": 98
+   },
+   {
+    "name": "Balurghat",
+    "name_bn": "বালুরঘাট",
+    "district": "Dakshin Dinajpur",
+    "km": 108
+   },
+   {
+    "name": "Hili",
+    "name_bn": "হিলি",
+    "district": "Dakshin Dinajpur",
+    "km": 133
+   }
+  ],
+  "source": "NH 12, NH 512, SH 10 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "RGJ-BLG",
+  "name": "Raiganj – Balurghat",
+  "name_bn": "রায়গঞ্জ – বালুরঘাট",
+  "stops": [
+   {
+    "name": "Raiganj",
+    "name_bn": "রায়গঞ্জ",
+    "district": "Uttar Dinajpur",
+    "km": 0
+   },
+   {
+    "name": "Kaliaganj",
+    "name_bn": "কালিয়াগঞ্জ",
+    "district": "Uttar Dinajpur",
+    "km": 25
+   },
+   {
+    "name": "Buniadpur",
+    "name_bn": "বুনিয়াদপুর",
+    "district": "Dakshin Dinajpur",
+    "km": 55
+   },
+   {
+    "name": "Gangarampur",
+    "name_bn": "গঙ্গারামপুর",
+    "district": "Dakshin Dinajpur",
+    "km": 73
+   },
+   {
+    "name": "Balurghat",
+    "name_bn": "বালুরঘাট",
+    "district": "Dakshin Dinajpur",
+    "km": 101
+   }
+  ],
+  "source": "SH 10; Kaliaganj (SH 10A Buniadpur–Kaliaganj–Raiganj) (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "MLD-HCP",
+  "name": "Malda – Harishchandrapur (via Gazole)",
+  "name_bn": "মালদা – হরিশ্চন্দ্রপুর (ভায়া গাজোল)",
+  "stops": [
+   {
+    "name": "Malda",
+    "name_bn": "মালদা",
+    "district": "Malda",
+    "km": 0
+   },
+   {
+    "name": "Gazole",
+    "name_bn": "গাজোল",
+    "district": "Malda",
+    "km": 25
+   },
+   {
+    "name": "Samsi",
+    "name_bn": "সামসি",
+    "district": "Malda",
+    "km": 50
+   },
+   {
+    "name": "Malatipur",
+    "name_bn": "মালতীপুর",
+    "district": "Malda",
+    "km": 60
+   },
+   {
+    "name": "Chanchal",
+    "name_bn": "চাঁচল",
+    "district": "Malda",
+    "km": 68
+   },
+   {
+    "name": "Tulsihata",
+    "name_bn": "তুলসীহাটা",
+    "district": "Malda",
+    "km": 80
+   },
+   {
+    "name": "Harishchandrapur",
+    "name_bn": "হরিশ্চন্দ্রপুর",
+    "district": "Malda",
+    "km": 88
+   }
+  ],
+  "source": "NH 12, NH 31 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "SLG-CBR",
+  "name": "Siliguri – Cooch Behar (via Falakata)",
+  "name_bn": "শিলিগুড়ি – কোচবিহার (ভায়া ফালাকাটা)",
+  "stops": [
+   {
+    "name": "Siliguri",
+    "name_bn": "শিলিগুড়ি",
+    "district": "Darjeeling",
+    "km": 0
+   },
+   {
+    "name": "Jalpaiguri",
+    "name_bn": "জলপাইগুড়ি",
+    "district": "Jalpaiguri",
+    "km": 45
+   },
+   {
+    "name": "Maynaguri",
+    "name_bn": "ময়নাগুড়ি",
+    "district": "Jalpaiguri",
+    "km": 58
+   },
+   {
+    "name": "Dhupguri",
+    "name_bn": "ধূপগুড়ি",
+    "district": "Jalpaiguri",
+    "km": 80
+   },
+   {
+    "name": "Falakata",
+    "name_bn": "ফালাকাটা",
+    "district": "Alipurduar",
+    "km": 104
+   },
+   {
+    "name": "Cooch Behar",
+    "name_bn": "কোচবিহার",
+    "district": "Cooch Behar",
+    "km": 145
+   }
+  ],
+  "source": "NH 27 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "SLG-CBR-MTB",
+  "name": "Siliguri – Cooch Behar (via Mathabhanga)",
+  "name_bn": "শিলিগুড়ি – কোচবিহার (ভায়া মাথাভাঙ্গা)",
+  "stops": [
+   {
+    "name": "Siliguri",
+    "name_bn": "শিলিগুড়ি",
+    "district": "Darjeeling",
+    "km": 0
+   },
+   {
+    "name": "Jalpaiguri",
+    "name_bn": "জলপাইগুড়ি",
+    "district": "Jalpaiguri",
+    "km": 45
+   },
+   {
+    "name": "Maynaguri",
+    "name_bn": "ময়নাগুড়ি",
+    "district": "Jalpaiguri",
+    "km": 58
+   },
+   {
+    "name": "Changrabandha",
+    "name_bn": "চ্যাংরাবান্ধা",
+    "district": "Cooch Behar",
+    "km": 85
+   },
+   {
+    "name": "Mathabhanga",
+    "name_bn": "মাথাভাঙ্গা",
+    "district": "Cooch Behar",
+    "km": 110
+   },
+   {
+    "name": "Cooch Behar",
+    "name_bn": "কোচবিহার",
+    "district": "Cooch Behar",
+    "km": 147
+   }
+  ],
+  "source": "NH 27, NH 717 (Wikipedia); Changrabandha–Mathabhanga–Cooch Behar from geographic knowledge",
+  "confidence": "medium"
+ },
+ {
+  "code": "SLG-JGN",
+  "name": "Siliguri – Jaigaon",
+  "name_bn": "শিলিগুড়ি – জয়গাঁ",
+  "stops": [
+   {
+    "name": "Siliguri",
+    "name_bn": "শিলিগুড়ি",
+    "district": "Darjeeling",
+    "km": 0
+   },
+   {
+    "name": "Sevoke",
+    "name_bn": "সেবক",
+    "district": "Darjeeling",
+    "km": 22
+   },
+   {
+    "name": "Odlabari",
+    "name_bn": "ওদলাবাড়ি",
+    "district": "Jalpaiguri",
+    "km": 40
+   },
+   {
+    "name": "Malbazar",
+    "name_bn": "মালবাজার",
+    "district": "Jalpaiguri",
+    "km": 55
+   },
+   {
+    "name": "Chalsa",
+    "name_bn": "চালসা",
+    "district": "Jalpaiguri",
+    "km": 63
+   },
+   {
+    "name": "Nagrakata",
+    "name_bn": "নাগরাকাটা",
+    "district": "Jalpaiguri",
+    "km": 75
+   },
+   {
+    "name": "Banarhat",
+    "name_bn": "বানারহাট",
+    "district": "Jalpaiguri",
+    "km": 92
+   },
+   {
+    "name": "Birpara",
+    "name_bn": "বীরপাড়া",
+    "district": "Alipurduar",
+    "km": 112
+   },
+   {
+    "name": "Madarihat",
+    "name_bn": "মাদারিহাট",
+    "district": "Alipurduar",
+    "km": 126
+   },
+   {
+    "name": "Hasimara",
+    "name_bn": "হাসিমারা",
+    "district": "Alipurduar",
+    "km": 142
+   },
+   {
+    "name": "Jaigaon",
+    "name_bn": "জয়গাঁ",
+    "district": "Alipurduar",
+    "km": 158
+   }
+  ],
+  "source": "NH 17, NH 317; Banarhat (Wikipedia)",
+  "confidence": "medium"
+ },
+ {
+  "code": "SLG-APD",
+  "name": "Siliguri – Alipurduar (via Malbazar, Birpara)",
+  "name_bn": "শিলিগুড়ি – আলিপুরদুয়ার (ভায়া মালবাজার, বীরপাড়া)",
+  "stops": [
+   {
+    "name": "Siliguri",
+    "name_bn": "শিলিগুড়ি",
+    "district": "Darjeeling",
+    "km": 0
+   },
+   {
+    "name": "Sevoke",
+    "name_bn": "সেবক",
+    "district": "Darjeeling",
+    "km": 22
+   },
+   {
+    "name": "Odlabari",
+    "name_bn": "ওদলাবাড়ি",
+    "district": "Jalpaiguri",
+    "km": 40
+   },
+   {
+    "name": "Malbazar",
+    "name_bn": "মালবাজার",
+    "district": "Jalpaiguri",
+    "km": 55
+   },
+   {
+    "name": "Chalsa",
+    "name_bn": "চালসা",
+    "district": "Jalpaiguri",
+    "km": 63
+   },
+   {
+    "name": "Nagrakata",
+    "name_bn": "নাগরাকাটা",
+    "district": "Jalpaiguri",
+    "km": 75
+   },
+   {
+    "name": "Banarhat",
+    "name_bn": "বানারহাট",
+    "district": "Jalpaiguri",
+    "km": 92
+   },
+   {
+    "name": "Birpara",
+    "name_bn": "বীরপাড়া",
+    "district": "Alipurduar",
+    "km": 112
+   },
+   {
+    "name": "Madarihat",
+    "name_bn": "মাদারিহাট",
+    "district": "Alipurduar",
+    "km": 126
+   },
+   {
+    "name": "Hasimara",
+    "name_bn": "হাসিমারা",
+    "district": "Alipurduar",
+    "km": 142
+   },
+   {
+    "name": "Rajabhatkhawa",
+    "name_bn": "রাজাভাতখাওয়া",
+    "district": "Alipurduar",
+    "km": 165
+   },
+   {
+    "name": "Alipurduar",
+    "name_bn": "আলিপুরদুয়ার",
+    "district": "Alipurduar",
+    "km": 180
+   }
+  ],
+  "source": "NH 17, NH 317; Banarhat, Rajabhatkhawa (Wikipedia)",
+  "confidence": "medium"
+ },
+ {
+  "code": "SLG-DJL",
+  "name": "Siliguri – Darjeeling",
+  "name_bn": "শিলিগুড়ি – দার্জিলিং",
+  "stops": [
+   {
+    "name": "Siliguri",
+    "name_bn": "শিলিগুড়ি",
+    "district": "Darjeeling",
+    "km": 0
+   },
+   {
+    "name": "Sukna",
+    "name_bn": "শুকনা",
+    "district": "Darjeeling",
+    "km": 11
+   },
+   {
+    "name": "Kurseong",
+    "name_bn": "কার্শিয়াং",
+    "district": "Darjeeling",
+    "km": 45
+   },
+   {
+    "name": "Sonada",
+    "name_bn": "সোনাদা",
+    "district": "Darjeeling",
+    "km": 61
+   },
+   {
+    "name": "Ghum",
+    "name_bn": "ঘুম",
+    "district": "Darjeeling",
+    "km": 70
+   },
+   {
+    "name": "Darjeeling",
+    "name_bn": "দার্জিলিং",
+    "district": "Darjeeling",
+    "km": 77
+   }
+  ],
+  "source": "NH 110 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "SLG-KPG",
+  "name": "Siliguri – Kalimpong",
+  "name_bn": "শিলিগুড়ি – কালিম্পং",
+  "stops": [
+   {
+    "name": "Siliguri",
+    "name_bn": "শিলিগুড়ি",
+    "district": "Darjeeling",
+    "km": 0
+   },
+   {
+    "name": "Sevoke",
+    "name_bn": "সেবক",
+    "district": "Darjeeling",
+    "km": 22
+   },
+   {
+    "name": "Teesta Bazaar",
+    "name_bn": "তিস্তা বাজার",
+    "district": "Kalimpong",
+    "km": 52
+   },
+   {
+    "name": "Kalimpong",
+    "name_bn": "কালিম্পং",
+    "district": "Kalimpong",
+    "km": 68
+   }
+  ],
+  "source": "NH 10 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "SLG-GTK",
+  "name": "Siliguri – Gangtok",
+  "name_bn": "শিলিগুড়ি – গ্যাংটক",
+  "stops": [
+   {
+    "name": "Siliguri",
+    "name_bn": "শিলিগুড়ি",
+    "district": "Darjeeling",
+    "km": 0
+   },
+   {
+    "name": "Sevoke",
+    "name_bn": "সেবক",
+    "district": "Darjeeling",
+    "km": 22
+   },
+   {
+    "name": "Teesta Bazaar",
+    "name_bn": "তিস্তা বাজার",
+    "district": "Kalimpong",
+    "km": 52
+   },
+   {
+    "name": "Melli",
+    "name_bn": "মেল্লি",
+    "district": "Kalimpong",
+    "km": 57
+   },
+   {
+    "name": "Rangpo",
+    "name_bn": "রংপো",
+    "district": "Sikkim",
+    "km": 76
+   },
+   {
+    "name": "Singtam",
+    "name_bn": "সিংতাম",
+    "district": "Sikkim",
+    "km": 88
+   },
+   {
+    "name": "Gangtok",
+    "name_bn": "গ্যাংটক",
+    "district": "Sikkim",
+    "km": 114
+   }
+  ],
+  "source": "NH 10 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "SLG-ISL",
+  "name": "Siliguri – Islampur",
+  "name_bn": "শিলিগুড়ি – ইসলামপুর",
+  "stops": [
+   {
+    "name": "Siliguri",
+    "name_bn": "শিলিগুড়ি",
+    "district": "Darjeeling",
+    "km": 0
+   },
+   {
+    "name": "Bagdogra",
+    "name_bn": "বাগডোগরা",
+    "district": "Darjeeling",
+    "km": 12
+   },
+   {
+    "name": "Islampur",
+    "name_bn": "ইসলামপুর",
+    "district": "Uttar Dinajpur",
+    "km": 82
+   }
+  ],
+  "source": "NH 27 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "SLG-KBR",
+  "name": "Siliguri – Kharibari",
+  "name_bn": "শিলিগুড়ি – খড়িবাড়ি",
+  "stops": [
+   {
+    "name": "Siliguri",
+    "name_bn": "শিলিগুড়ি",
+    "district": "Darjeeling",
+    "km": 0
+   },
+   {
+    "name": "Bagdogra",
+    "name_bn": "বাগডোগরা",
+    "district": "Darjeeling",
+    "km": 12
+   },
+   {
+    "name": "Naxalbari",
+    "name_bn": "নকশালবাড়ি",
+    "district": "Darjeeling",
+    "km": 25
+   },
+   {
+    "name": "Kharibari",
+    "name_bn": "খড়িবাড়ি",
+    "district": "Darjeeling",
+    "km": 37
+   }
+  ],
+  "source": "NH 327, SH 12 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "SLG-MRK",
+  "name": "Siliguri – Mirik",
+  "name_bn": "শিলিগুড়ি – মিরিক",
+  "stops": [
+   {
+    "name": "Siliguri",
+    "name_bn": "শিলিগুড়ি",
+    "district": "Darjeeling",
+    "km": 0
+   },
+   {
+    "name": "Mirik",
+    "name_bn": "মিরিক",
+    "district": "Darjeeling",
+    "km": 50
+   }
+  ],
+  "source": "SH 12 (Wikipedia)",
+  "confidence": "medium"
+ },
+ {
+  "code": "DJL-KPG",
+  "name": "Darjeeling – Kalimpong",
+  "name_bn": "দার্জিলিং – কালিম্পং",
+  "stops": [
+   {
+    "name": "Darjeeling",
+    "name_bn": "দার্জিলিং",
+    "district": "Darjeeling",
+    "km": 0
+   },
+   {
+    "name": "Ghum",
+    "name_bn": "ঘুম",
+    "district": "Darjeeling",
+    "km": 7
+   },
+   {
+    "name": "Teesta Bazaar",
+    "name_bn": "তিস্তা বাজার",
+    "district": "Kalimpong",
+    "km": 35
+   },
+   {
+    "name": "Kalimpong",
+    "name_bn": "কালিম্পং",
+    "district": "Kalimpong",
+    "km": 51
+   }
+  ],
+  "source": "SH 12 (Wikipedia: Ghum–Peshok–Teesta Valley–Kalimpong)",
+  "confidence": "medium"
+ },
+ {
+  "code": "DJL-MRK",
+  "name": "Darjeeling – Mirik",
+  "name_bn": "দার্জিলিং – মিরিক",
+  "stops": [
+   {
+    "name": "Darjeeling",
+    "name_bn": "দার্জিলিং",
+    "district": "Darjeeling",
+    "km": 0
+   },
+   {
+    "name": "Ghum",
+    "name_bn": "ঘুম",
+    "district": "Darjeeling",
+    "km": 7
+   },
+   {
+    "name": "Sukhiapokhri",
+    "name_bn": "সুখিয়াপোখরি",
+    "district": "Darjeeling",
+    "km": 19
+   },
+   {
+    "name": "Mirik",
+    "name_bn": "মিরিক",
+    "district": "Darjeeling",
+    "km": 49
+   }
+  ],
+  "source": "SH 12 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "KPG-MLB",
+  "name": "Kalimpong – Malbazar",
+  "name_bn": "কালিম্পং – মালবাজার",
+  "stops": [
+   {
+    "name": "Kalimpong",
+    "name_bn": "কালিম্পং",
+    "district": "Kalimpong",
+    "km": 0
+   },
+   {
+    "name": "Algarah",
+    "name_bn": "আলগাড়া",
+    "district": "Kalimpong",
+    "km": 16
+   },
+   {
+    "name": "Lava",
+    "name_bn": "লাভা",
+    "district": "Kalimpong",
+    "km": 32
+   },
+   {
+    "name": "Garubathan",
+    "name_bn": "গরুবাথান",
+    "district": "Kalimpong",
+    "km": 62
+   },
+   {
+    "name": "Damdim",
+    "name_bn": "ডামডিম",
+    "district": "Jalpaiguri",
+    "km": 76
+   },
+   {
+    "name": "Malbazar",
+    "name_bn": "মালবাজার",
+    "district": "Jalpaiguri",
+    "km": 84
+   }
+  ],
+  "source": "SH 12 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "JPG-MKG",
+  "name": "Jalpaiguri – Mekhliganj",
+  "name_bn": "জলপাইগুড়ি – মেখলিগঞ্জ",
+  "stops": [
+   {
+    "name": "Jalpaiguri",
+    "name_bn": "জলপাইগুড়ি",
+    "district": "Jalpaiguri",
+    "km": 0
+   },
+   {
+    "name": "Maynaguri",
+    "name_bn": "ময়নাগুড়ি",
+    "district": "Jalpaiguri",
+    "km": 13
+   },
+   {
+    "name": "Changrabandha",
+    "name_bn": "চ্যাংরাবান্ধা",
+    "district": "Cooch Behar",
+    "km": 40
+   },
+   {
+    "name": "Mekhliganj",
+    "name_bn": "মেখলিগঞ্জ",
+    "district": "Cooch Behar",
+    "km": 50
+   }
+  ],
+  "source": "NH 27, NH 717 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "MLB-JPG",
+  "name": "Malbazar – Jalpaiguri",
+  "name_bn": "মালবাজার – জলপাইগুড়ি",
+  "stops": [
+   {
+    "name": "Malbazar",
+    "name_bn": "মালবাজার",
+    "district": "Jalpaiguri",
+    "km": 0
+   },
+   {
+    "name": "Chalsa",
+    "name_bn": "চালসা",
+    "district": "Jalpaiguri",
+    "km": 8
+   },
+   {
+    "name": "Lataguri",
+    "name_bn": "লাটাগুড়ি",
+    "district": "Jalpaiguri",
+    "km": 28
+   },
+   {
+    "name": "Maynaguri",
+    "name_bn": "ময়নাগুড়ি",
+    "district": "Jalpaiguri",
+    "km": 48
+   },
+   {
+    "name": "Jalpaiguri",
+    "name_bn": "জলপাইগুড়ি",
+    "district": "Jalpaiguri",
+    "km": 61
+   }
+  ],
+  "source": "NH 17, NH 717, NH 27 (Wikipedia)",
+  "confidence": "medium"
+ },
+ {
+  "code": "JPG-HLD",
+  "name": "Jalpaiguri – Haldibari",
+  "name_bn": "জলপাইগুড়ি – হলদিবাড়ি",
+  "stops": [
+   {
+    "name": "Jalpaiguri",
+    "name_bn": "জলপাইগুড়ি",
+    "district": "Jalpaiguri",
+    "km": 0
+   },
+   {
+    "name": "Haldibari",
+    "name_bn": "হলদিবাড়ি",
+    "district": "Cooch Behar",
+    "km": 26
+   }
+  ],
+  "source": "geographic knowledge (Jalpaiguri–Haldibari road)",
+  "confidence": "medium"
+ },
+ {
+  "code": "CBR-APD",
+  "name": "Cooch Behar – Alipurduar",
+  "name_bn": "কোচবিহার – আলিপুরদুয়ার",
+  "stops": [
+   {
+    "name": "Cooch Behar",
+    "name_bn": "কোচবিহার",
+    "district": "Cooch Behar",
+    "km": 0
+   },
+   {
+    "name": "Alipurduar",
+    "name_bn": "আলিপুরদুয়ার",
+    "district": "Alipurduar",
+    "km": 24
+   }
+  ],
+  "source": "Alipurduar (Wikipedia)",
+  "confidence": "medium"
+ },
+ {
+  "code": "CBR-TFG",
+  "name": "Cooch Behar – Tufanganj",
+  "name_bn": "কোচবিহার – তুফানগঞ্জ",
+  "stops": [
+   {
+    "name": "Cooch Behar",
+    "name_bn": "কোচবিহার",
+    "district": "Cooch Behar",
+    "km": 0
+   },
+   {
+    "name": "Tufanganj",
+    "name_bn": "তুফানগঞ্জ",
+    "district": "Cooch Behar",
+    "km": 24
+   }
+  ],
+  "source": "NH 17 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "CBR-DNH",
+  "name": "Cooch Behar – Dinhata",
+  "name_bn": "কোচবিহার – দিনহাটা",
+  "stops": [
+   {
+    "name": "Cooch Behar",
+    "name_bn": "কোচবিহার",
+    "district": "Cooch Behar",
+    "km": 0
+   },
+   {
+    "name": "Dinhata",
+    "name_bn": "দিনহাটা",
+    "district": "Cooch Behar",
+    "km": 27
+   }
+  ],
+  "source": "geographic knowledge (Cooch Behar–Dinhata road)",
+  "confidence": "medium"
+ },
+ {
+  "code": "CBR-MTB",
+  "name": "Cooch Behar – Mathabhanga",
+  "name_bn": "কোচবিহার – মাথাভাঙ্গা",
+  "stops": [
+   {
+    "name": "Cooch Behar",
+    "name_bn": "কোচবিহার",
+    "district": "Cooch Behar",
+    "km": 0
+   },
+   {
+    "name": "Mathabhanga",
+    "name_bn": "মাথাভাঙ্গা",
+    "district": "Cooch Behar",
+    "km": 37
+   }
+  ],
+  "source": "geographic knowledge (Cooch Behar–Mathabhanga road)",
+  "confidence": "medium"
+ },
+ {
+  "code": "APD-FLK",
+  "name": "Alipurduar – Falakata",
+  "name_bn": "আলিপুরদুয়ার – ফালাকাটা",
+  "stops": [
+   {
+    "name": "Alipurduar",
+    "name_bn": "আলিপুরদুয়ার",
+    "district": "Alipurduar",
+    "km": 0
+   },
+   {
+    "name": "Sonapur",
+    "name_bn": "সোনাপুর",
+    "district": "Alipurduar",
+    "km": 14
+   },
+   {
+    "name": "Falakata",
+    "name_bn": "ফালাকাটা",
+    "district": "Alipurduar",
+    "km": 37
+   }
+  ],
+  "source": "NH 27, SH 12 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "APD-BRB",
+  "name": "Alipurduar – Barobisha",
+  "name_bn": "আলিপুরদুয়ার – বারবিশা",
+  "stops": [
+   {
+    "name": "Alipurduar",
+    "name_bn": "আলিপুরদুয়ার",
+    "district": "Alipurduar",
+    "km": 0
+   },
+   {
+    "name": "Kamakhyaguri",
+    "name_bn": "কামাখ্যাগুড়ি",
+    "district": "Alipurduar",
+    "km": 27
+   },
+   {
+    "name": "Barobisha",
+    "name_bn": "বারবিশা",
+    "district": "Alipurduar",
+    "km": 42
+   }
+  ],
+  "source": "NH 27 (Wikipedia)",
+  "confidence": "high"
+ },
+ {
+  "code": "APD-JGN",
+  "name": "Alipurduar – Jaigaon",
+  "name_bn": "আলিপুরদুয়ার – জয়গাঁ",
+  "stops": [
+   {
+    "name": "Alipurduar",
+    "name_bn": "আলিপুরদুয়ার",
+    "district": "Alipurduar",
+    "km": 0
+   },
+   {
+    "name": "Rajabhatkhawa",
+    "name_bn": "রাজাভাতখাওয়া",
+    "district": "Alipurduar",
+    "km": 15
+   },
+   {
+    "name": "Hasimara",
+    "name_bn": "হাসিমারা",
+    "district": "Alipurduar",
+    "km": 38
+   },
+   {
+    "name": "Jaigaon",
+    "name_bn": "জয়গাঁ",
+    "district": "Alipurduar",
+    "km": 55
+   }
+  ],
+  "source": "NH 317 (Wikipedia)",
+  "confidence": "medium"
+ }
+]
