@@ -10,7 +10,7 @@ import { useAds } from '@/ads/ads-context';
 import { AdBanner } from '@/ads/ad-banner';
 import { HeaderIcon, ScreenHeader } from '@/components/screen-header';
 import { TripCard } from '@/components/trip-card';
-import { Chip, EmptyState, ErrorState, HeartButton, OfflineBanner, TripCardSkeleton, Txt } from '@/components/ui';
+import { Chip, EmptyState, ErrorState, HeartButton, OfflineBanner, PressableScale, TripCardSkeleton, Txt } from '@/components/ui';
 import { useFetch } from '@/hooks/use-fetch';
 import { useNow } from '@/hooks/use-now';
 import { searchTrips } from '@/lib/api';
@@ -23,7 +23,7 @@ type Mode = 'upcoming' | 'all';
 
 export default function SearchScreen() {
   const { from, to } = useLocalSearchParams<{ from: string; to: string }>();
-  const { theme, t, n, stopNameById, settings, toggleSavedSearch, isSearchSaved } = useApp();
+  const { theme, t, n, stopNameById, settings, toggleSavedSearch, isSearchSaved, routes } = useApp();
   const { maybeShowInterstitial } = useAds();
   const insets = useSafeAreaInsets();
   const now = useNow();
@@ -46,6 +46,20 @@ export default function SearchScreen() {
     if (effectiveMode === 'upcoming') rows = rows.filter((r) => r.dep_min == null || (runsOn(r.days, weekday) && minutesUntil(r.dep_min, now) >= 0));
     return rows;
   }, [data, type, effectiveMode, now, weekday]);
+
+  // Routes whose stop list contains both stops (buses run both ways, so either order).
+  const routeMatches = useMemo(() => {
+    if (!from || !to) return [];
+    const out: { route: (typeof routes)[number]; path: string[] }[] = [];
+    for (const r of routes) {
+      const a = r.stop_ids.indexOf(from);
+      const b = r.stop_ids.indexOf(to);
+      if (a < 0 || b < 0 || a === b) continue;
+      const path = a < b ? r.stop_ids.slice(a, b + 1) : r.stop_ids.slice(b, a + 1).reverse();
+      out.push({ route: r, path });
+    }
+    return out.sort((x, y) => x.path.length - y.path.length).slice(0, 8);
+  }, [routes, from, to]);
 
   const pair = { from: from ?? '', to: to ?? '' };
   const saved = isSearchSaved(pair);
@@ -138,18 +152,57 @@ export default function SearchScreen() {
             (data?.length ?? 0) > 0 ? (
               <EmptyState icon="moon-outline" title={t('noBuses')} action={t('showAll')} onAction={() => setMode('all')} />
             ) : (
-              <EmptyState
-                icon="bus-outline"
-                title={t('noBuses')}
-                hint={t('noBusesHint')}
-                action={t('reportMissing')}
-                onAction={() =>
-                  router.push({
-                    pathname: '/report',
-                    params: { kind: 'missing_bus', stopId: from, context: `${stopNameById(from)} → ${stopNameById(to)}` },
-                  })
-                }
-              />
+              <View>
+                {routeMatches.length > 0 ? (
+                  <View style={{ marginBottom: 8 }}>
+                    <Txt variant="heading">{t('routesBetween')}</Txt>
+                    <Txt variant="caption" dim style={{ marginTop: 4, marginBottom: 12, lineHeight: 19 }}>
+                      {t('routesBetweenHint')}
+                    </Txt>
+                    {routeMatches.map((m) => (
+                      <PressableScale
+                        key={m.route.id}
+                        scaleTo={0.97}
+                        onPress={() => router.push({ pathname: '/route/[id]', params: { id: m.route.id } })}
+                        style={{
+                          backgroundColor: theme.card,
+                          borderColor: theme.border,
+                          borderWidth: 1,
+                          borderRadius: 18,
+                          padding: 14,
+                          marginBottom: 10,
+                          gap: 6,
+                        }}>
+                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                          <Ionicons name="git-branch" size={18} color={theme.primary} />
+                          <Txt variant="heading" numberOfLines={1} style={{ flex: 1 }}>
+                            {settings.lang === 'bn' && m.route.name_bn ? m.route.name_bn : m.route.name}
+                          </Txt>
+                          <Ionicons name="chevron-forward" size={18} color={theme.textFaint} />
+                        </View>
+                        <Txt variant="caption" dim numberOfLines={3} style={{ lineHeight: 19 }}>
+                          {m.path.map((id) => stopNameById(id)).join(' → ')}
+                        </Txt>
+                        <Txt variant="caption" color={theme.warning} style={{ fontWeight: '700' }}>
+                          {n(m.path.length - 2)} {t('stopsBetween')} • {t('noTimingsYet')}
+                        </Txt>
+                      </PressableScale>
+                    ))}
+                  </View>
+                ) : null}
+                <EmptyState
+                  icon="bus-outline"
+                  title={t('noBuses')}
+                  hint={t('noBusesHint')}
+                  action={t('reportMissing')}
+                  onAction={() =>
+                    router.push({
+                      pathname: '/report',
+                      params: { kind: 'missing_bus', stopId: from, context: `${stopNameById(from)} → ${stopNameById(to)}` },
+                    })
+                  }
+                />
+              </View>
             )
           }
         />
