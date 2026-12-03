@@ -11,6 +11,8 @@ import { Chip, EmptyState, ErrorState, OfflineBanner, Skeleton } from '@/compone
 import { filterStops } from '@/lib/search';
 import { useApp } from '@/state/app-state';
 
+const OTHER_STATES = new Set(['Assam', 'Jharkhand', 'Sikkim', 'Bihar', 'Odisha']);
+
 export default function StopsTab() {
   const { t, n, stops, loadingData, dataError, dataStale, reload, districtName } = useApp();
   const insets = useSafeAreaInsets();
@@ -18,7 +20,8 @@ export default function StopsTab() {
   const [district, setDistrict] = useState<string | null>(null);
 
   const districts = useMemo(
-    () => Array.from(new Set(stops.map((s) => s.district).filter((d): d is string => !!d))).sort(),
+    // only West Bengal districts as filter chips (stops in neighbouring states stay searchable)
+    () => Array.from(new Set(stops.map((s) => s.district).filter((d): d is string => !!d && !OTHER_STATES.has(d)))).sort(),
     [stops],
   );
   const list = useMemo(() => {
