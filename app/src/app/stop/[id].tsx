@@ -14,7 +14,8 @@ import { Chip, EmptyState, ErrorState, ListCard, OfflineBanner, PressableScale, 
 import { useFetch } from '@/hooks/use-fetch';
 import { useNow } from '@/hooks/use-now';
 import { fetchDepartures } from '@/lib/api';
-import { openDirections, stopCoord } from '@/lib/geo';
+import { Segmented } from '@/components/segmented';
+import { openDirections, stopArea, stopCoord } from '@/lib/geo';
 import { radius } from '@/lib/theme';
 import { minutesUntil, runsOn, todayWeekday } from '@/lib/time';
 import { useApp } from '@/state/app-state';
@@ -22,7 +23,8 @@ import { useApp } from '@/state/app-state';
 export default function StopScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { theme, t, n, time, stopMap, stopName, stopNameById, settings, setFromId, routes, place, routeLabel, busLabel, districtName } = useApp();
-  const routesHere = useMemo(() => routes.filter((r) => r.stop_ids.includes(id)).slice(0, 30), [routes, id]);
+  const routesHere = useMemo(() => routes.filter((r) => r.stop_ids.includes(id)).slice(0, 60), [routes, id]);
+  const [tab, setTab] = useState<'buses' | 'routes'>('buses');
   const { maybeShowInterstitial } = useAds();
   const insets = useSafeAreaInsets();
   const now = useNow();
@@ -37,13 +39,27 @@ export default function StopScreen() {
     [data],
   );
   const list = useMemo(() => {
+    if (tab === 'routes') return [];
     let rows = data ?? [];
     if (dest) rows = rows.filter((d) => d.destination_name === dest);
     if (onlyUpcoming) rows = rows.filter((d) => d.time_min == null || (runsOn(d.days, weekday) && minutesUntil(d.time_min, now) >= 0));
     return rows;
-  }, [data, dest, onlyUpcoming, now, weekday]);
+  }, [data, dest, onlyUpcoming, now, weekday, tab]);
 
   const secondary = stop ? (settings.lang === 'bn' ? stop.name : stop.name_bn) : null;
+
+  const routeCards = routesHere.map((r) => (
+              <ListCard key={r.id} onPress={() => router.push({ pathname: '/route/[id]', params: { id: r.id } })}>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Txt variant="heading" numberOfLines={3}>
+                    {routeLabel(r)}
+                  </Txt>
+                  <Txt variant="caption" dim numberOfLines={2} style={{ lineHeight: 19 }}>
+                    {r.stop_ids.map((s) => stopNameById(s)).join(' → ')}
+                  </Txt>
+                </View>
+              </ListCard>
+  ));
 
   // The header scrolls away with the list (it is the list's header) instead of staying pinned.
   const header = (
@@ -67,7 +83,9 @@ export default function StopScreen() {
             {stopName(stop) || '…'}
           </Txt>
           <Txt variant="label" color="rgba(255,255,255,0.85)" style={{ marginTop: 2 }}>
-            {[secondary, districtName(stop?.district)].filter(Boolean).join(' • ')}
+            {[secondary, stop && stopArea(stop).block ? `${stopArea(stop).block} ${t('blockWord')}` : null, districtName(stop?.district), stop && stopArea(stop).pincode ? n(stopArea(stop).pincode ?? '') : null]
+              .filter(Boolean)
+              .join(' • ')}
           </Txt>
           <PressableScale
             onPress={() => {
@@ -94,7 +112,17 @@ export default function StopScreen() {
         </Animated.View>
       </BrandHeader>
 
-      {data && data.length > 0 ? (
+      <View style={{ paddingHorizontal: 16, paddingTop: 14 }}>
+        <Segmented
+          value={tab}
+          onChange={setTab}
+          options={[
+            { value: 'buses', label: `${t('busesHere')}${data ? ` (${n(data.length)})` : ''}` },
+            { value: 'routes', label: `${t('routesTab')} (${n(routesHere.length)})` },
+          ]}
+        />
+      </View>
+      {tab === 'buses' && data && data.length > 0 ? (
         <View>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, padding: 16, paddingBottom: 4 }}>
             <Chip label={t('upcoming')} icon="flash" active={onlyUpcoming} onPress={() => setOnlyUpcoming(true)} />
@@ -165,7 +193,13 @@ export default function StopScreen() {
             </Animated.View>
           )}
           ListEmptyComponent={
-            (data?.length ?? 0) > 0 ? (
+            tab === 'routes' ? (
+              routesHere.length > 0 ? (
+                <View>{routeCards}</View>
+              ) : (
+                <EmptyState mood="question" title={t('noRoutesHere')} />
+              )
+            ) : (data?.length ?? 0) > 0 ? (
               <EmptyState mood="sleepy" title={t('noBuses')} action={t('showAll')} onAction={() => setOnlyUpcoming(false)} />
             ) : routesHere.length > 0 ? (
               <View>
@@ -173,18 +207,7 @@ export default function StopScreen() {
                 <Txt variant="caption" dim style={{ marginTop: 4, marginBottom: 12, lineHeight: 19 }}>
                   {t('noBusesAtStop')}
                 </Txt>
-                {routesHere.map((r) => (
-                  <ListCard key={r.id} onPress={() => router.push({ pathname: '/route/[id]', params: { id: r.id } })}>
-                    <View style={{ flex: 1, gap: 2 }}>
-                      <Txt variant="heading" numberOfLines={3}>
-                        {routeLabel(r)}
-                      </Txt>
-                      <Txt variant="caption" dim numberOfLines={2} style={{ lineHeight: 19 }}>
-                        {r.stop_ids.map((s) => stopNameById(s)).join(' → ')}
-                      </Txt>
-                    </View>
-                  </ListCard>
-                ))}
+                {routeCards}
               </View>
             ) : (
               <EmptyState mood="question" title={t('noBusesAtStop')} hint={t('noBusesHint')} />

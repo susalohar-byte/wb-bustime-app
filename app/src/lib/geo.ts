@@ -1,5 +1,6 @@
 import { Linking } from 'react-native';
 
+import areas from '@/data/stop-areas.json';
 import coords from '@/data/stop-coords.json';
 
 import type { Stop } from './types';
@@ -11,6 +12,15 @@ const BUNDLED = coords as Record<string, Coord | null>;
 export function stopCoord(s: Stop): Coord | null {
   if (typeof s.lat === 'number' && typeof s.lng === 'number') return { lat: s.lat, lng: s.lng };
   return BUNDLED[`${s.name}|${s.district ?? ''}`] ?? null;
+}
+
+type Area = { block: string | null; pincode: string | null };
+const AREAS = areas as Record<string, Partial<Area> | undefined>;
+
+/** The block (sub-district) and PIN code a stop lies in, from the list bundled with the app (OpenStreetMap). */
+export function stopArea(s: Pick<Stop, 'name' | 'district' | 'pincode'>): Area {
+  const a = AREAS[`${s.name}|${s.district ?? ''}`];
+  return { block: a?.block ?? null, pincode: s.pincode ?? a?.pincode ?? null };
 }
 
 /** Great-circle distance in kilometres. */
