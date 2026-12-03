@@ -8,6 +8,7 @@ import { Dashboard } from './pages/Dashboard';
 import { FeedbackPage } from './pages/Feedback';
 import { ImportPage } from './pages/Import';
 import { Login } from './pages/Login';
+import { QuickAdd } from './pages/QuickAdd';
 import { RouteEdit } from './pages/RouteEdit';
 import { RoutesPage } from './pages/Routes';
 import { SettingsPage } from './pages/Settings';
@@ -58,6 +59,7 @@ function Gate() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Dashboard />} />
+        <Route path="add" element={<QuickAdd />} />
         <Route path="stops" element={<StopsPage />} />
         <Route path="routes" element={<RoutesPage />} />
         <Route path="routes/new" element={<RouteEditKeyed />} />

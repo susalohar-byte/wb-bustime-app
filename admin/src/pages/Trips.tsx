@@ -106,14 +106,12 @@ export function TripsPage() {
   return (
     <>
       <PageHeader
-        title="Trips / Buses"
-        subtitle="Each trip is one bus service on a route, with its own stop-by-stop timings."
+        title="Buses"
+        subtitle="সব বাস আর তাদের সময়। বাসের নামে ক্লিক করলে এডিট করা যায়।"
         actions={
-          routeId && (
-            <Link to={`/trips/new?route=${routeId}`} className="btn btn-primary">
-              + New trip
-            </Link>
-          )
+          <Link to={routeId ? `/add?route=${routeId}` : '/add'} className="btn btn-primary">
+            ＋ Add a bus
+          </Link>
         }
       />
       <div className="card">

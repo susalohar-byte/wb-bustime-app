@@ -4,7 +4,7 @@ import { api } from '../lib/api';
 import { errorMessage } from '../lib/errors';
 import { formatDateTime } from '../lib/util';
 import type { AppConfig, RouteRow, Stats as ApiStats, TripRow } from '../lib/types';
-import { ErrorBox, Loading, PageHeader } from '../components/States';
+import { ErrorBox, Loading } from '../components/States';
 
 interface Stats {
   stops: number;
@@ -61,7 +61,60 @@ export function Dashboard() {
 
   return (
     <>
-      <PageHeader title="Dashboard" subtitle="Overview of the WB BusTime timetable database" />
+      <div className="hero">
+        <div>
+          <h1>WB BusTime Admin</h1>
+          <p>এখান থেকে বাস, রুট, স্টপ আর অ্যাপের সব সেটিংস বদলানো যায়। সেভ করলেই অ্যাপে চলে আসে।</p>
+        </div>
+        <Link to="/add" className="btn btn-lime btn-lg">
+          ＋ Add a bus
+        </Link>
+      </div>
+      <div className="action-grid">
+        <Link to="/add" className="action-tile">
+          <div className="action-icon lime">🚌</div>
+          <div>
+            <strong>Add a bus</strong>
+            <span>বাসের নাম, রুট আর সময় — ৩ ধাপে</span>
+          </div>
+        </Link>
+        <Link to="/trips" className="action-tile">
+          <div className="action-icon">✏️</div>
+          <div>
+            <strong>Edit a bus</strong>
+            <span>সময় বা নাম বদলান, বাস বন্ধ করুন</span>
+          </div>
+        </Link>
+        <Link to="/routes" className="action-tile">
+          <div className="action-icon">🛣️</div>
+          <div>
+            <strong>Routes</strong>
+            <span>রুট আর তার স্টপ যোগ / বদল</span>
+          </div>
+        </Link>
+        <Link to="/stops" className="action-tile">
+          <div className="action-icon pink">📍</div>
+          <div>
+            <strong>Stops</strong>
+            <span>স্টপের নাম, বাংলা নাম, জেলা</span>
+          </div>
+        </Link>
+        <Link to="/import" className="action-tile">
+          <div className="action-icon">📄</div>
+          <div>
+            <strong>Excel / CSV import</strong>
+            <span>একসাথে অনেক বাস তুলুন</span>
+          </div>
+        </Link>
+        <Link to="/settings" className="action-tile">
+          <div className="action-icon pink">⚙️</div>
+          <div>
+            <strong>Ads &amp; app settings</strong>
+            <span>AdMob ID, ঘোষণা, আপডেট</span>
+          </div>
+        </Link>
+      </div>
+      <h2 className="section-title">Overview</h2>
       {error && <ErrorBox message={error} onRetry={() => void load()} />}
       {!stats && !error && <Loading />}
       {stats && (
@@ -105,29 +158,6 @@ export function Dashboard() {
             </Link>
           </div>
 
-          <h2 className="section-title">Quick actions</h2>
-          <div className="quick-grid">
-            <Link to="/routes/new" className="quick-card">
-              <strong>+ New route</strong>
-              <span>Define the ordered stops and typical travel minutes.</span>
-            </Link>
-            <Link to="/trips" className="quick-card">
-              <strong>+ Add a bus</strong>
-              <span>Create a trip on a route and auto-generate its timings.</span>
-            </Link>
-            <Link to="/import" className="quick-card">
-              <strong>⇪ Bulk CSV import</strong>
-              <span>Load many buses and stops at once from a spreadsheet.</span>
-            </Link>
-            <Link to="/feedback" className="quick-card">
-              <strong>✉ Review feedback</strong>
-              <span>Fix wrong timings reported by users.</span>
-            </Link>
-            <Link to="/settings" className="quick-card">
-              <strong>⚙ App settings</strong>
-              <span>AdMob, announcements, forced updates & maintenance.</span>
-            </Link>
-          </div>
         </>
       )}
     </>

@@ -49,7 +49,7 @@ export function RoutesPage() {
     <>
       <PageHeader
         title="Routes"
-        subtitle="A route is an ordered list of stops. Trips (buses) run on routes."
+        subtitle="রুট মানে পরপর স্টপের তালিকা। রুটে ক্লিক করলে এডিট করা যায়।"
         actions={
           <Link to="/routes/new" className="btn btn-primary">
             + New route
