@@ -8,7 +8,7 @@ const norm = (s: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
 
-/** Ranks stops: exact/prefix matches first, then substring matches (English, Bengali or district). */
+/** Ranks stops: exact/prefix matches first, then substring matches (English, Bengali, district or PIN code). */
 export function filterStops(stops: Stop[], query: string, limit = 200): Stop[] {
   const q = norm(query);
   if (!q) return stops.slice(0, limit);
@@ -23,6 +23,7 @@ export function filterStops(stops: Stop[], query: string, limit = 200): Stop[] {
     else if (en.split(' ').some((w) => w.startsWith(q))) score = 60;
     else if (en.includes(q) || bn.includes(q)) score = 40;
     else if (d.startsWith(q)) score = 20;
+    else if (s.pincode && /^\d{3,6}$/.test(q) && s.pincode.startsWith(q)) score = 30;
     if (score >= 0) scored.push({ s, score: score + (s.is_popular ? 5 : 0) });
   }
   scored.sort((a, b) => b.score - a.score || a.s.name.localeCompare(b.s.name));

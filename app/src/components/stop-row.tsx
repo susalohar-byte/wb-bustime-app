@@ -8,7 +8,7 @@ import { useApp } from '@/state/app-state';
 import { IconTile, ListCard, Txt } from './ui';
 
 export function StopRow({ stop, onPress, right }: { stop: Stop; onPress: () => void; right?: React.ReactNode }) {
-  const { theme, stopName, settings, districtName } = useApp();
+  const { theme, stopName, settings, districtName, n } = useApp();
   const secondary = settings.lang === 'bn' ? stop.name : stop.name_bn;
   return (
     <ListCard onPress={onPress} style={{ paddingVertical: 10, marginBottom: 8 }}>
@@ -18,7 +18,7 @@ export function StopRow({ stop, onPress, right }: { stop: Stop; onPress: () => v
           {stopName(stop)}
         </Txt>
         <Txt variant="caption" dim numberOfLines={1}>
-          {[secondary, districtName(stop.district)].filter(Boolean).join(' • ')}
+          {[secondary, districtName(stop.district), stop.pincode ? n(stop.pincode) : null].filter(Boolean).join(' • ')}
         </Txt>
       </View>
       {right ?? <Ionicons name="chevron-forward" size={18} color={theme.textFaint} />}

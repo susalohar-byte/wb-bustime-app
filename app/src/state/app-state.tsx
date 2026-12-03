@@ -49,7 +49,8 @@ interface Ctx {
   t: (k: TKey) => string;
   n: (v: string | number) => string;
   time: (min: number | null | undefined) => string;
-  stopName: (s: Pick<Stop, 'name' | 'name_bn'> | null | undefined) => string;
+  /** the stop's name; places that share a name get "(district)" or "(district, PIN)" appended */
+  stopName: (s: (Pick<Stop, 'name' | 'name_bn'> & Partial<Pick<Stop, 'district' | 'pincode'>>) | null | undefined) => string;
   stopNameById: (id: string | undefined | null) => string;
   /** a place or route name coming from the server in English, shown in the chosen language */
   place: (name: string | null | undefined) => string;
@@ -183,10 +184,33 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     },
     [settings.use24, lang],
   );
+  // names used by more than one stop -> how to tell those stops apart ('district' or 'pin')
+  const sharedNames = useMemo(() => {
+    const groups = new Map<string, Stop[]>();
+    for (const s of stops) {
+      const k = s.name.trim().toLowerCase();
+      groups.set(k, [...(groups.get(k) ?? []), s]);
+    }
+    const m = new Map<string, 'district' | 'pin'>();
+    for (const [k, g] of groups) {
+      if (g.length < 2) continue;
+      const districts = new Set(g.map((s) => (s.district ?? '').toLowerCase()));
+      m.set(k, districts.size === g.length ? 'district' : 'pin');
+    }
+    return m;
+  }, [stops]);
   const stopName = useCallback(
-    (s: Pick<Stop, 'name' | 'name_bn'> | null | undefined) =>
-      !s ? '' : lang === 'bn' && s.name_bn ? s.name_bn : s.name,
-    [lang],
+    (s: (Pick<Stop, 'name' | 'name_bn'> & Partial<Pick<Stop, 'district' | 'pincode'>>) | null | undefined) => {
+      if (!s) return '';
+      const base = lang === 'bn' && s.name_bn ? s.name_bn : s.name;
+      const how = sharedNames.get(s.name.trim().toLowerCase());
+      if (!how) return base;
+      const d = !s.district ? '' : lang === 'bn' ? (DISTRICT_BN[s.district] ?? s.district) : s.district;
+      const pin = s.pincode ? (lang === 'bn' ? localDigits(s.pincode, 'bn') : s.pincode) : '';
+      const extra = (how === 'pin' ? [d, pin] : [d || pin]).filter(Boolean).join(', ');
+      return extra ? `${base} (${extra})` : base;
+    },
+    [lang, sharedNames],
   );
   const stopNameById = useCallback(
     (id: string | undefined | null) => (id ? stopName(stopMap.get(id)) : ''),
