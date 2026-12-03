@@ -48,6 +48,21 @@ export interface Departure {
   is_last: boolean;
 }
 
+export interface BusSummary {
+  trip_id: string;
+  route_id: string;
+  bus_name: string | null;
+  bus_number: string | null;
+  operator: string | null;
+  bus_type: BusType;
+  days: number[];
+  route_name: string;
+  route_name_bn: string | null;
+  first_min: number | null;
+  origin_name: string;
+  destination_name: string;
+}
+
 export interface TripStop {
   seq: number;
   stop: Stop;

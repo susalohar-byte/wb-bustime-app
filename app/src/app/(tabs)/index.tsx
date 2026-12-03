@@ -177,6 +177,24 @@ export default function Home() {
           </Pressable>
           )}
           <PrimaryButton label={t('findBuses')} icon="search" gradient onPress={() => go(fromId, toId)} style={{ marginTop: 14 }} />
+          <PressableScale
+            scaleTo={0.97}
+            onPress={() => router.push('/buses')}
+            accessibilityRole="button"
+            style={[styles.busSearch, { backgroundColor: theme.cardAlt, borderColor: theme.border }]}>
+            <View style={styles.busSearchIcon}>
+              <Ionicons name="bus" size={17} color={palette.navy} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Txt variant="label" style={{ fontSize: 14 }}>
+                {t('searchByBus')}
+              </Txt>
+              <Txt variant="caption" faint numberOfLines={1}>
+                {t('searchByBusHint')}
+              </Txt>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={theme.textFaint} />
+          </PressableScale>
         </View>
       </Animated.View>
 
@@ -314,6 +332,17 @@ function QuickTile({ icon, color, label, onPress }: { icon: IconName; color: str
 }
 
 const styles = StyleSheet.create({
+  busSearch: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    marginTop: 12,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderRadius: radius.md,
+    borderWidth: StyleSheet.hairlineWidth,
+  },
+  busSearchIcon: { width: 36, height: 36, borderRadius: 12, backgroundColor: palette.lime, alignItems: 'center', justifyContent: 'center' },
   hero: {
     paddingHorizontal: 20,
     paddingBottom: 56,

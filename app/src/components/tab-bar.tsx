@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-nativ
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { radius } from '@/lib/theme';
+import { palette, radius } from '@/lib/theme';
 import { useApp } from '@/state/app-state';
 
 import { haptic, Txt, type IconName } from './ui';
@@ -50,14 +50,14 @@ export function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
         style={[
           styles.bar,
           {
-            backgroundColor: theme.dark ? 'rgba(23,19,44,0.97)' : 'rgba(255,255,255,0.97)',
-            borderColor: theme.border,
+            backgroundColor: theme.dark ? '#1A1438' : palette.navy,
+            borderColor: theme.dark ? theme.border : palette.navy,
             shadowColor: theme.shadow,
           },
         ]}>
         {w > 0 ? (
           <Animated.View style={[styles.indicatorWrap, { width: tabW }, indicator]}>
-            <View style={[styles.indicator, { backgroundColor: theme.primary + (theme.dark ? '33' : '1C') }]} />
+            <View style={[styles.indicator, { backgroundColor: 'rgba(198,244,50,0.16)' }]} />
           </Animated.View>
         ) : null}
         {state.routes.map((route, i) => {
@@ -81,13 +81,13 @@ export function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
               <Ionicons
                 name={focused ? cfg.iconActive : cfg.icon}
                 size={22}
-                color={focused ? theme.primary : theme.textFaint}
+                color={focused ? palette.lime : 'rgba(255,255,255,0.6)'}
               />
               <Txt
                 variant="caption"
                 numberOfLines={1}
                 style={{ fontSize: 10.5, fontWeight: focused ? '800' : '600', marginTop: 2 }}
-                color={focused ? theme.primary : theme.textFaint}>
+                color={focused ? palette.lime : 'rgba(255,255,255,0.6)'}>
                 {cfg.label}
               </Txt>
             </Pressable>

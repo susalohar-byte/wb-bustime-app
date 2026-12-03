@@ -71,6 +71,22 @@ publicApi.get('/routes', (c) =>
   }),
 );
 
+/** Compact list of every active bus (trip) — the app filters it locally for "search by bus name". */
+publicApi.get('/buses', (c) =>
+  cached(c, 86400, 120, async () => {
+    const { results } = await c.env.DB.prepare(
+      `SELECT t.id AS trip_id, t.route_id, t.bus_name, t.bus_number, t.operator, t.bus_type, t.days,
+              r.name AS route_name, r.name_bn AS route_name_bn,
+              (SELECT COALESCE(dep_min, arr_min) FROM trip_stops WHERE trip_id = t.id ORDER BY seq ASC LIMIT 1) AS first_min,
+              ${ORIGIN_SQL} AS origin_name, ${DEST_SQL} AS destination_name
+       FROM trips t JOIN routes r ON r.id = t.route_id AND r.is_active = 1
+       WHERE t.is_active = 1 AND EXISTS (SELECT 1 FROM trip_stops WHERE trip_id = t.id)
+       ORDER BY t.bus_name, first_min`,
+    ).all();
+    return outAll(results);
+  }),
+);
+
 publicApi.get('/search', (c) => {
   const from = c.req.query('from');
   const to = c.req.query('to');

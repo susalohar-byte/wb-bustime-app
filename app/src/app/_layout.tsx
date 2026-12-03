@@ -51,6 +51,7 @@ function Root() {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.bg }, animation: 'slide_from_right' }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="search" />
+        <Stack.Screen name="buses" />
         <Stack.Screen name="trip/[id]" />
         <Stack.Screen name="route/[id]" />
         <Stack.Screen name="stop/[id]" />

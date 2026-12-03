@@ -4,6 +4,7 @@ import { getJSON, setJSON } from './storage';
 import {
   DEFAULT_CONFIG,
   type AppConfig,
+  type BusSummary,
   type Departure,
   type FeedbackInput,
   type RouteDetail,
@@ -130,6 +131,48 @@ export async function fetchTrip(tripId: string): Promise<Fetched<TripDetail>> {
 export async function fetchRoute(routeId: string): Promise<Fetched<RouteDetail>> {
   if (!isConfigured) return { data: demoRoute(routeId), stale: false };
   return networkFirst(`route:${routeId}`, () => get<RouteDetail>(`/api/routes/${enc(routeId)}`));
+}
+
+// ---------------------------------------------------------------- all buses (for search by bus name)
+export async function fetchBuses(version: number, routes: RouteSummary[], stopName: (id: string) => string): Promise<Fetched<BusSummary[]>> {
+  if (!isConfigured) {
+    return {
+      data: demoTrips.map((t) => {
+        const r = demoRoutes.find((x) => x.id === t.route_id)!;
+        return {
+          trip_id: t.id, route_id: t.route_id, bus_name: t.bus_name, bus_number: null, operator: null, bus_type: t.bus_type,
+          days: t.days, route_name: r.name, route_name_bn: r.name_bn, first_min: t.stops[0].min,
+          origin_name: nameOf(t.stops[0].stop_id), destination_name: nameOf(t.stops[t.stops.length - 1].stop_id),
+        };
+      }),
+      stale: false,
+    };
+  }
+  return versioned('buses', version, async () => {
+    try {
+      return await get<BusSummary[]>('/api/buses', 25000);
+    } catch (e) {
+      // Older servers have no /api/buses: build the list from the route pages instead.
+      if (!(e instanceof Error) || !/not found|404/i.test(e.message)) throw e;
+      const out: BusSummary[] = [];
+      let next = 0;
+      const worker = async () => {
+        while (next < routes.length) {
+          const r = routes[next++];
+          const d = await get<RouteDetail>(`/api/routes/${enc(r.id)}`).catch(() => null);
+          for (const t of d?.trips ?? []) {
+            out.push({
+              trip_id: t.id, route_id: r.id, bus_name: t.bus_name, bus_number: null, operator: null, bus_type: t.bus_type,
+              days: t.days, route_name: r.name, route_name_bn: r.name_bn, first_min: t.first_min,
+              origin_name: stopName(t.origin_id), destination_name: stopName(t.destination_id),
+            });
+          }
+        }
+      };
+      await Promise.all(Array.from({ length: 6 }, worker));
+      return out;
+    }
+  });
 }
 
 // ---------------------------------------------------------------- feedback

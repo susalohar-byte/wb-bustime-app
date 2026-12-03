@@ -4,6 +4,8 @@ export const palette = {
   pink: '#FF4D8D',
   orange: '#FF8A3D',
   lime: '#C6F432',
+  /** the dark navy of the logo's bus windows */
+  navy: '#1D1640',
   mint: '#2ED3A1',
   sky: '#36B5FF',
   red: '#FF5A5F',
@@ -33,12 +35,12 @@ export interface Theme {
 
 export const lightTheme: Theme = {
   dark: false,
-  bg: '#F6F4FF',
+  bg: '#F7F5FF',
   bgAlt: '#EFEBFF',
   card: '#FFFFFF',
   cardAlt: '#F3F0FF',
   border: '#E6E1FA',
-  text: '#15122B',
+  text: '#1D1640',
   textDim: '#5D5878',
   textFaint: '#9A95B5',
   primary: palette.violet,
@@ -54,11 +56,11 @@ export const lightTheme: Theme = {
 
 export const darkTheme: Theme = {
   dark: true,
-  bg: '#0B0918',
-  bgAlt: '#120F24',
-  card: '#17132C',
-  cardAlt: '#211B3D',
-  border: '#2A2448',
+  bg: '#0E0A24',
+  bgAlt: '#140F30',
+  card: '#1A1438',
+  cardAlt: '#251D4D',
+  border: '#322A5E',
   text: '#F4F2FF',
   textDim: '#B7B1D6',
   textFaint: '#726C93',
