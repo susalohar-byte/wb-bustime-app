@@ -517,10 +517,12 @@ export function PrimaryButton({
   disabled,
   style,
   gradient,
+  textColor = '#fff',
 }: {
   label: string;
   onPress: () => void;
   icon?: IconName;
+  textColor?: string;
   loading?: boolean;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
@@ -565,8 +567,8 @@ export function PrimaryButton({
         <ActivityIndicator color="#fff" />
       ) : (
         <>
-          {icon ? <Ionicons name={icon} size={19} color="#fff" /> : null}
-          <Text style={{ color: '#fff', fontWeight: '800', fontSize: 16, lineHeight: 25 }}>{label}</Text>
+          {icon ? <Ionicons name={icon} size={19} color={textColor} /> : null}
+          <Text style={{ color: textColor, fontWeight: '800', fontSize: 16, lineHeight: 25 }}>{label}</Text>
         </>
       )}
     </PressableScale>

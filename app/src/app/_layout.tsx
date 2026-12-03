@@ -52,6 +52,7 @@ function Root() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="search" />
         <Stack.Screen name="buses" />
+        <Stack.Screen name="nearby" />
         <Stack.Screen name="trip/[id]" />
         <Stack.Screen name="route/[id]" />
         <Stack.Screen name="stop/[id]" />

@@ -6,6 +6,8 @@ export interface Stop {
   name_bn: string | null;
   district: string | null;
   is_popular: boolean;
+  lat?: number | null;
+  lng?: number | null;
 }
 
 export interface RouteSummary {
