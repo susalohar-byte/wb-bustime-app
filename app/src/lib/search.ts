@@ -28,3 +28,28 @@ export function filterStops(stops: Stop[], query: string, limit = 200): Stop[] {
   scored.sort((a, b) => b.score - a.score || a.s.name.localeCompare(b.s.name));
   return scored.slice(0, limit).map((x) => x.s);
 }
+
+const normBus = (s: string | null | undefined) => (s ?? '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+/** Rank buses by name / number / operator match. */
+export function filterBuses<T extends { bus_name: string | null; bus_number: string | null; operator: string | null; first_min: number | null }>(
+  buses: T[],
+  query: string,
+  limit = 150,
+): T[] {
+  const term = normBus(query);
+  if (!term) return [];
+  const scored: { b: T; score: number }[] = [];
+  for (const b of buses) {
+    const name = normBus(b.bus_name);
+    const hay = `${name} ${normBus(b.bus_number)} ${normBus(b.operator)}`;
+    let score = -1;
+    if (name === term) score = 100;
+    else if (name.startsWith(term)) score = 80;
+    else if (name.split(' ').some((w) => w.startsWith(term))) score = 60;
+    else if (hay.includes(term)) score = 40;
+    if (score >= 0) scored.push({ b, score });
+  }
+  scored.sort((x, y) => y.score - x.score || (x.b.first_min ?? 9999) - (y.b.first_min ?? 9999));
+  return scored.slice(0, limit).map((x) => x.b);
+}

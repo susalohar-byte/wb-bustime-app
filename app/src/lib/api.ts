@@ -157,7 +157,32 @@ export async function fetchRoute(routeId: string): Promise<Fetched<RouteDetail>>
 }
 
 // ---------------------------------------------------------------- all buses (for search by bus name)
-export async function fetchBuses(
+let busesInFlight: { v: number; p: Promise<Fetched<BusSummary[]>>; listeners: ((soFar: BusSummary[], done: number, total: number) => void)[] } | null = null;
+
+/** All buses, for search by bus name. Concurrent callers share one download (home pre-loads it in the background). */
+export function fetchBuses(
+  version: number,
+  routes: RouteSummary[],
+  stopName: (id: string) => string,
+  onPartial?: (soFar: BusSummary[], done: number, total: number) => void,
+): Promise<Fetched<BusSummary[]>> {
+  if (busesInFlight && busesInFlight.v === version) {
+    if (onPartial) busesInFlight.listeners.push(onPartial);
+    return busesInFlight.p;
+  }
+  const listeners = onPartial ? [onPartial] : [];
+  const entry = {
+    v: version,
+    listeners,
+    p: loadBuses(version, routes, stopName, (a, b, c) => listeners.forEach((l) => l(a, b, c))).finally(() => {
+      if (busesInFlight === entry) busesInFlight = null;
+    }),
+  };
+  busesInFlight = entry;
+  return entry.p;
+}
+
+async function loadBuses(
   version: number,
   routes: RouteSummary[],
   stopName: (id: string) => string,

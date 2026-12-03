@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useIsFocused } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Alert, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, FadeInRight, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,12 +11,15 @@ import { AdBanner } from '@/ads/ad-banner';
 import { FloatingBlobs, Wordmark } from '@/components/brand';
 import { currentVersionCode, SoftUpdateBanner } from '@/components/gates';
 import { GetAppBanner } from '@/components/get-app-banner';
+import { BusQuickSearch } from '@/components/bus-quick-search';
 import { HeroBus } from '@/components/hero-bus';
+import { Segmented } from '@/components/segmented';
 import { StopCombo } from '@/components/stop-combo';
 import { TAB_BAR_SPACE } from '@/components/tab-bar';
 import { Chip, haptic, IconTile, OfflineBanner, PressableScale, PrimaryButton, SectionTitle, Skeleton, surface, Txt, type IconName } from '@/components/ui';
 import type { TKey } from '@/lib/i18n';
 import { HEADER_RADIUS, palette, radius } from '@/lib/theme';
+import { fetchBuses } from '@/lib/api';
 import { useApp } from '@/state/app-state';
 
 // featured route cards stay inside the logo's violet → pink family (plus navy)
@@ -54,6 +57,14 @@ export default function Home() {
   const focused = useIsFocused();
   const [refreshing, setRefreshing] = useState(false);
   const [openField, setOpenField] = useState<'from' | 'to' | null>(null);
+  const [mode, setMode] = useState<'stops' | 'bus'>('stops');
+  // Pre-load the bus list a few seconds after the home screen appears, so searching by bus name is instant.
+  const dataVersion = config.data_version;
+  useEffect(() => {
+    if (routes.length === 0 || dataVersion <= 0) return;
+    const id = setTimeout(() => void fetchBuses(dataVersion, routes, stopNameById).catch(() => {}), 2500);
+    return () => clearTimeout(id);
+  }, [dataVersion, routes, stopNameById]);
   const rot = useSharedValue(0);
   const swapStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${rot.get()}deg` }] }));
 
@@ -142,6 +153,20 @@ export default function Home() {
       <Animated.View entering={FadeInDown.delay(120).springify()} style={{ paddingHorizontal: 16, marginTop: -44 }}>
         <View
           style={[surface(theme, 3), styles.searchCard]}>
+          <Segmented<'stops' | 'bus'>
+            value={mode}
+            onChange={(m) => {
+              setOpenField(null);
+              setMode(m);
+            }}
+            options={[
+              { value: 'stops', label: t('byStops') },
+              { value: 'bus', label: t('byBusName') },
+            ]}
+          />
+          <View style={{ height: 12 }} />
+          {mode === 'stops' ? (
+            <View>
           <StopCombo
             label={t('from')}
             valueId={fromId}
@@ -168,27 +193,17 @@ export default function Home() {
             onPress={swap}
             accessibilityRole="button"
             accessibilityLabel={t('swap')}
-            style={[styles.swap, { backgroundColor: theme.highlight, borderColor: theme.card }]}>
+            style={[styles.swap, { top: 26, right: 4, backgroundColor: theme.highlight, borderColor: theme.card }]}>
             <Animated.View style={swapStyle}>
               <Ionicons name="swap-vertical" size={20} color={theme.onHighlight} />
             </Animated.View>
           </Pressable>
           )}
           <PrimaryButton label={t('findBuses')} icon="search" gradient onPress={() => go(fromId, toId)} style={{ marginTop: 14 }} />
-          <PressableScale
-            scaleTo={0.97}
-            onPress={() => router.push('/buses')}
-            accessibilityRole="button"
-            style={[styles.busSearch, { backgroundColor: theme.cardAlt, borderColor: theme.border }]}>
-            <IconTile icon="bus" size={38} />
-            <View style={{ flex: 1 }}>
-              <Txt variant="label">{t('searchByBus')}</Txt>
-              <Txt variant="caption" dim numberOfLines={1}>
-                {t('searchByBusHint')}
-              </Txt>
             </View>
-            <Ionicons name="chevron-forward" size={18} color={theme.textFaint} />
-          </PressableScale>
+          ) : (
+            <BusQuickSearch />
+          )}
           <PressableScale
             scaleTo={0.97}
             onPress={() => router.push('/nearby')}

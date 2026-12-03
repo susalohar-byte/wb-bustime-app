@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import React from 'react';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { radius } from '@/lib/theme';
 import { useApp } from '@/state/app-state';
@@ -29,7 +29,7 @@ export function SearchBox({
         autoCorrect={false}
         autoCapitalize="none"
         returnKeyType="search"
-        style={[styles.input, { color: theme.text }]}
+        style={[styles.input, { color: theme.text }, Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null]}
       />
       {value ? (
         <Pressable onPress={() => onChangeText('')} hitSlop={10} accessibilityLabel="Clear">

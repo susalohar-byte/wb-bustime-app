@@ -2,7 +2,7 @@
   "expo": {
     "name": "WB BusTime",
     "slug": "wb-bustime",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "wbbustime",
@@ -18,7 +18,7 @@
     },
     "android": {
       "package": "in.wbbustime.app",
-      "versionCode": 8,
+      "versionCode": 9,
       "adaptiveIcon": {
         "backgroundColor": "#6C4CF1",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -68,8 +68,10 @@
         "expo-build-properties",
         {
           "android": {
-            "enableMinifyInReleaseBuilds": false,
-            "enableShrinkResourcesInReleaseBuilds": false
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": false,
+            "useLegacyPackaging": true,
+            "extraProguardRules": "# WorkManager / Room (used by Google Mobile Ads): generated *_Impl classes are created by reflection\n-keep class androidx.work.** { *; }\n-keep class * extends androidx.room.RoomDatabase { *; }\n-keep class androidx.room.** { *; }\n-keep class androidx.startup.** { *; }\n-keep class * implements androidx.startup.Initializer { *; }\n-keep class com.google.android.gms.ads.** { *; }\n-keep class io.invertase.googlemobileads.** { *; }\n-keep class expo.modules.** { *; }\n-keep class com.swmansion.** { *; }\n-keep class com.facebook.react.** { *; }\n-keep class com.facebook.hermes.** { *; }\n-keep class com.facebook.jni.** { *; }\n-dontwarn com.google.android.gms.**"
           }
         }
       ],
