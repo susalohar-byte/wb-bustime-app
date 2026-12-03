@@ -276,7 +276,7 @@ export default function Home() {
                         <Ionicons name="bus" size={18} color={palette.navy} />
                       </View>
                       <Txt variant="heading" color="#fff" numberOfLines={2} style={{ marginTop: 8 }}>
-                        {settings.lang === 'bn' && r.name_bn ? r.name_bn : r.name}
+                        {app.routeLabel(r)}
                       </Txt>
                       <Txt variant="caption" color="rgba(255,255,255,0.9)" style={{ marginTop: 2 }}>
                         {n(r.stop_ids.length)} {t('stops')}

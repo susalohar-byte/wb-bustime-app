@@ -12,7 +12,7 @@ import { radius } from '@/lib/theme';
 import { useApp } from '@/state/app-state';
 
 export default function RoutesTab() {
-  const { theme, t, n, routes, stopMap, stopNameById, settings, loadingData, dataError, dataStale, reload } = useApp();
+  const { theme, t, n, routes, stopMap, stopNameById, loadingData, dataError, dataStale, reload, routeLabel } = useApp();
   const insets = useSafeAreaInsets();
   const [q, setQ] = useState('');
   const [refreshing, setRefreshing] = useState(false);
@@ -75,7 +75,7 @@ export default function RoutesTab() {
                   <IconTile icon={item.is_featured ? 'flame' : 'bus'} tone={item.is_featured ? 'pink' : 'lime'} />
                   <View style={{ flex: 1, gap: 1 }}>
                     <Txt variant="heading" numberOfLines={1}>
-                      {settings.lang === 'bn' && item.name_bn ? item.name_bn : item.name}
+                      {routeLabel(item)}
                     </Txt>
                     <Txt variant="label" dim numberOfLines={1}>
                       {stopNameById(first)} → {stopNameById(last)}

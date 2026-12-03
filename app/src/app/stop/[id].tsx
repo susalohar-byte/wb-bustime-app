@@ -14,13 +14,14 @@ import { Chip, EmptyState, ErrorState, ListCard, OfflineBanner, PressableScale, 
 import { useFetch } from '@/hooks/use-fetch';
 import { useNow } from '@/hooks/use-now';
 import { fetchDepartures } from '@/lib/api';
+import { openDirections, stopCoord } from '@/lib/geo';
 import { radius } from '@/lib/theme';
 import { minutesUntil, runsOn, todayWeekday } from '@/lib/time';
 import { useApp } from '@/state/app-state';
 
 export default function StopScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { theme, t, n, time, stopMap, stopName, stopNameById, settings, setFromId, routes } = useApp();
+  const { theme, t, n, time, stopMap, stopName, stopNameById, settings, setFromId, routes, place, routeLabel, districtName } = useApp();
   const routesHere = useMemo(() => routes.filter((r) => r.stop_ids.includes(id)).slice(0, 30), [routes, id]);
   const { maybeShowInterstitial } = useAds();
   const insets = useSafeAreaInsets();
@@ -65,7 +66,7 @@ export default function StopScreen() {
             {stopName(stop) || '…'}
           </Txt>
           <Txt variant="label" color="rgba(255,255,255,0.85)" style={{ marginTop: 2 }}>
-            {[secondary, stop?.district].filter(Boolean).join(' • ')}
+            {[secondary, districtName(stop?.district)].filter(Boolean).join(' • ')}
           </Txt>
           <PressableScale
             onPress={() => {
@@ -78,6 +79,17 @@ export default function StopScreen() {
               {t('from')}: {stopName(stop)}
             </Txt>
           </PressableScale>
+          {stop ? (
+            <PressableScale
+              onPress={() => openDirections(stopCoord(stop), stop.name)}
+              accessibilityRole="button"
+              style={[styles.fromBtn, { backgroundColor: 'rgba(255,255,255,0.2)' }]}>
+              <Ionicons name="navigate-circle" size={16} color="#fff" />
+              <Txt variant="label" color="#fff">
+                {t('directions')}
+              </Txt>
+            </PressableScale>
+          ) : null}
         </Animated.View>
       </BrandHeader>
 
@@ -125,12 +137,12 @@ export default function StopScreen() {
                 <View style={{ flex: 1, gap: 2 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                     <Txt variant="heading" numberOfLines={1} style={{ flexShrink: 1 }}>
-                      {item.bus_name || item.route_name}
+                      {item.bus_name || place(item.route_name)}
                     </Txt>
                     <BusTypeBadge type={item.bus_type} />
                   </View>
                   <Txt variant="caption" dim numberOfLines={1}>
-                    {item.is_last ? `${t('ends')} • ${item.origin_name} →` : `→ ${item.destination_name}`}
+                    {item.is_last ? `${t('ends')} • ${place(item.origin_name)} →` : `→ ${place(item.destination_name)}`}
                   </Txt>
                 </View>
                 <Countdown min={item.time_min} now={now} runsToday={runsOn(item.days, weekday)} />
@@ -151,7 +163,7 @@ export default function StopScreen() {
                   <ListCard key={r.id} onPress={() => router.push({ pathname: '/route/[id]', params: { id: r.id } })}>
                     <View style={{ flex: 1, gap: 2 }}>
                       <Txt variant="heading" numberOfLines={1}>
-                        {settings.lang === 'bn' && r.name_bn ? r.name_bn : r.name}
+                        {routeLabel(r)}
                       </Txt>
                       <Txt variant="caption" dim numberOfLines={2} style={{ lineHeight: 19 }}>
                         {r.stop_ids.map((s) => stopNameById(s)).join(' → ')}

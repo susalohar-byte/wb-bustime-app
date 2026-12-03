@@ -66,7 +66,7 @@ export function TripTimeline({
   toId?: string;
   onStopPress?: (stopId: string) => void;
 }) {
-  const { theme, time, stopName, t } = useApp();
+  const { theme, time, stopName, t, districtName } = useApp();
   const y = useSharedValue(Math.max(0, progress.pos) * ROW_H);
   const fill = useSharedValue(0);
   const pulse = useSharedValue(1);
@@ -144,7 +144,7 @@ export function TripTimeline({
                 </Txt>
                 {s.stop.district ? (
                   <Txt variant="caption" dim numberOfLines={1}>
-                    {s.stop.district}
+                    {districtName(s.stop.district)}
                   </Txt>
                 ) : null}
               </View>

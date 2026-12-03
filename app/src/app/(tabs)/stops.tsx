@@ -12,7 +12,7 @@ import { filterStops } from '@/lib/search';
 import { useApp } from '@/state/app-state';
 
 export default function StopsTab() {
-  const { t, n, stops, loadingData, dataError, dataStale, reload } = useApp();
+  const { t, n, stops, loadingData, dataError, dataStale, reload, districtName } = useApp();
   const insets = useSafeAreaInsets();
   const [q, setQ] = useState('');
   const [district, setDistrict] = useState<string | null>(null);
@@ -36,7 +36,7 @@ export default function StopsTab() {
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 4 }}>
             <Chip label={t('all')} active={!district} onPress={() => setDistrict(null)} />
             {districts.map((d) => (
-              <Chip key={d} label={d} active={district === d} onPress={() => setDistrict(district === d ? null : d)} />
+              <Chip key={d} label={districtName(d)} active={district === d} onPress={() => setDistrict(district === d ? null : d)} />
             ))}
           </ScrollView>
         </View>

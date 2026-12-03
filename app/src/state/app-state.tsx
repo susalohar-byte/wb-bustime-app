@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import { AppState, useColorScheme } from 'react-native';
 
 import { fetchConfig, fetchRoutes, fetchStops } from '@/lib/api';
-import { dictionaries, localDigits, type Lang, type TKey } from '@/lib/i18n';
+import { DISTRICT_BN, dictionaries, localDigits, type Lang, type TKey } from '@/lib/i18n';
 import { getJSON, setJSON } from '@/lib/storage';
 import { darkTheme, lightTheme, type Theme } from '@/lib/theme';
 import { fmtTime } from '@/lib/time';
@@ -51,6 +51,10 @@ interface Ctx {
   time: (min: number | null | undefined) => string;
   stopName: (s: Pick<Stop, 'name' | 'name_bn'> | null | undefined) => string;
   stopNameById: (id: string | undefined | null) => string;
+  /** a place or route name coming from the server in English, shown in the chosen language */
+  place: (name: string | null | undefined) => string;
+  routeLabel: (r: { name?: string | null; name_bn?: string | null; route_name?: string | null; route_name_bn?: string | null }) => string;
+  districtName: (d: string | null | undefined) => string;
   config: AppConfig;
   stops: Stop[];
   stopMap: Map<string, Stop>;
@@ -162,7 +166,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const stopMap = useMemo(() => new Map(stops.map((s) => [s.id, s])), [stops]);
 
   const t = useCallback((k: TKey) => dictionaries[lang][k] ?? k, [lang]);
-  const n = useCallback((v: string | number) => localDigits(v, lang), [lang]);
+  const n = useCallback(
+    (v: string | number) => {
+      const out = localDigits(v, lang);
+      // durations ("1h 40m") and distances ("33 km") read naturally in Bengali
+      return lang === 'bn' ? out.replace(/([০-৯])h/g, '$1 ঘ.').replace(/([০-৯])m\b/g, '$1 মি.').replace(/ km\b/g, ' কিমি') : out;
+    },
+    [lang],
+  );
   const time = useCallback(
     (min: number | null | undefined) => {
       const s = fmtTime(min, settings.use24);
@@ -179,6 +190,35 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     (id: string | undefined | null) => (id ? stopName(stopMap.get(id)) : ''),
     [stopMap, stopName],
   );
+
+  const bnByName = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const s of stops) if (s.name_bn) m.set(s.name.toLowerCase(), s.name_bn);
+    return m;
+  }, [stops]);
+  const place = useCallback(
+    (name: string | null | undefined) => {
+      if (!name) return '';
+      if (lang !== 'bn') return name;
+      const whole = bnByName.get(name.toLowerCase());
+      if (whole) return whole;
+      // composite names such as "Bankura – Medinipur (via Taldangra, Simlapal)"
+      return name
+        .split(/( – | \(via |, |\)$)/)
+        .map((part) => (part === ' (via ' ? ' (ভায়া ' : (bnByName.get(part.toLowerCase()) ?? part)))
+        .join('');
+    },
+    [lang, bnByName],
+  );
+  const routeLabel = useCallback(
+    (r: { name?: string | null; name_bn?: string | null; route_name?: string | null; route_name_bn?: string | null }) => {
+      const en = r.name ?? r.route_name ?? '';
+      const bn = r.name_bn ?? r.route_name_bn;
+      return lang === 'bn' ? bn || place(en) : en;
+    },
+    [lang, place],
+  );
+  const districtName = useCallback((d: string | null | undefined) => (!d ? '' : lang === 'bn' ? (DISTRICT_BN[d] ?? d) : d), [lang]);
 
   const toggleSavedTrip = useCallback((trip: SavedTrip) => {
     setSavedTrips((prev) => {
@@ -214,7 +254,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value: Ctx = {
-    ready, settings, updateSettings, theme, t, n, time, stopName, stopNameById,
+    ready, settings, updateSettings, theme, t, n, time, stopName, stopNameById, place, routeLabel, districtName,
     config, stops, stopMap, routes, dataStale, dataError, loadingData, reload: loadData,
     fromId, toId, setFromId, setToId,
     savedTrips, toggleSavedTrip, isTripSaved, savedSearches, toggleSavedSearch, isSearchSaved,

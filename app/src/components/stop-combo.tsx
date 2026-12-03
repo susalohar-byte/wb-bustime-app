@@ -36,7 +36,7 @@ export function StopCombo({
   /** the stop chosen in the other field (hidden from suggestions) */
   excludeId?: string | null;
 }) {
-  const { theme, t, stops, stopName, stopNameById, settings } = useApp();
+  const { theme, t, stops, stopName, stopNameById, settings, districtName } = useApp();
   const [query, setQuery] = useState('');
   const input = useRef<React.ComponentRef<typeof TextInput>>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -131,7 +131,7 @@ export function StopCombo({
                       {stopName(s)}
                     </Txt>
                     <Txt variant="caption" dim numberOfLines={1}>
-                      {[settings.lang === 'bn' ? s.name : s.name_bn, s.district].filter(Boolean).join(' • ')}
+                      {[settings.lang === 'bn' ? s.name : s.name_bn, districtName(s.district)].filter(Boolean).join(' • ')}
                     </Txt>
                   </View>
                 </Pressable>

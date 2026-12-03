@@ -109,6 +109,7 @@ const en = {
   runs: 'Runs',
   routesHere: 'Routes through this stop',
   noBusesAtStop: 'No bus timings for this stop yet',
+  directions: 'Directions to this stop',
   nearMe: 'Bus stops near me',
   nearMeHint: 'Find the closest stop and its buses',
   nearbyTitle: 'Stops near you',
@@ -280,6 +281,7 @@ const bn: Record<TKey, string> = {
   runs: 'চলে',
   routesHere: 'এই স্টপ দিয়ে যে রুটগুলো যায়',
   noBusesAtStop: 'এই স্টপের বাসের সময় এখনও যোগ হয়নি',
+  directions: 'এই স্টপে যাওয়ার পথ দেখুন',
   nearMe: 'আমার কাছের বাস স্টপ',
   nearMeHint: 'সবচেয়ে কাছের স্টপ আর তার বাস দেখুন',
   nearbyTitle: 'আপনার কাছের স্টপ',
@@ -357,4 +359,14 @@ export const WEEKDAYS: Record<Lang, string[]> = {
 export const BUS_TYPE_LABEL: Record<Lang, Record<string, string>> = {
   en: { ordinary: 'Local', express: 'Express', superfast: 'Superfast', ac: 'AC', govt: 'Govt', mini: 'Mini', night: 'Night' },
   bn: { ordinary: 'লোকাল', express: 'এক্সপ্রেস', superfast: 'সুপারফাস্ট', ac: 'এসি', govt: 'সরকারি', mini: 'মিনি', night: 'নাইট' },
+};
+
+/** Bengali names of districts / states that appear on stops. */
+export const DISTRICT_BN: Record<string, string> = {
+  Alipurduar: 'আলিপুরদুয়ার', Bankura: 'বাঁকুড়া', Birbhum: 'বীরভূম', 'Cooch Behar': 'কোচবিহার', 'Dakshin Dinajpur': 'দক্ষিণ দিনাজপুর',
+  Darjeeling: 'দার্জিলিং', Hooghly: 'হুগলি', Howrah: 'হাওড়া', Jalpaiguri: 'জলপাইগুড়ি', Jhargram: 'ঝাড়গ্রাম', Kalimpong: 'কালিম্পং',
+  Kolkata: 'কলকাতা', Malda: 'মালদা', Murshidabad: 'মুর্শিদাবাদ', Nadia: 'নদিয়া', 'North 24 Parganas': 'উত্তর ২৪ পরগনা',
+  'Paschim Bardhaman': 'পশ্চিম বর্ধমান', 'Paschim Medinipur': 'পশ্চিম মেদিনীপুর', 'Purba Bardhaman': 'পূর্ব বর্ধমান',
+  'Purba Medinipur': 'পূর্ব মেদিনীপুর', Purulia: 'পুরুলিয়া', 'South 24 Parganas': 'দক্ষিণ ২৪ পরগনা', 'Uttar Dinajpur': 'উত্তর দিনাজপুর',
+  Jharkhand: 'ঝাড়খণ্ড', Assam: 'আসাম', Sikkim: 'সিকিম', Bihar: 'বিহার', Odisha: 'ওড়িশা',
 };

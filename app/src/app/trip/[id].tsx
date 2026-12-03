@@ -21,7 +21,7 @@ import { useApp } from '@/state/app-state';
 
 export default function TripScreen() {
   const { id, from, to } = useLocalSearchParams<{ id: string; from?: string; to?: string }>();
-  const { theme, t, n, time, stopName, settings, config, toggleSavedTrip, isTripSaved } = useApp();
+  const { theme, t, n, time, stopName, settings, config, toggleSavedTrip, isTripSaved, routeLabel } = useApp();
   const insets = useSafeAreaInsets();
   const now = useNow();
   const { data: trip, error, loading, stale, refreshing, refresh, reload } = useFetch(id ?? null, () => fetchTrip(id));
@@ -57,7 +57,7 @@ export default function TripScreen() {
   const depA = a ? a.dep_min ?? a.arr_min ?? null : null;
   const arrB = b ? b.arr_min ?? b.dep_min ?? null : null;
   const saved = isTripSaved(trip.id);
-  const routeName = settings.lang === 'bn' && trip.route_name_bn ? trip.route_name_bn : trip.route_name;
+  const routeName = routeLabel(trip);
 
   const status = progress.state === 'unknown'
     ? { label: t('timeUnknown'), color: theme.textDim, icon: 'help-circle-outline' as const }

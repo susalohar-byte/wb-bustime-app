@@ -22,7 +22,7 @@ type Mode = 'upcoming' | 'all';
 
 export default function SearchScreen() {
   const { from, to } = useLocalSearchParams<{ from: string; to: string }>();
-  const { theme, t, n, stopNameById, settings, toggleSavedSearch, isSearchSaved, routes } = useApp();
+  const { theme, t, n, stopNameById, settings, toggleSavedSearch, isSearchSaved, routes, routeLabel } = useApp();
   const { maybeShowInterstitial } = useAds();
   const insets = useSafeAreaInsets();
   const now = useNow();
@@ -165,7 +165,7 @@ export default function SearchScreen() {
                         <View style={{ flex: 1, gap: 2 }}>
                           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                             <Txt variant="heading" numberOfLines={1} style={{ flex: 1 }}>
-                              {settings.lang === 'bn' && m.route.name_bn ? m.route.name_bn : m.route.name}
+                              {routeLabel(m.route)}
                             </Txt>
                             <Ionicons name="chevron-forward" size={18} color={theme.textFaint} />
                           </View>

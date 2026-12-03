@@ -1,3 +1,5 @@
+import { Linking } from 'react-native';
+
 import coords from '@/data/stop-coords.json';
 
 import type { Stop } from './types';
@@ -28,4 +30,11 @@ export function nearestStops(stops: Stop[], here: Coord, limit = 12): { stop: St
     if (c) out.push({ stop: s, km: distanceKm(here, c) });
   }
   return out.sort((x, y) => x.km - y.km).slice(0, limit);
+}
+
+/** Open turn-by-turn directions to a place in the phone's maps app (Google Maps where installed). */
+export function openDirections(c: Coord | null, label: string): void {
+  const dest = c ? `${c.lat},${c.lng}` : `${label}, West Bengal`;
+  const url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}&travelmode=walking`;
+  void Linking.openURL(url).catch(() => {});
 }

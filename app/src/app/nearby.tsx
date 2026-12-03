@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BrandHeader, HeaderIcon } from '@/components/screen-header';
 import { EmptyState, IconTile, ListCard, LoadingState, PressableScale, PrimaryButton, Txt } from '@/components/ui';
-import { nearestStops } from '@/lib/geo';
+import { nearestStops, openDirections, stopCoord } from '@/lib/geo';
 import { palette, radius } from '@/lib/theme';
 import { useApp } from '@/state/app-state';
 
@@ -20,7 +20,7 @@ type State =
 
 /** Stops nearest to the user's current location; tap one to see every bus passing it. */
 export default function NearbyScreen() {
-  const { theme, t, n, stops, stopName, settings, setFromId } = useApp();
+  const { theme, t, n, stops, stopName, settings, setFromId, districtName } = useApp();
   const insets = useSafeAreaInsets();
   const [state, setState] = useState<State>({ kind: 'locating' });
 
@@ -90,7 +90,7 @@ export default function NearbyScreen() {
                     {stopName(near[0].stop)}
                   </Txt>
                   <Txt variant="label" color="rgba(255,255,255,0.8)" style={{ marginTop: 2 }}>
-                    {[settings.lang === 'bn' ? near[0].stop.name : near[0].stop.name_bn, near[0].stop.district, dist(near[0].km)].filter(Boolean).join(' • ')}
+                    {[settings.lang === 'bn' ? near[0].stop.name : near[0].stop.name_bn, districtName(near[0].stop.district), dist(near[0].km)].filter(Boolean).join(' • ')}
                   </Txt>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14 }}>
                     <View style={{ flex: 1 }}>
@@ -114,6 +114,15 @@ export default function NearbyScreen() {
                       </Txt>
                     </PressableScale>
                   </View>
+                  <PressableScale
+                    onPress={() => openDirections(stopCoord(near[0].stop), near[0].stop.name)}
+                    accessibilityRole="button"
+                    style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 10, minHeight: 48, borderRadius: radius.md, backgroundColor: 'rgba(255,255,255,0.12)' }}>
+                    <Ionicons name="navigate-circle" size={20} color={palette.lime} />
+                    <Txt variant="label" color="#fff">
+                      {t('directions')}
+                    </Txt>
+                  </PressableScale>
                 </View>
               </Animated.View>
             ) : undefined
@@ -134,12 +143,21 @@ export default function NearbyScreen() {
                     {stopName(item.stop)}
                   </Txt>
                   <Txt variant="caption" dim numberOfLines={1}>
-                    {[settings.lang === 'bn' ? item.stop.name : item.stop.name_bn, item.stop.district].filter(Boolean).join(' • ')}
+                    {[settings.lang === 'bn' ? item.stop.name : item.stop.name_bn, districtName(item.stop.district)].filter(Boolean).join(' • ')}
                   </Txt>
                 </View>
-                <Txt variant="label" color={theme.dark ? '#CFC6FF' : theme.primary}>
-                  {dist(item.km)}
-                </Txt>
+                <View style={{ alignItems: 'flex-end', gap: 6 }}>
+                  <Txt variant="label" color={theme.dark ? '#CFC6FF' : theme.primary}>
+                    {dist(item.km)}
+                  </Txt>
+                  <PressableScale
+                    onPress={() => openDirections(stopCoord(item.stop), item.stop.name)}
+                    accessibilityRole="button"
+                    accessibilityLabel={t('directions')}
+                    hitSlop={8}>
+                    <Ionicons name="navigate-circle" size={26} color={theme.accent} />
+                  </PressableScale>
+                </View>
               </ListCard>
             </Animated.View>
           )}

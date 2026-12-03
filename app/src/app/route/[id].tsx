@@ -23,7 +23,7 @@ type Tab = 'up' | 'down' | 'stops';
 
 export default function RouteScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { theme, t, n, time, stopName, stopNameById, settings } = useApp();
+  const { theme, t, n, time, stopName, stopNameById, routeLabel, districtName } = useApp();
   const { maybeShowInterstitial } = useAds();
   const insets = useSafeAreaInsets();
   const now = useNow();
@@ -56,7 +56,7 @@ export default function RouteScreen() {
   const first = route.stops[0]?.stop;
   const last = route.stops[route.stops.length - 1]?.stop;
   const km = route.stops[route.stops.length - 1]?.distance_km;
-  const name = settings.lang === 'bn' && route.name_bn ? route.name_bn : route.name;
+  const name = routeLabel(route);
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
@@ -119,7 +119,7 @@ export default function RouteScreen() {
                         {stopName(s.stop)}
                       </Txt>
                       <Txt variant="caption" dim>
-                        {[s.stop.district, s.distance_km != null ? `${n(s.distance_km)} km` : null].filter(Boolean).join(' • ')}
+                        {[districtName(s.stop.district), s.distance_km != null ? `${n(s.distance_km)} km` : null].filter(Boolean).join(' • ')}
                       </Txt>
                     </View>
                     <Txt variant="caption" dim>

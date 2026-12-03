@@ -12,7 +12,7 @@ import { Countdown } from './countdown';
 import { PressableScale, surface, Txt } from './ui';
 
 export function TripCard({ r, now, onPress }: { r: SearchResult; now: number; onPress: () => void }) {
-  const { theme, time, t, n, isTripSaved } = useApp();
+  const { theme, time, t, n, isTripSaved, place, routeLabel } = useApp();
   const today = runsOn(r.days, todayWeekday());
   const dur = r.arr_min != null && r.dep_min != null ? r.arr_min - r.dep_min : null;
   const color = busTypeColor[r.bus_type] ?? theme.primary;
@@ -29,7 +29,7 @@ export function TripCard({ r, now, onPress }: { r: SearchResult; now: number; on
         <View style={styles.headerRow}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1 }}>
             <Txt variant="heading" numberOfLines={1} style={{ flexShrink: 1 }}>
-              {r.bus_name || r.route_name}
+              {r.bus_name || routeLabel(r)}
             </Txt>
             <BusTypeBadge type={r.bus_type} />
           </View>
@@ -68,7 +68,7 @@ export function TripCard({ r, now, onPress }: { r: SearchResult; now: number; on
 
         <View style={styles.footer}>
           <Txt variant="caption" dim numberOfLines={1} style={{ flex: 1 }}>
-            {r.origin_name} → {r.destination_name}
+            {place(r.origin_name)} → {place(r.destination_name)}
             {r.fare != null ? `  •  ₹${n(r.fare)}` : ''}
           </Txt>
           <Countdown min={r.dep_min} now={now} runsToday={today} />
