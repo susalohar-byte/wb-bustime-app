@@ -2,7 +2,7 @@
   "expo": {
     "name": "WB BusTime",
     "slug": "wb-bustime",
-    "version": "1.4.2",
+    "version": "1.4.3",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "wbbustime",
@@ -18,7 +18,7 @@
     },
     "android": {
       "package": "in.wbbustime.app",
-      "versionCode": 11,
+      "versionCode": 12,
       "adaptiveIcon": {
         "backgroundColor": "#6C4CF1",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
