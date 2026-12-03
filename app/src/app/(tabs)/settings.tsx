@@ -122,7 +122,7 @@ export default function SettingsTab() {
         <LinearGradient colors={theme.heroGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.brand}>
           <View style={styles.brandBlobA} />
           <View style={styles.brandBlobB} />
-          <BusGlyph size={64} />
+          <BusGlyph size={104} />
           <View style={{ flex: 1, gap: 2 }}>
             <Wordmark size={20} />
             <Txt variant="caption" color="rgba(255,255,255,0.9)" style={{ marginTop: 4 }}>

@@ -1,5 +1,4 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { LinearGradient } from 'expo-linear-gradient';
 import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
@@ -20,10 +19,12 @@ const TABS: Record<string, { icon: IconName; iconActive: IconName; label: string
 
 export const TAB_BAR_SPACE = 96;
 
-// Light bar in both themes; the active tab wears the logo's violet → pink gradient with a lime dot.
-const ACTIVE = '#FFFFFF';
+// Light bar in both themes; the active tab is painted like the logo's bus:
+// lime body, navy "window" icon + label and the pink stripe.
+const ACTIVE = '#1D1640';
 const INACTIVE = '#8C82C4';
-const BRAND = ['#6C4CF1', '#B44BD0', '#FF4D8D'] as const;
+const BUS_LIME = '#C6F432';
+const BUS_PINK = '#FF4D8D';
 
 interface TabBarProps {
   state: { index: number; routes: { key: string; name: string }[] };
@@ -61,8 +62,9 @@ export function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
         ]}>
         {w > 0 ? (
           <Animated.View style={[styles.indicatorWrap, { width: tabW }, indicator]}>
-            <LinearGradient colors={BRAND} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.indicator} />
-            <View style={styles.dot} />
+            <View style={[styles.indicator, { backgroundColor: BUS_LIME }]}>
+              <View style={styles.stripe} />
+            </View>
           </Animated.View>
         ) : null}
         {state.routes.map((route, i) => {
@@ -118,6 +120,6 @@ const styles = StyleSheet.create({
   },
   indicatorWrap: { position: 'absolute', top: 0, bottom: 0, left: 0, padding: 7 },
   indicator: { flex: 1, borderRadius: radius.lg },
-  dot: { position: 'absolute', top: 11, right: 13, width: 6, height: 6, borderRadius: 3, backgroundColor: '#C6F432' },
+  stripe: { position: 'absolute', top: 7, right: 9, width: 7, height: 7, borderRadius: 4, backgroundColor: BUS_PINK },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center' },
 });

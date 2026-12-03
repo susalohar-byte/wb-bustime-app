@@ -130,7 +130,7 @@ export function BrandHeader({
                 </Txt>
               ) : null}
             </View>
-            <BusGlyph size={58} style={{ marginBottom: 2 }} />
+            <BusGlyph size={84} style={{ marginBottom: 2 }} />
           </View>
         </View>
       )}

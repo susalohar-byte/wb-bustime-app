@@ -240,7 +240,7 @@ function WelcomeIllo({ active }: { active: boolean }) {
     <View style={styles.illoCenter}>
       <View style={styles.halo} />
       <Animated.View style={busStyle}>
-        <BusGlyph size={150} wheelStyle={wheelStyle} />
+        <BusGlyph size={190} wheelStyle={wheelStyle} />
       </Animated.View>
       <Animated.View style={[styles.busShadow, shadow]} />
       <Animated.View style={[styles.bubble, { top: 18, left: 8 }, bubbleA]}>

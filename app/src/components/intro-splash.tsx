@@ -115,7 +115,7 @@ export function IntroSplash({ onDone }: { onDone: () => void }) {
   const startColor = night ? '#0B0918' : palette.violet;
   const gradient: [string, string, string] = night ? ['#1A1240', '#3B22B8', '#6C2FD1'] : ['#6C4CF1', '#9B4DF3', '#FF4D8D'];
   const busSize = 80;
-  const busH = busSize * 0.82;
+  const busH = busSize * 0.41;
 
   return (
     <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: startColor, zIndex: 100 }, rootStyle]}>

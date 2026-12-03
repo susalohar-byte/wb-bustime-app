@@ -17,10 +17,12 @@ import { useApp } from '@/state/app-state';
 const INK = '#1D1640';
 
 /**
- * The app-icon bus drawn with plain Views, using the same proportions as
- * assets/images/splash-icon.png so the in-app intro continues the native splash seamlessly.
- * `size` is the width of the bus body; the glyph is `size` wide and ~0.82×size tall.
+ * The logo bus — a full-length bus — drawn with plain Views, using the same proportions as
+ * scripts/make-icons.py (app icon + native splash) so the in-app intro continues the splash seamlessly.
+ * `size` is the length of the bus; the glyph is `size` wide and 0.41×size tall. The front faces right.
  */
+export const BUS_GLYPH_RATIO = 0.41;
+
 export function BusGlyph({
   size = 96,
   wheelStyle,
@@ -31,62 +33,37 @@ export function BusGlyph({
   style?: StyleProp<ViewStyle>;
 }) {
   const s = size;
-  const wheelR = s * 0.11;
-  const hubR = s * 0.042;
+  const wheelR = s * 0.068;
+  const hubR = s * 0.026;
+  const abs = (left: number, top: number, width: number, height: number, r: number, backgroundColor: string): ViewStyle => ({
+    position: 'absolute',
+    left: s * left,
+    top: s * top,
+    width: s * width,
+    height: s * height,
+    borderRadius: s * r,
+    backgroundColor,
+  });
   return (
-    <View style={[{ width: s, height: s * 0.82 }, style]} pointerEvents="none">
-      <View
-        style={{
-          width: s,
-          height: s * 0.693,
-          borderRadius: s * 0.166,
-          backgroundColor: palette.lime,
-        }}>
-        {[0.111, 0.375, 0.639].map((left, i) => (
-          <View
-            key={left}
-            style={{
-              position: 'absolute',
-              top: s * 0.111,
-              left: s * left,
-              width: s * (i === 2 ? 0.25 : 0.208),
-              height: s * 0.194,
-              borderRadius: s * 0.045,
-              backgroundColor: INK,
-            }}
-          />
+    <View style={[{ width: s, height: s * BUS_GLYPH_RATIO }, style]} pointerEvents="none">
+      <View style={{ width: s, height: s * 0.34, borderRadius: s * 0.075, borderTopRightRadius: s * 0.13, backgroundColor: palette.lime }}>
+        {[0, 1, 2, 3].map((i) => (
+          <View key={i} style={abs(0.055 + i * 0.135, 0.06, 0.11, 0.105, 0.025, INK)} />
         ))}
-        <View
-          style={{
-            position: 'absolute',
-            top: s * 0.402,
-            left: s * 0.111,
-            width: s * 0.61,
-            height: s * 0.069,
-            borderRadius: s * 0.035,
-            backgroundColor: palette.pink,
-          }}
-        />
-        <View
-          style={{
-            position: 'absolute',
-            top: s * 0.5,
-            left: s * 0.806,
-            width: s * 0.096,
-            height: s * 0.068,
-            borderRadius: s * 0.022,
-            backgroundColor: '#FFF6B0',
-          }}
-        />
+        {/* windshield */}
+        <View style={[abs(0.6, 0.06, 0.345, 0.125, 0.025, '#DFF7FF'), { borderTopRightRadius: s * 0.08 }]} />
+        <View style={abs(0.055, 0.205, 0.62, 0.032, 0.016, palette.pink)} />
+        <View style={abs(0.915, 0.24, 0.055, 0.04, 0.015, '#FFF6B0')} />
+        <View style={abs(0.02, 0.24, 0.03, 0.04, 0.012, palette.pink)} />
       </View>
-      {[0.236, 0.764].map((cx) => (
+      {[0.2, 0.78].map((cx) => (
         <Animated.View
           key={cx}
           style={[
             {
               position: 'absolute',
               left: s * cx - wheelR,
-              top: s * 0.708 - wheelR,
+              top: s * 0.34 - wheelR,
               width: wheelR * 2,
               height: wheelR * 2,
               borderRadius: wheelR,
@@ -102,7 +79,7 @@ export function BusGlyph({
             style={{
               position: 'absolute',
               top: wheelR * 0.18,
-              width: Math.max(2, s * 0.02),
+              width: Math.max(1.5, s * 0.012),
               height: wheelR * 0.36,
               borderRadius: 2,
               backgroundColor: '#C8C3E6',
@@ -254,7 +231,8 @@ export function BusMascot({
   const text = mood === 'question' ? '?' : mood === 'oops' ? '!' : null;
   const bubbleIcon = icon ?? (mood === 'happy' ? 'checkmark' : null);
   const bubble = size * 0.4;
-  const groundY = halo / 2 + size * 0.41;
+  const busW = size * 1.2;
+  const groundY = halo / 2 + busW * BUS_GLYPH_RATIO * 0.5;
 
   return (
     <View style={{ width: halo, height: halo, alignItems: 'center', justifyContent: 'center' }} pointerEvents="none">
@@ -290,7 +268,7 @@ export function BusMascot({
             {
               position: 'absolute',
               top: groundY,
-              width: size * 0.8,
+              width: busW * 0.86,
               height: size * 0.09,
               borderRadius: size * 0.05,
               backgroundColor: onGradient || theme.dark ? 'rgba(0,0,0,0.28)' : 'rgba(29,22,64,0.14)',
@@ -300,7 +278,7 @@ export function BusMascot({
         />
       )}
       <Animated.View style={busStyle}>
-        <BusGlyph size={size} wheelStyle={driving ? wheelStyle : undefined} />
+        <BusGlyph size={busW} wheelStyle={driving ? wheelStyle : undefined} />
       </Animated.View>
       {mood === 'sleepy' && !icon ? <Zzz size={halo} color={onGradient ? '#fff' : theme.dark ? palette.lime : palette.violet} /> : null}
       {text || bubbleIcon ? (
