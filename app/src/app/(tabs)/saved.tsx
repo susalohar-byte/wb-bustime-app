@@ -15,7 +15,7 @@ import { useApp } from '@/state/app-state';
 type Tab = 'trips' | 'searches';
 
 export default function SavedTab() {
-  const { theme, t, n, time, stopNameById, savedTrips, savedSearches, toggleSavedTrip, toggleSavedSearch, setFromId, setToId, addRecent, place } =
+  const { theme, t, n, time, stopNameById, savedTrips, savedSearches, toggleSavedTrip, toggleSavedSearch, setFromId, setToId, addRecent, place, busLabel } =
     useApp();
   const insets = useSafeAreaInsets();
   const [tab, setTab] = useState<Tab>('trips');
@@ -53,13 +53,18 @@ export default function SavedTab() {
                   <View style={{ flex: 1, gap: 1 }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                       <Txt variant="heading" numberOfLines={1} style={{ flexShrink: 1 }}>
-                        {s.bus_name || place(s.route_name)}
+                        {busLabel(s)}
                       </Txt>
                       <BusTypeBadge type={s.bus_type} />
                     </View>
                     <Txt variant="label" dim numberOfLines={1}>
                       {s.from_id && s.to_id ? `${stopNameById(s.from_id)} → ${stopNameById(s.to_id)}` : place(s.route_name)}
                     </Txt>
+                    {s.from_id && s.to_id ? (
+                      <Txt variant="caption" dim numberOfLines={2}>
+                        {place(s.route_name)}
+                      </Txt>
+                    ) : null}
                     {s.dep_min != null ? (
                       <Txt variant="mono" color={theme.primary}>
                         {time(s.dep_min)} → {time(s.arr_min)}

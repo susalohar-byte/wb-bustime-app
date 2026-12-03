@@ -12,7 +12,7 @@ import { Countdown } from './countdown';
 import { PressableScale, surface, Txt } from './ui';
 
 export function TripCard({ r, now, onPress }: { r: SearchResult; now: number; onPress: () => void }) {
-  const { theme, time, t, n, isTripSaved, place, routeLabel } = useApp();
+  const { theme, time, t, n, isTripSaved, place, routeLabel, busLabel } = useApp();
   const today = runsOn(r.days, todayWeekday());
   const dur = r.arr_min != null && r.dep_min != null ? r.arr_min - r.dep_min : null;
   const color = busTypeColor[r.bus_type] ?? theme.primary;
@@ -29,11 +29,18 @@ export function TripCard({ r, now, onPress }: { r: SearchResult; now: number; on
         <View style={styles.headerRow}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1 }}>
             <Txt variant="heading" numberOfLines={1} style={{ flexShrink: 1 }}>
-              {r.bus_name || routeLabel(r)}
+              {busLabel(r)}
             </Txt>
             <BusTypeBadge type={r.bus_type} />
           </View>
           {saved ? <Ionicons name="heart" size={16} color={theme.accent} /> : null}
+        </View>
+
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 3 }}>
+          <Ionicons name="git-branch-outline" size={13} color={theme.textDim} />
+          <Txt variant="caption" dim numberOfLines={2} style={{ flex: 1 }}>
+            {routeLabel(r)}
+          </Txt>
         </View>
 
         <View style={styles.timesRow}>

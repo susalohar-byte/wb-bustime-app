@@ -20,7 +20,7 @@ const MAX = 6;
 
 /** Search by bus name right on the home screen: type → matching buses → tap to open the bus's route. */
 export function BusQuickSearch() {
-  const { theme, t, n, time, config, routes, stopNameById, place, routeLabel, loadingData } = useApp();
+  const { theme, t, n, time, config, routes, stopNameById, place, routeLabel, busLabel, loadingData } = useApp();
   const { maybeShowInterstitial } = useAds();
   const [q, setQ] = useState('');
   const ready = !loadingData || routes.length > 0;
@@ -66,12 +66,15 @@ export function BusQuickSearch() {
                 <View style={{ flex: 1, gap: 2 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                     <Txt variant="label" numberOfLines={1} style={{ flexShrink: 1, fontSize: 15 }}>
-                      {b.bus_name || routeLabel(b)}
+                      {busLabel(b)}
                     </Txt>
                     <BusTypeBadge type={b.bus_type} />
                   </View>
                   <Txt variant="caption" dim numberOfLines={1}>
                     {place(b.origin_name)} → {place(b.destination_name)}
+                  </Txt>
+                  <Txt variant="caption" faint numberOfLines={1}>
+                    {routeLabel(b)}
                   </Txt>
                 </View>
                 <Txt variant="mono" color={theme.dark ? '#CFC6FF' : theme.primary} style={{ fontSize: 14 }}>

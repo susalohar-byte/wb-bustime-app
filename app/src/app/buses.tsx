@@ -18,7 +18,7 @@ const norm = (s: string | null | undefined) => (s ?? '').toLowerCase().replace(/
 
 /** Search every bus by its name, number or operator. */
 export default function BusesScreen() {
-  const { theme, t, n, time, config, routes, stopNameById, loadingData, place, routeLabel } = useApp();
+  const { theme, t, n, time, config, routes, stopNameById, loadingData, place, routeLabel, busLabel } = useApp();
   const { maybeShowInterstitial } = useAds();
   const insets = useSafeAreaInsets();
   const [q, setQ] = useState('');
@@ -101,7 +101,7 @@ export default function BusesScreen() {
                 <View style={{ flex: 1, gap: 1 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                     <Txt variant="heading" numberOfLines={1} style={{ flexShrink: 1 }}>
-                      {item.bus_name || routeLabel(item)}
+                      {busLabel(item)}
                     </Txt>
                     <BusTypeBadge type={item.bus_type} />
                   </View>

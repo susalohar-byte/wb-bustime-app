@@ -23,7 +23,7 @@ type Tab = 'up' | 'down' | 'stops';
 
 export default function RouteScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { theme, t, n, time, stopName, stopNameById, routeLabel, districtName } = useApp();
+  const { theme, t, n, time, stopName, stopNameById, routeLabel, busLabel, districtName } = useApp();
   const { maybeShowInterstitial } = useAds();
   const insets = useSafeAreaInsets();
   const now = useNow();
@@ -146,7 +146,7 @@ export default function RouteScreen() {
                       <View style={{ flex: 1, gap: 2 }}>
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                           <Txt variant="heading" numberOfLines={1} style={{ flexShrink: 1 }}>
-                            {trip.bus_name || name}
+                            {busLabel(trip)}
                           </Txt>
                           <BusTypeBadge type={trip.bus_type} />
                         </View>

@@ -21,7 +21,7 @@ import { useApp } from '@/state/app-state';
 
 export default function StopScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { theme, t, n, time, stopMap, stopName, stopNameById, settings, setFromId, routes, place, routeLabel, districtName } = useApp();
+  const { theme, t, n, time, stopMap, stopName, stopNameById, settings, setFromId, routes, place, routeLabel, busLabel, districtName } = useApp();
   const routesHere = useMemo(() => routes.filter((r) => r.stop_ids.includes(id)).slice(0, 30), [routes, id]);
   const { maybeShowInterstitial } = useAds();
   const insets = useSafeAreaInsets();
@@ -148,12 +148,15 @@ export default function StopScreen() {
                 <View style={{ flex: 1, gap: 2 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                     <Txt variant="heading" numberOfLines={1} style={{ flexShrink: 1 }}>
-                      {item.bus_name || place(item.route_name)}
+                      {busLabel(item)}
                     </Txt>
                     <BusTypeBadge type={item.bus_type} />
                   </View>
                   <Txt variant="caption" dim numberOfLines={1}>
                     {item.is_last ? `${t('ends')} • ${place(item.origin_name)} →` : `→ ${place(item.destination_name)}`}
+                  </Txt>
+                  <Txt variant="caption" faint numberOfLines={2}>
+                    {place(item.route_name)}
                   </Txt>
                 </View>
                 <Countdown min={item.time_min} now={now} runsToday={runsOn(item.days, weekday)} />

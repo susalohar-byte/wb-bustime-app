@@ -23,7 +23,7 @@ import { useApp } from '@/state/app-state';
 
 export default function TripScreen() {
   const { id, from, to } = useLocalSearchParams<{ id: string; from?: string; to?: string }>();
-  const { theme, t, n, time, stopName, settings, config, toggleSavedTrip, isTripSaved, routeLabel, routes, stopMap } = useApp();
+  const { theme, t, n, time, stopName, settings, config, toggleSavedTrip, isTripSaved, routeLabel, busLabel, routes, stopMap } = useApp();
   const insets = useSafeAreaInsets();
   const now = useNow();
   const { data: trip, error, loading, stale, refreshing, refresh, reload } = useFetch(id ?? null, () => fetchTrip(id));
@@ -129,7 +129,7 @@ export default function TripScreen() {
               </Txt>
             </View>
             <Txt variant="display" color="#fff" style={{ marginTop: 8 }} numberOfLines={2}>
-              {trip.bus_name || routeName}
+              {busLabel(trip)}
             </Txt>
             <PressableScale onPress={() => router.push({ pathname: '/route/[id]', params: { id: trip.route_id } })}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 }}>

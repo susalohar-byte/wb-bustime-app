@@ -54,6 +54,8 @@ interface Ctx {
   /** a place or route name coming from the server in English, shown in the chosen language */
   place: (name: string | null | undefined) => string;
   routeLabel: (r: { name?: string | null; name_bn?: string | null; route_name?: string | null; route_name_bn?: string | null }) => string;
+  /** the bus's name; when the timetable has none: "<operator> Bus" */
+  busLabel: (b: { bus_name?: string | null; operator?: string | null }) => string;
   districtName: (d: string | null | undefined) => string;
   config: AppConfig;
   stops: Stop[];
@@ -218,6 +220,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     },
     [lang, place],
   );
+  const busLabel = useCallback(
+    (b: { bus_name?: string | null; operator?: string | null }) => {
+      const name = (b.bus_name ?? '').trim();
+      if (name) return name;
+      const word = lang === 'bn' ? 'বাস' : 'Bus';
+      const op = (b.operator ?? '').trim();
+      return op ? `${op} ${word}` : word;
+    },
+    [lang],
+  );
   const districtName = useCallback((d: string | null | undefined) => (!d ? '' : lang === 'bn' ? (DISTRICT_BN[d] ?? d) : d), [lang]);
 
   const toggleSavedTrip = useCallback((trip: SavedTrip) => {
@@ -254,7 +266,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value: Ctx = {
-    ready, settings, updateSettings, theme, t, n, time, stopName, stopNameById, place, routeLabel, districtName,
+    ready, settings, updateSettings, theme, t, n, time, stopName, stopNameById, place, routeLabel, busLabel, districtName,
     config, stops, stopMap, routes, dataStale, dataError, loadingData, reload: loadData,
     fromId, toId, setFromId, setToId,
     savedTrips, toggleSavedTrip, isTripSaved, savedSearches, toggleSavedSearch, isSearchSaved,
