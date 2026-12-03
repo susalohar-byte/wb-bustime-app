@@ -47,6 +47,11 @@
 "block": "Asansol Kulti Township",
 "district": "Paschim Bardhaman"
 },
+"Aurangabad|Murshidabad": {
+"block": "Suti-II",
+"district": "Murshidabad",
+"pincode": "742201"
+},
 "Badkulla|Nadia": {
 "block": "Hanskhali",
 "district": "Nadia",
@@ -66,15 +71,30 @@
 "district": "Purulia",
 "pincode": "723152"
 },
+"Bagnan|Howrah": {
+"block": "Bagnan-I",
+"district": "Howrah",
+"pincode": "711303"
+},
 "Bagula|Nadia": {
 "block": "Hanskhali",
 "district": "Nadia",
 "pincode": "741502"
 },
+"Baharagora|Jharkhand": {
+"block": "Baharagora",
+"district": "East Singhbhum",
+"pincode": null
+},
 "Bajkul|Purba Medinipur": {
 "block": "Bhagwanpur-II",
 "district": "Purba Medinipur",
 "pincode": "721655"
+},
+"Bakkhali|South 24 Parganas": {
+"block": "Namkhana",
+"district": "South 24 Parganas",
+"pincode": null
 },
 "Balarampur|Purulia": {
 "block": "Balarampur",
@@ -91,6 +111,26 @@
 "district": "North 24 Parganas",
 "pincode": "700076"
 },
+"Balurghat|Dakshin Dinajpur": {
+"block": "Balurghat",
+"district": "Dakshin Dinajpur",
+"pincode": "733101"
+},
+"Banarhat|Jalpaiguri": {
+"block": "Dhupguri",
+"district": "Jalpaiguri District",
+"pincode": "735202"
+},
+"Bankura|Bankura": {
+"block": "Onda",
+"district": "Bankura",
+"pincode": null
+},
+"Barabazar|Purulia": {
+"block": "Barabazar",
+"district": "Purulia",
+"pincode": "723127"
+},
 "Barakar|Paschim Bardhaman": {
 "block": "Asansol Kulti Township",
 "district": "Paschim Bardhaman",
@@ -101,15 +141,35 @@
 "district": "North 24 Parganas",
 "pincode": "700124"
 },
+"Bardhaman|Purba Bardhaman": {
+"block": "Burdwan-I",
+"district": "Purba Bardhaman",
+"pincode": "713101"
+},
 "Bargachia|Howrah": {
 "block": "Jagatballavpur",
 "district": "Howrah",
 "pincode": "711408"
 },
+"Barjora|Bankura": {
+"block": "Barjora",
+"district": "Bankura",
+"pincode": null
+},
+"Barobisha|Alipurduar": {
+"block": "Kumargram",
+"district": "Alipurduar",
+"pincode": "736207"
+},
 "Barrackpore|North 24 Parganas": {
 "block": "Barrackpur-II",
 "district": "North 24 Parganas",
 "pincode": "712104"
+},
+"Baruipur|South 24 Parganas": {
+"block": "Baruipur",
+"district": "South 24 Parganas",
+"pincode": "700144"
 },
 "Basirhat|North 24 Parganas": {
 "block": "Basirhat-I",
@@ -126,10 +186,20 @@
 "district": "Paschim Medinipur",
 "pincode": "721424"
 },
+"Belgachi|": {
+"block": "Naxalbari",
+"district": "Darjeeling",
+"pincode": "734429"
+},
 "Beliatore|Bankura": {
 "block": "Barjora",
 "district": "Bankura",
 "pincode": "722203"
+},
+"Belpahari|Jhargram": {
+"block": "Binpur-II",
+"district": "Jhargram",
+"pincode": null
 },
 "Berachampa|North 24 Parganas": {
 "block": "Hugli",
@@ -145,5 +215,1265 @@
 "block": "Nakashipara",
 "district": "Nadia",
 "pincode": "741126"
+},
+"Bhadutala|Paschim Medinipur": {
+"block": "Salbani",
+"district": "Paschim Medinipur",
+"pincode": null
+},
+"Bhagawangola|Murshidabad": {
+"block": "Bhagawangola-II",
+"district": "Murshidabad",
+"pincode": "742169"
+},
+"Bharatpur|Murshidabad": {
+"block": "Bharatpur-I",
+"district": "Murshidabad",
+"pincode": "742300"
+},
+"Bhatar|Purba Bardhaman": {
+"block": "Bhatar",
+"district": "Purba Bardhaman",
+"pincode": "713125"
+},
+"Bhedia|Purba Bardhaman": {
+"block": "Ausgram-I",
+"district": "Purba Bardhaman",
+"pincode": null
+},
+"Bijanbari|": {
+"block": "Darjeeling Pulbazar",
+"district": "Darjeeling",
+"pincode": "734101"
+},
+"Binpur|Jhargram": {
+"block": "Binpur-I",
+"district": "Jhargram",
+"pincode": "721502"
+},
+"Birpara|Alipurduar": {
+"block": "Madarihat",
+"district": "Alipurduar",
+"pincode": "735204"
+},
+"Bishnupur|Bankura": {
+"block": "Vishnupur",
+"district": "Bankura",
+"pincode": null
+},
+"Bolpur|Birbhum": {
+"block": "Bolpur Sriniketan",
+"district": "Birbhum",
+"pincode": "731235"
+},
+"Bongaigaon|Assam": {
+"block": "Bongaigaon (Pt)",
+"district": "Bongaigaon",
+"pincode": "783380"
+},
+"Bongaon|North 24 Parganas": {
+"block": "Bongaon",
+"district": "North 24 Parganas",
+"pincode": "743347"
+},
+"Buniadpur|Dakshin Dinajpur": {
+"block": "Bansihari",
+"district": "Dakshin Dinajpur",
+"pincode": "733121"
+},
+"Chakdaha|Nadia": {
+"block": "Chakdaha",
+"district": "Nadia",
+"pincode": "741222"
+},
+"Chakoltore|Purulia": {
+"block": "Purulia-I",
+"district": "Purulia",
+"pincode": null
+},
+"Chakulia|Uttar Dinajpur": {
+"block": "Goalpokhar-II",
+"district": "Uttar Dinajpur",
+"pincode": null
+},
+"Chalsa|Jalpaiguri": {
+"block": "Matiali",
+"district": "Jalpaiguri District",
+"pincode": "735206"
+},
+"Champadanga|Hooghly": {
+"block": "Tarakeswar",
+"district": "Hooghly",
+"pincode": "712401"
+},
+"Chanchal|Malda": {
+"block": "Chanchal-I",
+"district": "Maldah",
+"pincode": "732123"
+},
+"Chandannagar|Hooghly": {
+"block": "Barrackpur-I",
+"district": "North 24 Parganas",
+"pincode": "743125"
+},
+"Chandipur|Purba Medinipur": {
+"block": "Chandipur",
+"district": "Purba Medinipur",
+"pincode": "721659"
+},
+"Chanditala|Hooghly": {
+"block": "Chanditala-II",
+"district": "Hooghly",
+"pincode": "712702"
+},
+"Chandrakona Road|Paschim Medinipur": {
+"block": "Garbeta-III",
+"district": "Paschim Medinipur",
+"pincode": "721253"
+},
+"Chandrakona|Paschim Medinipur": {
+"block": "Chandrakona-II",
+"district": "Paschim Medinipur",
+"pincode": "721201"
+},
+"Changrabandha|Cooch Behar": {
+"block": "Mekliganj",
+"district": "Cooch Behar",
+"pincode": "735301"
+},
+"Chapra|Nadia": {
+"block": "Chapra",
+"district": "Nadia",
+"pincode": "741123"
+},
+"Chas|Jharkhand": {
+"block": "Chas",
+"district": "Bokaro",
+"pincode": "827013"
+},
+"Chhatna|Bankura": {
+"block": "Chhatna",
+"district": "Bankura",
+"pincode": null
+},
+"Chilkigarh|Jhargram": {
+"block": "Jamboni",
+"district": "Jhargram",
+"pincode": "721505"
+},
+"Chinsurah|Hooghly": {
+"block": "Chinsurah-Magra",
+"district": "Hooghly",
+"pincode": "712101"
+},
+"Chittaranjan|Paschim Bardhaman": {
+"block": "Salanpur",
+"district": "Paschim Bardhaman",
+"pincode": "713335"
+},
+"Contai|Purba Medinipur": {
+"block": "Contai-I",
+"district": "Purba Medinipur",
+"pincode": "721401"
+},
+"Cooch Behar|Cooch Behar": {
+"block": "Cooch Behar-I",
+"district": "Cooch Behar",
+"pincode": "736101"
+},
+"Dahijuri|Jhargram": {
+"block": "Binpur-I",
+"district": "Jhargram",
+"pincode": "721504"
+},
+"Dalkhola|Uttar Dinajpur": {
+"block": null,
+"district": "Uttar Dinajpur",
+"pincode": "733201"
+},
+"Damdim|Jalpaiguri": {
+"block": "Mal",
+"district": "Jalpaiguri District",
+"pincode": "735209"
+},
+"Dankuni|Hooghly": {
+"block": "Chanditala-II",
+"district": "Hooghly",
+"pincode": "712702"
+},
+"Dantan|Paschim Medinipur": {
+"block": "Dantan-I",
+"district": "Paschim Medinipur",
+"pincode": "721426"
+},
+"Darjeeling|Darjeeling": {
+"block": "Darjeeling Pulbazar",
+"district": "Darjeeling",
+"pincode": "734101"
+},
+"Daspur|Paschim Medinipur": {
+"block": "Daspur-I",
+"district": "Paschim Medinipur",
+"pincode": "721211"
+},
+"Debra|Paschim Medinipur": {
+"block": "Debra",
+"district": "Paschim Medinipur",
+"pincode": null
+},
+"Delo|Kalimpong": {
+"block": "Kalimpong-I",
+"district": "Kalimpong",
+"pincode": "734316"
+},
+"Deucha|Birbhum": {
+"block": "Mohammad Bazar",
+"district": "Birbhum",
+"pincode": "731132"
+},
+"Dewanganj|": {
+"block": "Jaynagar-I",
+"district": "South 24 Parganas",
+"pincode": "743372"
+},
+"Dewanhat|Cooch Behar": {
+"block": "Cooch Behar-I",
+"district": "Cooch Behar",
+"pincode": "736101"
+},
+"Dhanbad|Jharkhand": {
+"block": "Dhanbad-Cum-Kenduadih-Cum-Jagata",
+"district": "Dhanbad",
+"pincode": "826001"
+},
+"Dherua|Paschim Medinipur": {
+"block": "Jhargram",
+"district": "Jhargram",
+"pincode": "721507"
+},
+"Dhubri|Assam": {
+"block": "Bagribari Pt",
+"district": "Dhubri",
+"pincode": "783349"
+},
+"Dhulian|Murshidabad": {
+"block": "Samserganj",
+"district": "Murshidabad",
+"pincode": "742202"
+},
+"Dhumpara|": {
+"block": "Nagrakata",
+"district": "Jalpaiguri District",
+"pincode": null
+},
+"Dhupguri|Jalpaiguri": {
+"block": "Dhupguri",
+"district": "Jalpaiguri District",
+"pincode": null
+},
+"Diamond Harbour|South 24 Parganas": {
+"block": "Diamond Harbour-I",
+"district": "South 24 Parganas",
+"pincode": "743331"
+},
+"Digha|Purba Medinipur": {
+"block": "Ramnagar-I",
+"district": "Purba Medinipur",
+"pincode": "721428"
+},
+"Dinhata|Cooch Behar": {
+"block": "Dinhata-I",
+"district": "Cooch Behar",
+"pincode": "736135"
+},
+"Dishergarh|Paschim Bardhaman": {
+"block": "Asansol Kulti Township",
+"district": "Paschim Bardhaman",
+"pincode": "713359"
+},
+"Domjur|Howrah": {
+"block": "Domjur",
+"district": "Howrah",
+"pincode": "711405"
+},
+"Domkal|Murshidabad": {
+"block": "Domkal",
+"district": "Murshidabad",
+"pincode": "742303"
+},
+"Dubrajpur|Birbhum": {
+"block": "Dubrajpur",
+"district": "Birbhum",
+"pincode": "731123"
+},
+"Dumka|Jharkhand": {
+"block": "Dumka",
+"district": "Dumka",
+"pincode": null
+},
+"Durgapur|Paschim Bardhaman": {
+"block": "Faridpur Durgapur",
+"district": "Paschim Bardhaman",
+"pincode": "713200"
+},
+"Egra|Purba Medinipur": {
+"block": "Egra-I",
+"district": "Purba Medinipur",
+"pincode": "721429"
+},
+"Falakata|Alipurduar": {
+"block": "Falakata",
+"district": "Alipurduar",
+"pincode": null
+},
+"Farakka|Murshidabad": {
+"block": "Farakka",
+"district": "Murshidabad",
+"pincode": "742236"
+},
+"Gaighata|North 24 Parganas": {
+"block": "Gaighata",
+"district": "North 24 Parganas",
+"pincode": "743287"
+},
+"Galsi|Purba Bardhaman": {
+"block": "Galsi-II",
+"district": "Purba Bardhaman",
+"pincode": "713406"
+},
+"Gangajalghati|Bankura": {
+"block": "Gangajalghati",
+"district": "Bankura",
+"pincode": "722133"
+},
+"Gangarampur|Dakshin Dinajpur": {
+"block": "Gangarampur",
+"district": "Dakshin Dinajpur",
+"pincode": "733124"
+},
+"Gangtok|Sikkim": {
+"block": "Gangtok",
+"district": "Gangtok",
+"pincode": "737101"
+},
+"Garhbeta|Paschim Medinipur": {
+"block": "Garbeta-I",
+"district": "Paschim Medinipur",
+"pincode": "721127"
+},
+"Garia|Kolkata": {
+"block": "Sonarpur",
+"district": "South 24 Parganas",
+"pincode": "743368"
+},
+"Gazole|Malda": {
+"block": "Gazole",
+"district": "Maldah",
+"pincode": "732124"
+},
+"Ghatal|Paschim Medinipur": {
+"block": "Ghatal",
+"district": "Paschim Medinipur",
+"pincode": "721212"
+},
+"Ghatshila|Jharkhand": {
+"block": "Ghatshila",
+"district": "East Singhbhum",
+"pincode": null
+},
+"Ghum|Darjeeling": {
+"block": "Jorebunglow Sukiapokhri",
+"district": "Darjeeling",
+"pincode": "734102"
+},
+"Goaltore|Paschim Medinipur": {
+"block": "Garbeta-II",
+"district": "Paschim Medinipur",
+"pincode": "721128"
+},
+"Gokarna|Murshidabad": {
+"block": "Kandi",
+"district": "Murshidabad",
+"pincode": "742136"
+},
+"Gopiballavpur|Jhargram": {
+"block": "Gopiballavpur-I",
+"district": "Jhargram",
+"pincode": "721506"
+},
+"Guskara|Purba Bardhaman": {
+"block": "Ausgram-I",
+"district": "Purba Bardhaman",
+"pincode": "713128"
+},
+"Habra|North 24 Parganas": {
+"block": "Habra-I",
+"district": "North 24 Parganas",
+"pincode": "743263"
+},
+"Haldia|Purba Medinipur": {
+"block": "Haldia",
+"district": "Purba Medinipur",
+"pincode": "721607"
+},
+"Haldibari|Cooch Behar": {
+"block": "Haldibari",
+"district": "Cooch Behar",
+"pincode": "735122"
+},
+"Hanskhali|Nadia": {
+"block": "Hanskhali",
+"district": "Nadia",
+"pincode": "741502"
+},
+"Harirampur|Dakshin Dinajpur": {
+"block": "Harirampur",
+"district": "Dakshin Dinajpur",
+"pincode": "733125"
+},
+"Harishchandrapur|Malda": {
+"block": "Harischandrapur-I",
+"district": "Maldah",
+"pincode": null
+},
+"Hasimara|Alipurduar": {
+"block": "Kalchini",
+"district": "Alipurduar",
+"pincode": "735215"
+},
+"Hetampur|Birbhum": {
+"block": "Dubrajpur",
+"district": "Birbhum",
+"pincode": "731124"
+},
+"Hili|Dakshin Dinajpur": {
+"block": "Hilli",
+"district": "Dakshin Dinajpur",
+"pincode": "733126"
+},
+"Howrah|Howrah": {
+"block": null,
+"district": "Howrah",
+"pincode": "711101"
+},
+"Hura|Purulia": {
+"block": "Hura",
+"district": "Purulia",
+"pincode": null
+},
+"Indpur|Bankura": {
+"block": "Indpur",
+"district": "Bankura",
+"pincode": "722136"
+},
+"Islampur (Murshidabad)|Murshidabad": {
+"block": "Raninagar-I",
+"district": "Murshidabad",
+"pincode": "742304"
+},
+"Islampur|Uttar Dinajpur": {
+"block": "Islampur",
+"district": "Uttar Dinajpur",
+"pincode": "733202"
+},
+"Itahar|Uttar Dinajpur": {
+"block": "Itahar",
+"district": "Uttar Dinajpur",
+"pincode": null
+},
+"Jaigaon|Alipurduar": {
+"block": "Kalchini",
+"district": "Alipurduar",
+"pincode": "735182"
+},
+"Jalangi|Murshidabad": {
+"block": "Jalangi",
+"district": "Murshidabad",
+"pincode": "742306"
+},
+"Jalpaiguri|Jalpaiguri": {
+"block": "Jalpaiguri Sadar",
+"district": "Jalpaiguri District",
+"pincode": "735101"
+},
+"Jamshedpur (Tatanagar)|Jharkhand": {
+"block": "Golmuri-Cum-Jugsalai",
+"district": "East Singhbhum",
+"pincode": "831001"
+},
+"Jaynagar Majilpur|South 24 Parganas": {
+"block": "Jaynagar-I",
+"district": "South 24 Parganas",
+"pincode": "743337"
+},
+"Jhalda|Purulia": {
+"block": "Jhalda-I",
+"district": "Purulia",
+"pincode": "723202"
+},
+"Jhargram|Jhargram": {
+"block": "Jhargram",
+"district": "Jhargram",
+"pincode": "721507"
+},
+"Jhilimili|Bankura": {
+"block": "Ranibundh",
+"district": "Bankura",
+"pincode": null
+},
+"Jiaganj|Murshidabad": {
+"block": "Murshidabad Jiaganj",
+"district": "Murshidabad",
+"pincode": "742123"
+},
+"Jirat|Hooghly": {
+"block": "Balagarh",
+"district": "Hooghly",
+"pincode": "712501"
+},
+"Joypur (Bankura)|Bankura": {
+"block": "Amta-II",
+"district": "Howrah",
+"pincode": "711413"
+},
+"Kakdwip|South 24 Parganas": {
+"block": "Kakdwip",
+"district": "South 24 Parganas",
+"pincode": "743347"
+},
+"Kaliachak|Malda": {
+"block": "Kaliachak-I",
+"district": "Maldah",
+"pincode": "732201"
+},
+"Kalimpong|Kalimpong": {
+"block": "Kalimpong-I",
+"district": "Kalimpong",
+"pincode": "734316"
+},
+"Kalna|Purba Bardhaman": {
+"block": "Kalna-I",
+"district": "Purba Bardhaman",
+"pincode": "713409"
+},
+"Kalyani|Nadia": {
+"block": "Kalyani",
+"district": "Nadia",
+"pincode": null
+},
+"Kamakhyaguri|Alipurduar": {
+"block": "Kumargram",
+"district": "Alipurduar",
+"pincode": "736202"
+},
+"Kamarpukur|Hooghly": {
+"block": "Goghat-II",
+"district": "Hooghly",
+"pincode": "712612"
+},
+"Kandi|Murshidabad": {
+"block": "Kandi",
+"district": "Murshidabad",
+"pincode": "742137"
+},
+"Kanksa|Paschim Bardhaman": {
+"block": "Kanksa",
+"district": "Paschim Bardhaman",
+"pincode": null
+},
+"Karandighi|Uttar Dinajpur": {
+"block": null,
+"district": "Uttar Dinajpur",
+"pincode": null
+},
+"Kardaha|": {
+"block": "Tapan",
+"district": "Dakshin Dinajpur",
+"pincode": "733142"
+},
+"Karimpur|Nadia": {
+"block": "Karimpur-I",
+"district": "Nadia",
+"pincode": "741152"
+},
+"Kashipur|Purulia": {
+"block": "Kashipur",
+"district": "Purulia",
+"pincode": "723132"
+},
+"Katwa|Purba Bardhaman": {
+"block": "Katwa-I",
+"district": "Purba Bardhaman",
+"pincode": "713516"
+},
+"Kenda|Purulia": {
+"block": "Puncha",
+"district": "Purulia",
+"pincode": null
+},
+"Keshiary|Paschim Medinipur": {
+"block": "Keshiary",
+"district": "Paschim Medinipur",
+"pincode": "721133"
+},
+"Keshpur|Paschim Medinipur": {
+"block": "Keshpur",
+"district": "Paschim Medinipur",
+"pincode": "721150"
+},
+"Khandaghosh|Purba Bardhaman": {
+"block": "Khandaghosh",
+"district": "Purba Bardhaman",
+"pincode": "713142"
+},
+"Kharagpur|Paschim Medinipur": {
+"block": "Kharagpur-I",
+"district": "Paschim Medinipur",
+"pincode": "721301"
+},
+"Khargram|Murshidabad": {
+"block": "Khargram",
+"district": "Murshidabad",
+"pincode": null
+},
+"Kharibari|Darjeeling": {
+"block": "Kharibari",
+"district": "Darjeeling",
+"pincode": "734427"
+},
+"Khatra|Bankura": {
+"block": "Khatra",
+"district": "Bankura",
+"pincode": "722140"
+},
+"Khirpai|Paschim Medinipur": {
+"block": "Chandrakona-I",
+"district": "Paschim Medinipur",
+"pincode": "721232"
+},
+"Kirnahar|Birbhum": {
+"block": "Nanoor",
+"district": "Birbhum",
+"pincode": null
+},
+"Kolaghat|Purba Medinipur": {
+"block": "Kolaghat",
+"district": "Purba Medinipur",
+"pincode": "721134"
+},
+"Kolkata|Kolkata": {
+"block": null,
+"district": "Kolkata",
+"pincode": "700012"
+},
+"Kotasur|Birbhum": {
+"block": "Mayureswar-II",
+"district": "Birbhum",
+"pincode": "731218"
+},
+"Kotulpur|Bankura": {
+"block": "Kotulpur",
+"district": "Bankura",
+"pincode": "722141"
+},
+"Krishnanagar|Nadia": {
+"block": "Krishnagar-I",
+"district": "Nadia",
+"pincode": "741101"
+},
+"Kuli|": {
+"block": "Burwan",
+"district": "Murshidabad",
+"pincode": null
+},
+"Kulpi|South 24 Parganas": {
+"block": "Kulpi",
+"district": "South 24 Parganas",
+"pincode": "743351"
+},
+"Kulti|Paschim Bardhaman": {
+"block": "Asansol Kulti Township",
+"district": "Paschim Bardhaman",
+"pincode": "713343"
+},
+"Kurseong|Darjeeling": {
+"block": "Kurseong",
+"district": "Darjeeling",
+"pincode": "734203"
+},
+"Kusumgram|Purba Bardhaman": {
+"block": "Manteswar",
+"district": "Purba Bardhaman",
+"pincode": "713422"
+},
+"Labhpur|Birbhum": {
+"block": "Labpur",
+"district": "Birbhum",
+"pincode": "731303"
+},
+"Lalgola|Murshidabad": {
+"block": "Lalgola",
+"district": "Murshidabad",
+"pincode": "742148"
+},
+"Lataguri|Jalpaiguri": {
+"block": "Mal",
+"district": "Jalpaiguri District",
+"pincode": "735219"
+},
+"Lava|Kalimpong": {
+"block": "Kalimpong-II",
+"district": "Kalimpong",
+"pincode": null
+},
+"Lodhasuli|Jhargram": {
+"block": "Jhargram",
+"district": "Jhargram",
+"pincode": null
+},
+"Madarihat|Alipurduar": {
+"block": "Madarihat",
+"district": "Alipurduar",
+"pincode": "735204"
+},
+"Mahadebpur|": {
+"block": "Mandirbazar",
+"district": "South 24 Parganas",
+"pincode": "743399"
+},
+"Mahishadal|Purba Medinipur": {
+"block": "Mahisadal",
+"district": "Purba Medinipur",
+"pincode": "721628"
+},
+"Malatipur|Malda": {
+"block": "Chanchal-II",
+"district": "Maldah",
+"pincode": "732139"
+},
+"Malbazar|Jalpaiguri": {
+"block": "Mal",
+"district": "Jalpaiguri District",
+"pincode": "735221"
+},
+"Malda|Malda": {
+"block": "English Bazar",
+"district": "Maldah",
+"pincode": "732101"
+},
+"Mallarpur|Birbhum": {
+"block": "Mayureswar-I",
+"district": "Birbhum",
+"pincode": "731216"
+},
+"Manbazar|Purulia": {
+"block": "Manbazar-I",
+"district": "Purulia",
+"pincode": "723131"
+},
+"Massanjore|Jharkhand": {
+"block": "Dumka",
+"district": "Dumka",
+"pincode": "814148"
+},
+"Mathabhanga|Cooch Behar": {
+"block": "Mathabhanga-I",
+"district": "Cooch Behar",
+"pincode": "736146"
+},
+"Maynaguri|Jalpaiguri": {
+"block": "Maynaguri",
+"district": "Jalpaiguri District",
+"pincode": "735224"
+},
+"Mecheda|Purba Medinipur": {
+"block": "Sahid Matangini",
+"district": "Purba Medinipur",
+"pincode": null
+},
+"Medinipur|Paschim Medinipur": {
+"block": "Midnapore",
+"district": "Paschim Medinipur",
+"pincode": "721101"
+},
+"Mejia|Bankura": {
+"block": "Mejhia",
+"district": "Bankura",
+"pincode": "722143"
+},
+"Mekhliganj|Cooch Behar": {
+"block": "Mekliganj",
+"district": "Cooch Behar",
+"pincode": "735304"
+},
+"Melli|Kalimpong": {
+"block": "Kalimpong-I",
+"district": "Kalimpong",
+"pincode": "734317"
+},
+"Memari|Purba Bardhaman": {
+"block": "Memari-I",
+"district": "Purba Bardhaman",
+"pincode": "713146"
+},
+"Mirik|Darjeeling": {
+"block": "Mirik",
+"district": "Darjeeling",
+"pincode": "734214"
+},
+"Mogra|Hooghly": {
+"block": "Chinsurah-Magra",
+"district": "Hooghly",
+"pincode": "712148"
+},
+"Mohammad Bazar|Birbhum": {
+"block": "Mohammad Bazar",
+"district": "Birbhum",
+"pincode": "731132"
+},
+"Molla|": {
+"block": "Gosaba",
+"district": "South 24 Parganas",
+"pincode": "743378"
+},
+"Morgram|Murshidabad": {
+"block": "Sagardighi",
+"district": "Murshidabad",
+"pincode": "742226"
+},
+"Mukutmanipur|Bankura": {
+"block": "Khatra",
+"district": "Bankura",
+"pincode": "722135"
+},
+"Munsirhat|Howrah": {
+"block": "Jagatballavpur",
+"district": "Howrah",
+"pincode": "711408"
+},
+"Murarai|Birbhum": {
+"block": "Murarai-I",
+"district": "Birbhum",
+"pincode": "731219"
+},
+"Muri|Jharkhand": {
+"block": "Silli",
+"district": "Ranchi",
+"pincode": "835102"
+},
+"Murshidabad|Murshidabad": {
+"block": "Murshidabad Jiaganj",
+"district": "Murshidabad",
+"pincode": "742149"
+},
+"Nabadwip|Nadia": {
+"block": "Nabadwip",
+"district": "Nadia",
+"pincode": "741313"
+},
+"Nadanghat|Purba Bardhaman": {
+"block": "Purbasthali-I",
+"district": "Purba Bardhaman",
+"pincode": null
+},
+"Nagar|": {
+"block": "Rajarhat",
+"district": "North 24 Parganas",
+"pincode": "700098"
+},
+"Nagrakata|Jalpaiguri": {
+"block": "Nagrakata",
+"district": "Jalpaiguri District",
+"pincode": null
+},
+"Naihati|North 24 Parganas": {
+"block": "Barrackpur-I",
+"district": "North 24 Parganas",
+"pincode": "743134"
+},
+"Nalagola|": {
+"block": "Tapan",
+"district": "Dakshin Dinajpur",
+"pincode": "733142"
+},
+"Nalhati|Birbhum": {
+"block": "Nalhati-I",
+"district": "Birbhum",
+"pincode": "731220"
+},
+"Namkhana|South 24 Parganas": {
+"block": "Namkhana",
+"district": "South 24 Parganas",
+"pincode": "743357"
+},
+"Nandakumar|Purba Medinipur": {
+"block": "Nandakumar",
+"district": "Purba Medinipur",
+"pincode": "721632"
+},
+"Narayangarh|Paschim Medinipur": {
+"block": "Narayangarh",
+"district": "Paschim Medinipur",
+"pincode": "721424"
+},
+"Naxalbari|Darjeeling": {
+"block": "Naxalbari",
+"district": "Darjeeling",
+"pincode": "734429"
+},
+"Nayagram|Jhargram": {
+"block": "Nayagram",
+"district": "Jhargram",
+"pincode": null
+},
+"Neamatpur|Paschim Bardhaman": {
+"block": "Asansol Kulti Township",
+"district": "Paschim Bardhaman",
+"pincode": "713359"
+},
+"New Jalpaiguri (NJP)|Jalpaiguri": {
+"block": "Matigara",
+"district": "Darjeeling",
+"pincode": null
+},
+"North Bengal Medical College|Darjeeling": {
+"block": "Matigara",
+"district": "Darjeeling",
+"pincode": "734010"
+},
+"Odlabari|Jalpaiguri": {
+"block": "Mal",
+"district": "Jalpaiguri District",
+"pincode": "735222"
+},
+"Onda|Bankura": {
+"block": "Onda",
+"district": "Bankura",
+"pincode": null
+},
+"Panagarh|Paschim Bardhaman": {
+"block": "Kanksa",
+"district": "Paschim Bardhaman",
+"pincode": "713148"
+},
+"Pandabeswar|Paschim Bardhaman": {
+"block": "Pandabeswar",
+"district": "Paschim Bardhaman",
+"pincode": null
+},
+"Pandua|Hooghly": {
+"block": "Pandua",
+"district": "Hooghly",
+"pincode": "712149"
+},
+"Panighata|": {
+"block": "Naxalbari",
+"district": "Darjeeling",
+"pincode": "734014"
+},
+"Panrui|Birbhum": {
+"block": "Sainthia",
+"district": "Birbhum",
+"pincode": null
+},
+"Panskura|Purba Medinipur": {
+"block": "Panskura",
+"district": "Purba Medinipur",
+"pincode": "721139"
+},
+"Patiram|Dakshin Dinajpur": {
+"block": "Balurghat",
+"district": "Dakshin Dinajpur",
+"pincode": null
+},
+"Patrasayer|Bankura": {
+"block": "Patrasayer",
+"district": "Bankura",
+"pincode": "722206"
+},
+"Pirakata|Paschim Medinipur": {
+"block": "Salbani",
+"district": "Paschim Medinipur",
+"pincode": null
+},
+"Plassey|Nadia": {
+"block": "Kaliganj",
+"district": "Nadia",
+"pincode": "741156"
+},
+"Purandarpur|Birbhum": {
+"block": "Suri-II",
+"district": "Birbhum",
+"pincode": "731129"
+},
+"Purulia|Purulia": {
+"block": "Purulia-II",
+"district": "Purulia",
+"pincode": "723101"
+},
+"Raghunathganj|Murshidabad": {
+"block": "Raghunathganj-II",
+"district": "Murshidabad",
+"pincode": "742225"
+},
+"Raghunathpur|Purulia": {
+"block": "Raghunathpur-I",
+"district": "Purulia",
+"pincode": "723133"
+},
+"Raiganj|Uttar Dinajpur": {
+"block": "Raiganj",
+"district": "Uttar Dinajpur",
+"pincode": "733134"
+},
+"Raipur|Bankura": {
+"block": "Raipur",
+"district": "Bankura",
+"pincode": null
+},
+"Rajabhatkhawa|Alipurduar": {
+"block": "Alipurduar-I",
+"district": "Alipurduar",
+"pincode": null
+},
+"Rajnagar|Birbhum": {
+"block": "Rajnagar",
+"district": "Birbhum",
+"pincode": "731130"
+},
+"Ramnagar|Purba Medinipur": {
+"block": "Ramnagar-II",
+"district": "Purba Medinipur",
+"pincode": "721423"
+},
+"Rampurhat|Birbhum": {
+"block": "Rampurhat-I",
+"district": "Birbhum",
+"pincode": "731224"
+},
+"Ranaghat|Nadia": {
+"block": "Ranaghat-II",
+"district": "Nadia",
+"pincode": "741201"
+},
+"Ranchi|Jharkhand": {
+"block": "Kanke",
+"district": "Ranchi",
+"pincode": "834001"
+},
+"Rangpo|Sikkim": {
+"block": "Pakyong",
+"district": "Pakyong",
+"pincode": "737121"
+},
+"Ranibandh|Bankura": {
+"block": "Ranibundh",
+"district": "Bankura",
+"pincode": "722148"
+},
+"Raniganj|Paschim Bardhaman": {
+"block": "Raniganj",
+"district": "Paschim Bardhaman",
+"pincode": "713347"
+},
+"Rasakhowa|Uttar Dinajpur": {
+"block": null,
+"district": "Uttar Dinajpur",
+"pincode": "733201"
+},
+"Rupnarayanpur|Paschim Bardhaman": {
+"block": "Kharagpur-I",
+"district": "Paschim Medinipur",
+"pincode": "721305"
+},
+"Sagardighi|Murshidabad": {
+"block": "Sagardighi",
+"district": "Murshidabad",
+"pincode": "742226"
+},
+"Sahapur|": {
+"block": "Dubrajpur",
+"district": "Birbhum",
+"pincode": "731104"
+},
+"Sainthia|Birbhum": {
+"block": "Sainthia",
+"district": "Birbhum",
+"pincode": "731234"
+},
+"Saktigarh|Purba Bardhaman": {
+"block": "Burdwan-II",
+"district": "Purba Bardhaman",
+"pincode": "713124"
+},
+"Salanpur|Paschim Bardhaman": {
+"block": "Salanpur",
+"district": "Paschim Bardhaman",
+"pincode": "713335"
+},
+"Salboni|Paschim Medinipur": {
+"block": "Salbani",
+"district": "Paschim Medinipur",
+"pincode": "721147"
+},
+"Saltora|Bankura": {
+"block": "Saltora",
+"district": "Bankura",
+"pincode": "722158"
+},
+"Samserganj|Murshidabad": {
+"block": "Samserganj",
+"district": "Murshidabad",
+"pincode": "742202"
+},
+"Samsi|Malda": {
+"block": "Ratua-I",
+"district": "Maldah",
+"pincode": null
+},
+"Santuri|Purulia": {
+"block": "Santuri",
+"district": "Purulia",
+"pincode": null
+},
+"Sarenga|Bankura": {
+"block": "Sarenga",
+"district": "Bankura",
+"pincode": "722150"
+},
+"Satkura|": {
+"block": "Jalpaiguri Sadar",
+"district": "Jalpaiguri District",
+"pincode": null
+},
+"Seharabazar|Purba Bardhaman": {
+"block": "Raina-I",
+"district": "Purba Bardhaman",
+"pincode": null
+},
+"Serampore|Hooghly": {
+"block": "Barrackpur-II",
+"district": "North 24 Parganas",
+"pincode": "700119"
+},
+"Sevoke|Darjeeling": {
+"block": "Kurseong",
+"district": "Darjeeling",
+"pincode": "734008"
+},
+"Shantipur|Nadia": {
+"block": "Santipur",
+"district": "Nadia",
+"pincode": "741404"
+},
+"Silda|Jhargram": {
+"block": "Binpur-II",
+"district": "Jhargram",
+"pincode": "721515"
+},
+"Siliguri|Darjeeling": {
+"block": "Matigara",
+"district": "Darjeeling",
+"pincode": "734003"
+},
+"Simlapal|Bankura": {
+"block": "Simlapal",
+"district": "Bankura",
+"pincode": "722151"
+},
+"Singtam|Sikkim": {
+"block": "Gangtok",
+"district": "Gangtok",
+"pincode": "737134"
+},
+"Singur|Hooghly": {
+"block": "Serampur Uttarpara",
+"district": "Hooghly",
+"pincode": "712201"
+},
+"Sitai|Cooch Behar": {
+"block": "Sitai",
+"district": "Cooch Behar",
+"pincode": "736167"
+},
+"Sonada|Darjeeling": {
+"block": "Jorebunglow Sukiapokhri",
+"district": "Darjeeling",
+"pincode": "734102"
+},
+"Sonamukhi|Bankura": {
+"block": "Sonamukhi",
+"district": "Bankura",
+"pincode": "722207"
+},
+"Sonapur|Alipurduar": {
+"block": "Alipurduar-I",
+"district": "Alipurduar",
+"pincode": "736204"
+},
+"Sukhiapokhri|Darjeeling": {
+"block": "Jorebunglow Sukiapokhri",
+"district": "Darjeeling",
+"pincode": "734221"
+},
+"Sukna|Darjeeling": {
+"block": "Kurseong",
+"district": "Darjeeling",
+"pincode": "734009"
+},
+"Suri|Birbhum": {
+"block": "Suri-I",
+"district": "Birbhum",
+"pincode": "731101"
+},
+"Taki|North 24 Parganas": {
+"block": "Hasnabad",
+"district": "North 24 Parganas",
+"pincode": "743426"
+},
+"Talit|Purba Bardhaman": {
+"block": "Burdwan-I",
+"district": "Purba Bardhaman",
+"pincode": "713104"
+},
+"Tamluk|Purba Medinipur": {
+"block": "Tamluk",
+"district": "Purba Medinipur",
+"pincode": "721636"
+},
+"Tarakeswar|Hooghly": {
+"block": "Tarakeswar",
+"district": "Hooghly",
+"pincode": "712410"
+},
+"Teesta Bazaar|Kalimpong": {
+"block": "Kalimpong-I",
+"district": "Kalimpong",
+"pincode": "734317"
+},
+"Tehatta|Nadia": {
+"block": "Tehatta-I",
+"district": "Nadia",
+"pincode": "741160"
+},
+"Tufanganj|Cooch Behar": {
+"block": "Tufanganj-I",
+"district": "Cooch Behar",
+"pincode": "736159"
+},
+"Tulin|Purulia": {
+"block": "Jhalda-I",
+"district": "Purulia",
+"pincode": "723202"
+},
+"Uchalan|Purba Bardhaman": {
+"block": "Raina-II",
+"district": "Purba Bardhaman",
+"pincode": null
+},
+"Uttarpara|Hooghly": {
+"block": "Serampur Uttarpara",
+"district": "Hooghly",
+"pincode": "712233"
 }
 }
