@@ -92,21 +92,23 @@ export default function NearbyScreen() {
                   <Txt variant="label" color="rgba(255,255,255,0.8)" style={{ marginTop: 2 }}>
                     {[settings.lang === 'bn' ? near[0].stop.name : near[0].stop.name_bn, near[0].stop.district, dist(near[0].km)].filter(Boolean).join(' • ')}
                   </Txt>
-                  <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14 }}>
+                    <View style={{ flex: 1 }}>
                     <PrimaryButton
                       label={t('seeBuses')}
                       icon="bus"
                       onPress={() => router.push({ pathname: '/stop/[id]', params: { id: near[0].stop.id } })}
-                      style={{ flex: 1, backgroundColor: palette.lime }}
+                      style={{ backgroundColor: palette.lime }}
                       textColor={palette.navy}
                     />
+                    </View>
                     <PressableScale
                       onPress={() => {
                         setFromId(near[0].stop.id);
                         router.navigate('/');
                       }}
                       accessibilityRole="button"
-                      style={{ paddingHorizontal: 16, justifyContent: 'center', borderRadius: radius.md, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.5)' }}>
+                      style={{ paddingHorizontal: 16, minHeight: 54, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.5)' }}>
                       <Txt variant="label" color="#fff">
                         {t('from')} ✓
                       </Txt>

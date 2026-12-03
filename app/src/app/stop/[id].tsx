@@ -20,7 +20,8 @@ import { useApp } from '@/state/app-state';
 
 export default function StopScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { theme, t, n, time, stopMap, stopName, settings, setFromId } = useApp();
+  const { theme, t, n, time, stopMap, stopName, stopNameById, settings, setFromId, routes } = useApp();
+  const routesHere = useMemo(() => routes.filter((r) => r.stop_ids.includes(id)).slice(0, 30), [routes, id]);
   const { maybeShowInterstitial } = useAds();
   const insets = useSafeAreaInsets();
   const now = useNow();
@@ -140,8 +141,27 @@ export default function StopScreen() {
           ListEmptyComponent={
             (data?.length ?? 0) > 0 ? (
               <EmptyState mood="sleepy" title={t('noBuses')} action={t('showAll')} onAction={() => setOnlyUpcoming(false)} />
+            ) : routesHere.length > 0 ? (
+              <View>
+                <Txt variant="heading">{t('routesHere')}</Txt>
+                <Txt variant="caption" dim style={{ marginTop: 4, marginBottom: 12, lineHeight: 19 }}>
+                  {t('noBusesAtStop')}
+                </Txt>
+                {routesHere.map((r) => (
+                  <ListCard key={r.id} onPress={() => router.push({ pathname: '/route/[id]', params: { id: r.id } })}>
+                    <View style={{ flex: 1, gap: 2 }}>
+                      <Txt variant="heading" numberOfLines={1}>
+                        {settings.lang === 'bn' && r.name_bn ? r.name_bn : r.name}
+                      </Txt>
+                      <Txt variant="caption" dim numberOfLines={2} style={{ lineHeight: 19 }}>
+                        {r.stop_ids.map((s) => stopNameById(s)).join(' → ')}
+                      </Txt>
+                    </View>
+                  </ListCard>
+                ))}
+              </View>
             ) : (
-              <EmptyState mood="question" title={t('noBuses')} hint={t('noBusesHint')} />
+              <EmptyState mood="question" title={t('noBusesAtStop')} hint={t('noBusesHint')} />
             )
           }
           ListFooterComponent={
