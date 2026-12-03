@@ -49,15 +49,32 @@ async function request<T>(path: string, init?: RequestInit, timeoutMs = TIMEOUT_
 const get = <T>(path: string, timeoutMs?: number) =>
   request<T>(`${path}${path.includes('?') ? '&' : '?'}v=${dataVersion}`, undefined, timeoutMs);
 
-/** Network-first with offline fallback to the last good response. */
+const memory = new Map<string, { v: number; data: unknown }>();
+
+/**
+ * Timetable data only changes when the server's data_version changes, so an answer
+ * cached under the current version is still correct: return it instantly (memory, then
+ * disk) without touching the network. Otherwise fetch, and fall back to the last good
+ * answer when offline.
+ */
 async function networkFirst<T>(key: string, fetcher: () => Promise<T>): Promise<Fetched<T>> {
+  const v = dataVersion;
+  const mem = memory.get(key);
+  if (mem && mem.v === v && v > 0) return { data: mem.data as T, stale: false };
+  const cached = await getJSON<{ v: number; data: T } | T>(CACHE + key);
+  const entry = cached && typeof cached === 'object' && 'v' in cached && 'data' in cached ? (cached as { v: number; data: T }) : null;
+  if (entry && entry.v === v && v > 0) {
+    memory.set(key, entry);
+    return { data: entry.data, stale: false };
+  }
   try {
     const data = await fetcher();
-    void setJSON(CACHE + key, data);
+    memory.set(key, { v, data });
+    void setJSON(CACHE + key, { v, data });
     return { data, stale: false };
   } catch (err) {
-    const cached = await getJSON<T>(CACHE + key);
-    if (cached != null) return { data: cached, stale: true };
+    if (entry) return { data: entry.data, stale: true };
+    if (cached != null && !entry) return { data: cached as T, stale: true }; // entry saved by an older app version
     throw err;
   }
 }
@@ -67,10 +84,16 @@ const enc = encodeURIComponent;
 // ---------------------------------------------------------------- config
 export async function fetchConfig(): Promise<Fetched<AppConfig>> {
   if (!isConfigured) return { data: { ...DEFAULT_CONFIG, data_version: 1 }, stale: false };
-  const res = await networkFirst('config', async () => {
+  let res: Fetched<AppConfig>;
+  try {
     const row = await request<Partial<AppConfig>>('/api/config');
-    return { ...DEFAULT_CONFIG, ...row };
-  });
+    res = { data: { ...DEFAULT_CONFIG, ...row }, stale: false };
+    void setJSON(CACHE + 'config', res.data);
+  } catch (err) {
+    const cached = await getJSON<AppConfig>(CACHE + 'config');
+    if (!cached || typeof cached !== 'object' || !('data_version' in cached)) throw err;
+    res = { data: { ...DEFAULT_CONFIG, ...cached }, stale: true };
+  }
   dataVersion = res.data.data_version;
   return res;
 }
@@ -134,7 +157,12 @@ export async function fetchRoute(routeId: string): Promise<Fetched<RouteDetail>>
 }
 
 // ---------------------------------------------------------------- all buses (for search by bus name)
-export async function fetchBuses(version: number, routes: RouteSummary[], stopName: (id: string) => string): Promise<Fetched<BusSummary[]>> {
+export async function fetchBuses(
+  version: number,
+  routes: RouteSummary[],
+  stopName: (id: string) => string,
+  onPartial?: (soFar: BusSummary[], done: number, total: number) => void,
+): Promise<Fetched<BusSummary[]>> {
   if (!isConfigured) {
     return {
       data: demoTrips.map((t) => {
@@ -156,6 +184,7 @@ export async function fetchBuses(version: number, routes: RouteSummary[], stopNa
       if (!(e instanceof Error) || !/not found|404/i.test(e.message)) throw e;
       const out: BusSummary[] = [];
       let next = 0;
+      let done = 0;
       const worker = async () => {
         while (next < routes.length) {
           const r = routes[next++];
@@ -167,9 +196,11 @@ export async function fetchBuses(version: number, routes: RouteSummary[], stopNa
               origin_name: stopName(t.origin_id), destination_name: stopName(t.destination_id),
             });
           }
+          done++;
+          if (onPartial && (done % 12 === 0 || done === routes.length)) onPartial([...out], done, routes.length);
         }
       };
-      await Promise.all(Array.from({ length: 6 }, worker));
+      await Promise.all(Array.from({ length: 12 }, worker));
       return out;
     }
   });

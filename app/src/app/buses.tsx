@@ -25,9 +25,12 @@ export default function BusesScreen() {
   const insets = useSafeAreaInsets();
   const [q, setQ] = useState('');
   const ready = !loadingData || routes.length > 0;
-  const { data, error, loading, reload } = useFetch(ready ? `buses:${config.data_version}:${routes.length}` : null, () =>
-    fetchBuses(config.data_version, routes, stopNameById),
+  // while the full list is still loading, already-fetched buses are searchable
+  const [partial, setPartial] = useState<{ list: BusSummary[]; done: number; total: number } | null>(null);
+  const { data: full, error, loading, reload } = useFetch(ready ? `buses:${config.data_version}:${routes.length}` : null, () =>
+    fetchBuses(config.data_version, routes, stopNameById, (list, done, total) => setPartial({ list, done, total })),
   );
+  const data = full ?? partial?.list ?? null;
 
   const list = useMemo(() => {
     const term = norm(q);
@@ -55,7 +58,7 @@ export default function BusesScreen() {
       </View>
       {error ? (
         <ErrorState onRetry={reload} />
-      ) : loading || !ready ? (
+      ) : !data ? (
         <View style={{ alignItems: 'center', paddingTop: 48, gap: 12 }}>
           <ActivityIndicator color={theme.primary} size="large" />
           <Txt dim>{t('loadingBuses')}</Txt>
@@ -66,6 +69,16 @@ export default function BusesScreen() {
           keyExtractor={(b) => b.trip_id}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ padding: 16, paddingTop: 8, paddingBottom: insets.bottom + 24 }}
+          ListHeaderComponent={
+            loading && partial ? (
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+                <ActivityIndicator color={theme.primary} size="small" />
+                <Txt variant="caption" dim>
+                  {t('loadingBuses')} {n(Math.round((partial.done / Math.max(1, partial.total)) * 100))}%
+                </Txt>
+              </View>
+            ) : undefined
+          }
           ListEmptyComponent={
             q.trim() ? (
               <EmptyState icon="search" title={t('noResults')} />
