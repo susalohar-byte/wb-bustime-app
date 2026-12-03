@@ -63,8 +63,9 @@ export default function SearchScreen() {
   const pair = { from: from ?? '', to: to ?? '' };
   const saved = isSearchSaved(pair);
 
-  return (
-    <View style={{ flex: 1, backgroundColor: theme.bg }}>
+  // The header scrolls away with the list (it is the list's header) instead of staying pinned.
+  const header = (
+    <>
       <BrandHeader
           right={
             <>
@@ -115,7 +116,12 @@ export default function SearchScreen() {
           </ScrollView>
         </View>
       ) : null}
+    </>
+  );
 
+  return (
+    <View style={{ flex: 1, backgroundColor: theme.bg }}>
+      {!loading && !error ? null : header}
       {loading ? (
         <View style={{ padding: 16 }}>
           {[0, 1, 2, 3].map((i) => (
@@ -128,9 +134,14 @@ export default function SearchScreen() {
         <FlatList
           data={list}
           keyExtractor={(r) => r.trip_id}
-          contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 24 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 24 }}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={theme.primary} />}
-          ListHeaderComponent={stale ? <OfflineBanner /> : undefined}
+          ListHeaderComponent={
+            <View style={{ marginHorizontal: -16, marginBottom: 14 }}>
+              {header}
+              <View style={{ paddingHorizontal: 16 }}>{stale ? <OfflineBanner /> : undefined}</View>
+            </View>
+          }
           renderItem={({ item, index }) => (
             <Animated.View entering={FadeInDown.delay(Math.min(index, 8) * 60).springify()}>
               <TripCard

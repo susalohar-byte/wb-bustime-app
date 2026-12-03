@@ -29,8 +29,9 @@ export default function StopsTab() {
     return filterStops(base, q, 2000);
   }, [stops, q, district]);
 
-  return (
-    <TabRoot>
+  // The header scrolls away with the list (it is the list's header) instead of staying pinned.
+  const header = (
+    <>
       <TabHeader title={t('stops')} subtitle={`${n(stops.length)} ${t('stopsCount')}`}>
         <SearchBox value={q} onChangeText={setQ} placeholder={t('searchStops')} />
       </TabHeader>
@@ -44,6 +45,12 @@ export default function StopsTab() {
           </ScrollView>
         </View>
       ) : null}
+    </>
+  );
+
+  return (
+    <TabRoot>
+      {!(loadingData && stops.length === 0) && !(dataError && stops.length === 0) ? null : header}
       {loadingData && stops.length === 0 ? (
         <View style={{ padding: 16, gap: 10 }}>
           {[0, 1, 2, 3].map((i) => (
@@ -58,8 +65,13 @@ export default function StopsTab() {
           keyExtractor={(s) => s.id}
           keyboardShouldPersistTaps="handled"
           initialNumToRender={20}
-          contentContainerStyle={{ padding: 16, paddingTop: 12, paddingBottom: TAB_BAR_SPACE + insets.bottom }}
-          ListHeaderComponent={dataStale ? <OfflineBanner /> : undefined}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: TAB_BAR_SPACE + insets.bottom }}
+          ListHeaderComponent={
+            <View style={{ marginHorizontal: -16, marginBottom: 14 }}>
+              {header}
+              <View style={{ paddingHorizontal: 16 }}>{dataStale ? <OfflineBanner /> : undefined}</View>
+            </View>
+          }
           ListEmptyComponent={<EmptyState mood="question" title={t('noResults')} />}
           renderItem={({ item }) => (
             <StopRow stop={item} onPress={() => router.push({ pathname: '/stop/[id]', params: { id: item.id } })} />

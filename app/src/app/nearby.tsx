@@ -51,12 +51,19 @@ export default function NearbyScreen() {
 
   const dist = (km: number) => (km < 1 ? `${n(Math.max(50, Math.round(km * 20) * 50))} ${t('mAway')}` : `${n(km < 10 ? km.toFixed(1) : Math.round(km))} ${t('kmAway')}`);
 
-  return (
-    <View style={{ flex: 1, backgroundColor: theme.bg }}>
+  // The header scrolls away with the list (it is the list's header) instead of staying pinned.
+  const header = (
+    <>
       <BrandHeader
         title={t('nearbyTitle')}
         right={<HeaderIcon light icon="refresh" label={t('retry')} onPress={() => void locate()} />}
       />
+    </>
+  );
+
+  return (
+    <View style={{ flex: 1, backgroundColor: theme.bg }}>
+      {state.kind === 'ok' ? null : header}
       {state.kind === 'locating' ? (
         <LoadingState label={t('locating')} />
       ) : state.kind === 'denied' ? (
@@ -74,10 +81,12 @@ export default function NearbyScreen() {
         <FlatList
           data={near.slice(1)}
           keyExtractor={(x) => x.stop.id}
-          contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 24 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 24 }}
           ListEmptyComponent={near.length === 0 ? <EmptyState mood="question" icon="location" title={t('noNearbyStops')} /> : undefined}
           ListHeaderComponent={
-            near[0] ? (
+            <View style={{ marginHorizontal: -16, marginBottom: 14 }}>
+              {header}
+              <View style={{ paddingHorizontal: 16 }}>{near[0] ? (
               <Animated.View entering={FadeInDown.springify()}>
                 <View style={{ backgroundColor: palette.navy, borderRadius: radius.xl, padding: 18, marginBottom: 16 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
@@ -125,7 +134,8 @@ export default function NearbyScreen() {
                   </PressableScale>
                 </View>
               </Animated.View>
-            ) : undefined
+            ) : undefined}</View>
+            </View>
           }
           ListFooterComponent={
             near.length > 0 ? (

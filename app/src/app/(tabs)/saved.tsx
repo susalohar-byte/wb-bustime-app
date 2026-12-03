@@ -22,7 +22,10 @@ export default function SavedTab() {
 
   return (
     <TabRoot>
-      <TabHeader title={t('saved')}>
+      
+      <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: TAB_BAR_SPACE + insets.bottom }}>
+        <View style={{ marginHorizontal: -16, marginBottom: 16 }}>
+          <TabHeader title={t('saved')}>
         <Segmented<Tab>
           value={tab}
           onChange={setTab}
@@ -32,7 +35,7 @@ export default function SavedTab() {
           ]}
         />
       </TabHeader>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: TAB_BAR_SPACE + insets.bottom }}>
+        </View>
         {tab === 'trips' ? (
           savedTrips.length === 0 ? (
             <EmptyState mood="idle" icon="heart" title={t('savedEmpty')} hint={t('savedEmptyHint')} />

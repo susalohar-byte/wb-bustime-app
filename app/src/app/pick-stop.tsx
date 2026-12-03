@@ -27,11 +27,18 @@ export default function PickStop() {
     router.back();
   };
 
-  return (
-    <View style={{ flex: 1, backgroundColor: theme.bg }}>
+  // The header scrolls away with the list (it is the list's header) instead of staying pinned.
+  const header = (
+    <>
       <BrandHeader title={field === 'to' ? t('to') : t('from')} subtitle={t('selectStop')} contentStyle={{ paddingHorizontal: 16 }}>
         <SearchBox value={q} onChangeText={setQ} placeholder={t('searchStops')} autoFocus />
       </BrandHeader>
+    </>
+  );
+
+  return (
+    <View style={{ flex: 1, backgroundColor: theme.bg }}>
+      {!(loadingData && stops.length === 0) ? null : header}
       {loadingData && stops.length === 0 ? (
         <View style={{ padding: 16, gap: 10 }}>
           {[0, 1, 2, 3].map((i) => (
@@ -43,8 +50,13 @@ export default function PickStop() {
           data={list}
           keyExtractor={(s) => s.id}
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 24 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 24 }}
           initialNumToRender={20}
+          ListHeaderComponent={
+            <View style={{ marginHorizontal: -16, marginBottom: 14 }}>
+              {header}
+            </View>
+          }
           renderItem={({ item }) => <StopRow stop={item} onPress={() => choose(item.id)} />}
           ListEmptyComponent={<EmptyState mood="question" title={t('noResults')} />}
         />

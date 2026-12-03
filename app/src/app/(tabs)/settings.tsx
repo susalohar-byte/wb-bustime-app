@@ -46,8 +46,11 @@ export default function SettingsTab() {
 
   return (
     <TabRoot>
-      <TabHeader title={t('settings')} />
-      <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 6, paddingBottom: TAB_BAR_SPACE + insets.bottom }}>
+      
+      <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: TAB_BAR_SPACE + insets.bottom }}>
+        <View style={{ marginHorizontal: -16, marginBottom: 16 }}>
+          <TabHeader title={t('settings')} />
+        </View>
         <GroupLabel text={t('preferences')} />
         <Card style={{ gap: 18 }}>
           <View style={{ gap: 10 }}>

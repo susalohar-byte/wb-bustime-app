@@ -45,8 +45,9 @@ export default function StopScreen() {
 
   const secondary = stop ? (settings.lang === 'bn' ? stop.name : stop.name_bn) : null;
 
-  return (
-    <View style={{ flex: 1, backgroundColor: theme.bg }}>
+  // The header scrolls away with the list (it is the list's header) instead of staying pinned.
+  const header = (
+    <>
       <BrandHeader
           right={
             <HeaderIcon
@@ -105,7 +106,12 @@ export default function StopScreen() {
           </ScrollView>
         </View>
       ) : null}
+    </>
+  );
 
+  return (
+    <View style={{ flex: 1, backgroundColor: theme.bg }}>
+      {!loading && !error ? null : header}
       {loading ? (
         <View style={{ padding: 16, gap: 10 }}>
           {[0, 1, 2, 3].map((i) => (
@@ -118,9 +124,14 @@ export default function StopScreen() {
         <FlatList
           data={list}
           keyExtractor={(d, i) => `${d.trip_id}-${i}`}
-          contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 24 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 24 }}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={theme.primary} />}
-          ListHeaderComponent={stale ? <OfflineBanner /> : undefined}
+          ListHeaderComponent={
+            <View style={{ marginHorizontal: -16, marginBottom: 14 }}>
+              {header}
+              <View style={{ paddingHorizontal: 16 }}>{stale ? <OfflineBanner /> : undefined}</View>
+            </View>
+          }
           renderItem={({ item, index }) => (
             <Animated.View entering={FadeInDown.delay(Math.min(index, 8) * 50).springify()}>
               <ListCard

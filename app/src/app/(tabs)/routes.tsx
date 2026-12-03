@@ -33,11 +33,18 @@ export default function RoutesTab() {
     return [...rows].sort((a, b) => Number(b.is_featured) - Number(a.is_featured) || a.name.localeCompare(b.name));
   }, [routes, q, stopMap]);
 
-  return (
-    <TabRoot>
+  // The header scrolls away with the list (it is the list's header) instead of staying pinned.
+  const header = (
+    <>
       <TabHeader title={t('routes')} subtitle={`${n(routes.length)} ${t('routesCount')}`}>
         <SearchBox value={q} onChangeText={setQ} placeholder={t('searchRoutes')} />
       </TabHeader>
+    </>
+  );
+
+  return (
+    <TabRoot>
+      {!(loadingData && routes.length === 0) && !(dataError && routes.length === 0) ? null : header}
       {loadingData && routes.length === 0 ? (
         <View style={{ padding: 16, gap: 10 }}>
           {[0, 1, 2].map((i) => (
@@ -51,7 +58,7 @@ export default function RoutesTab() {
           data={list}
           keyExtractor={(r) => r.id}
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ padding: 16, paddingBottom: TAB_BAR_SPACE + insets.bottom }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: TAB_BAR_SPACE + insets.bottom }}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
@@ -63,7 +70,12 @@ export default function RoutesTab() {
               }}
             />
           }
-          ListHeaderComponent={dataStale ? <OfflineBanner /> : undefined}
+          ListHeaderComponent={
+            <View style={{ marginHorizontal: -16, marginBottom: 14 }}>
+              {header}
+              <View style={{ paddingHorizontal: 16 }}>{dataStale ? <OfflineBanner /> : undefined}</View>
+            </View>
+          }
           ListEmptyComponent={<EmptyState mood="question" title={t('noResults')} />}
           renderItem={({ item, index }) => {
             const first = item.stop_ids[0];

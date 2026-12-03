@@ -4,8 +4,7 @@ import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-nativ
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { palette, radius } from '@/lib/theme';
-import { useApp } from '@/state/app-state';
+import { radius } from '@/lib/theme';
 
 import { haptic, Txt, type IconName } from './ui';
 
@@ -20,6 +19,10 @@ const TABS: Record<string, { icon: IconName; iconActive: IconName; label: string
 
 export const TAB_BAR_SPACE = 96;
 
+// The tab bar always uses its light look (white bar, violet active tab), in both themes.
+const ACTIVE = '#6C4CF1';
+const INACTIVE = '#9A95B5';
+
 interface TabBarProps {
   state: { index: number; routes: { key: string; name: string }[] };
   /** Expo Router's JS tabs pass `emitter` + `navigateToTab` (there is no `navigation` prop). */
@@ -30,7 +33,6 @@ interface TabBarProps {
 }
 
 export function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
-  const { theme } = useApp();
   const insets = useSafeAreaInsets();
   const [w, setW] = useState(0);
   const count = state.routes.length;
@@ -41,7 +43,7 @@ export function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
     x.set(withSpring(state.index * tabW, { damping: 18, stiffness: 180 }));
   }, [state.index, tabW, x]);
 
-  const indicator = useAnimatedStyle(() => ({ transform: [{ translateX: x.get() }] }));
+  const indicator = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
 
   return (
     <View style={[styles.wrap, { bottom: Math.max(insets.bottom, 10) }]} pointerEvents="box-none">
@@ -50,15 +52,14 @@ export function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
         style={[
           styles.bar,
           {
-            backgroundColor: theme.dark ? '#1A1438' : palette.navy,
-            borderColor: theme.dark ? theme.border : palette.navy,
-            shadowColor: theme.shadow,
+            backgroundColor: 'rgba(255,255,255,0.97)',
+            borderColor: '#E6E1FA',
+            shadowColor: '#4B2FD6',
           },
         ]}>
         {w > 0 ? (
           <Animated.View style={[styles.indicatorWrap, { width: tabW }, indicator]}>
-            <View style={[styles.indicator, { backgroundColor: 'rgba(198,244,50,0.16)' }]} />
-            <View style={styles.notch} />
+            <View style={[styles.indicator, { backgroundColor: ACTIVE + '1C' }]} />
           </Animated.View>
         ) : null}
         {state.routes.map((route, i) => {
@@ -82,13 +83,13 @@ export function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
               <Ionicons
                 name={focused ? cfg.iconActive : cfg.icon}
                 size={22}
-                color={focused ? palette.lime : 'rgba(255,255,255,0.68)'}
+                color={focused ? ACTIVE : INACTIVE}
               />
               <Txt
                 variant="caption"
                 numberOfLines={1}
-                style={{ fontSize: 11.5, lineHeight: 16, fontWeight: focused ? '800' : '600', marginTop: 2 }}
-                color={focused ? palette.lime : 'rgba(255,255,255,0.68)'}>
+                style={{ fontSize: 10.5, fontWeight: focused ? '800' : '600', marginTop: 2 }}
+                color={focused ? ACTIVE : INACTIVE}>
                 {cfg.label}
               </Txt>
             </Pressable>
@@ -103,7 +104,7 @@ const styles = StyleSheet.create({
   wrap: { position: 'absolute', left: 14, right: 14 },
   bar: {
     flexDirection: 'row',
-    height: 66,
+    height: 64,
     borderRadius: radius.xl,
     borderWidth: StyleSheet.hairlineWidth,
     shadowOpacity: 0.18,
@@ -114,6 +115,5 @@ const styles = StyleSheet.create({
   },
   indicatorWrap: { position: 'absolute', top: 0, bottom: 0, left: 0, padding: 7 },
   indicator: { flex: 1, borderRadius: radius.lg },
-  notch: { position: 'absolute', top: 0, alignSelf: 'center', width: 24, height: 4, borderBottomLeftRadius: 4, borderBottomRightRadius: 4, backgroundColor: palette.lime },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center' },
 });

@@ -48,11 +48,18 @@ export default function BusesScreen() {
     return scored.slice(0, 150).map((x) => x.b);
   }, [data, q]);
 
-  return (
-    <View style={{ flex: 1, backgroundColor: theme.bg }}>
+  // The header scrolls away with the list (it is the list's header) instead of staying pinned.
+  const header = (
+    <>
       <BrandHeader title={t('busesTitle')} subtitle={data ? `${n(data.length)} ${t('trips')}` : undefined} contentStyle={{ paddingHorizontal: 16 }}>
         <SearchBox value={q} onChangeText={setQ} placeholder={t('searchByBusHint')} autoFocus />
       </BrandHeader>
+    </>
+  );
+
+  return (
+    <View style={{ flex: 1, backgroundColor: theme.bg }}>
+      {!error && !!data ? null : header}
       {error ? (
         <ErrorState onRetry={reload} />
       ) : !data ? (
@@ -62,16 +69,19 @@ export default function BusesScreen() {
           data={list}
           keyExtractor={(b) => b.trip_id}
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 24 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 24 }}
           ListHeaderComponent={
-            loading && partial ? (
+            <View style={{ marginHorizontal: -16, marginBottom: 14 }}>
+              {header}
+              <View style={{ paddingHorizontal: 16 }}>{loading && partial ? (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 10 }}>
                 <ActivityIndicator color={theme.primary} size="small" />
                 <Txt variant="caption" dim>
                   {t('loadingBuses')} {n(Math.round((partial.done / Math.max(1, partial.total)) * 100))}%
                 </Txt>
               </View>
-            ) : undefined
+            ) : undefined}</View>
+            </View>
           }
           ListEmptyComponent={
             q.trim() ? (
