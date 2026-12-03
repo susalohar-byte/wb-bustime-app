@@ -43,7 +43,7 @@ publicApi.get('/config', (c) =>
 publicApi.get('/stops', (c) =>
   cached(c, 86400, 120, async () => {
     const { results } = await c.env.DB.prepare(
-      'SELECT id, name, name_bn, district, is_popular, lat, lng FROM stops ORDER BY name',
+      'SELECT id, name, name_bn, district, pincode, is_popular, lat, lng FROM stops ORDER BY name',
     ).all();
     return outAll(results);
   }),

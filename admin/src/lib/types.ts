@@ -18,6 +18,8 @@ export interface Stop {
   name: string;
   name_bn: string | null;
   district: string | null;
+  /** 6-digit PIN code; tells apart places that share a name */
+  pincode?: string | null;
   lat: number | null;
   lng: number | null;
   is_popular: boolean;
@@ -128,6 +130,7 @@ export interface ImportRow {
   stop_name: string;
   stop_name_bn: string | null;
   district: string | null;
+  pincode?: string | null;
   time_min: number | null;
 }
 

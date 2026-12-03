@@ -1,12 +1,12 @@
-trip_key,route_name,bus_name,bus_type,operator,direction,days,stop_name,stop_name_bn,district,time
-EXAMPLE-1,Kharagpur – Manbazar,Maa Tara,express,Private,up,all,Kharagpur,,,06:00
-EXAMPLE-1,Kharagpur – Manbazar,Maa Tara,express,Private,up,all,Medinipur,,,06:35
-EXAMPLE-1,Kharagpur – Manbazar,Maa Tara,express,Private,up,all,Jhargram,,,07:50
-EXAMPLE-1,Kharagpur – Manbazar,Maa Tara,express,Private,up,all,Bandwan,,,
-EXAMPLE-1,Kharagpur – Manbazar,Maa Tara,express,Private,up,all,Manbazar,,,11:15
-EXAMPLE-2,Kharagpur – Manbazar,Maa Tara,express,Private,down,all,Manbazar,,,13:00
-EXAMPLE-2,Kharagpur – Manbazar,Maa Tara,express,Private,down,all,Jhargram,,,16:20
-EXAMPLE-2,Kharagpur – Manbazar,Maa Tara,express,Private,down,all,Kharagpur,,,18:10
-EXAMPLE-3,Bankura – Purulia,Joy Baba Loknath,ordinary,Private,up,123456,Bankura,,,07:15
-EXAMPLE-3,Bankura – Purulia,Joy Baba Loknath,ordinary,Private,up,123456,Chhatna,,,07:45
-EXAMPLE-3,Bankura – Purulia,Joy Baba Loknath,ordinary,Private,up,123456,Purulia,,,09:40
+trip_key,route_name,bus_name,bus_type,operator,direction,days,stop_name,stop_name_bn,district,pincode,time
+EXAMPLE-1,Kharagpur – Manbazar,Maa Tara,express,Private,up,all,Kharagpur,,,,06:00
+EXAMPLE-1,Kharagpur – Manbazar,Maa Tara,express,Private,up,all,Medinipur,,,,06:35
+EXAMPLE-1,Kharagpur – Manbazar,Maa Tara,express,Private,up,all,Jhargram,,,,07:50
+EXAMPLE-1,Kharagpur – Manbazar,Maa Tara,express,Private,up,all,Bandwan,,,,
+EXAMPLE-1,Kharagpur – Manbazar,Maa Tara,express,Private,up,all,Manbazar,,,,11:15
+EXAMPLE-2,Kharagpur – Manbazar,Maa Tara,express,Private,down,all,Manbazar,,,,13:00
+EXAMPLE-2,Kharagpur – Manbazar,Maa Tara,express,Private,down,all,Jhargram,,,,16:20
+EXAMPLE-2,Kharagpur – Manbazar,Maa Tara,express,Private,down,all,Kharagpur,,,,18:10
+EXAMPLE-3,Bankura – Purulia,Joy Baba Loknath,ordinary,Private,up,123456,Bankura,,,,07:15
+EXAMPLE-3,Bankura – Purulia,Joy Baba Loknath,ordinary,Private,up,123456,Chhatna,,,,07:45
+EXAMPLE-3,Bankura – Purulia,Joy Baba Loknath,ordinary,Private,up,123456,Purulia,,,,09:40

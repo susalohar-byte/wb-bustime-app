@@ -131,6 +131,7 @@ export function QuickAdd() {
       stop_name: l.stop.name,
       stop_name_bn: l.stop.name_bn,
       district: l.stop.district,
+      pincode: l.stop.pincode ?? null,
       time_min: times[i] ?? null,
     }));
 
@@ -260,7 +261,7 @@ export function QuickAdd() {
                     <span className="st-dot" />
                     <div className="st-name">
                       {l.stop.name}
-                      <small>{[l.stop.name_bn, l.stop.district].filter(Boolean).join(' • ')}</small>
+                      <small>{[l.stop.name_bn, l.stop.district, l.stop.pincode].filter(Boolean).join(' • ')}</small>
                     </div>
                     <span />
                     <button className="icon-btn danger" title="Remove" onClick={() => setLines((ls) => ls.filter((_, j) => j !== i))}>
@@ -404,7 +405,7 @@ export function QuickAdd() {
                   <span className="st-dot" />
                   <div className="st-name">
                     {l.stop.name}
-                    <small>{l.skip ? 'does not stop here' : m !== null ? formatTime12(m) : [l.stop.name_bn, l.stop.district].filter(Boolean).join(' • ')}</small>
+                    <small>{l.skip ? 'does not stop here' : m !== null ? formatTime12(m) : [l.stop.name_bn, l.stop.district, l.stop.pincode].filter(Boolean).join(' • ')}</small>
                   </div>
                   <input
                     className={l.time.trim() && m === null ? 'invalid' : ''}

@@ -1,8 +1,8 @@
-import { useState, type FormEvent } from 'react';
-import { api } from '../lib/api';
+import { useEffect, useState, type FormEvent } from 'react';
+import { api, qs } from '../lib/api';
 import { WB_DISTRICTS } from '../lib/districts';
 import { errorMessage, isConflict } from '../lib/errors';
-import { nn, numOrNull } from '../lib/util';
+import { nn, numOrNull, useDebounced } from '../lib/util';
 import type { Stop } from '../lib/types';
 import { Modal } from './Modal';
 import { Spinner } from './States';
@@ -21,6 +21,24 @@ export function StopFormModal({ stop, initialName, onClose, onSaved }: Props) {
   const [name, setName] = useState(stop?.name ?? initialName ?? '');
   const [nameBn, setNameBn] = useState(stop?.name_bn ?? '');
   const [district, setDistrict] = useState(stop?.district ?? '');
+  const [pincode, setPincode] = useState(stop?.pincode ?? '');
+  // other stops that already use this name (so the admin tells them apart with district / PIN code)
+  const [twins, setTwins] = useState<Stop[]>([]);
+  const debouncedName = useDebounced(name, 350);
+  useEffect(() => {
+    const term = debouncedName.trim().toLowerCase();
+    if (term.length < 2) return setTwins([]);
+    let cancelled = false;
+    api
+      .get<{ rows: Stop[] }>(`/api/admin/stops${qs({ q: term, page: 1, limit: 200 })}`)
+      .then((res) => {
+        if (!cancelled) setTwins(res.rows.filter((s) => s.name.trim().toLowerCase() === term && s.id !== stop?.id));
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [debouncedName, stop?.id]);
   const [lat, setLat] = useState(stop?.lat?.toString() ?? '');
   const [lng, setLng] = useState(stop?.lng?.toString() ?? '');
   const [popular, setPopular] = useState(stop?.is_popular ?? false);
@@ -31,6 +49,10 @@ export function StopFormModal({ stop, initialName, onClose, onSaved }: Props) {
     e.preventDefault();
     setError(null);
     if (!name.trim()) return setError('Name is required.');
+    const pin = pincode.trim();
+    if (pin && !/^\d{6}$/.test(pin)) return setError('PIN code must be 6 digits, e.g. 722101.');
+    if (twins.length > 0 && !district.trim() && !pin)
+      return setError(`Another stop is already called "${name.trim()}". Add the district or the PIN code so people can tell them apart.`);
     const latN = numOrNull(lat);
     const lngN = numOrNull(lng);
     if (lat.trim() && (latN === null || latN < -90 || latN > 90)) return setError('Latitude must be between -90 and 90.');
@@ -39,6 +61,7 @@ export function StopFormModal({ stop, initialName, onClose, onSaved }: Props) {
       name: name.trim(),
       name_bn: nn(nameBn),
       district: nn(district),
+      pincode: pin || null,
       lat: latN,
       lng: lngN,
       is_popular: popular,
@@ -53,7 +76,7 @@ export function StopFormModal({ stop, initialName, onClose, onSaved }: Props) {
       setSaving(false);
       setError(
         isConflict(err)
-          ? `A stop named "${payload.name}" already exists in ${payload.district ?? 'this (blank) district'}.`
+          ? `A stop named "${payload.name}" already exists in ${payload.district ?? 'this (blank) district'}${payload.pincode ? ` with PIN ${payload.pincode}` : ''}. If this is a different place, give it a different district or PIN code.`
           : errorMessage(err),
       );
       return;
@@ -88,15 +111,27 @@ export function StopFormModal({ stop, initialName, onClose, onSaved }: Props) {
           <span>Name (Bengali)</span>
           <input value={nameBn} onChange={(e) => setNameBn(e.target.value)} lang="bn" placeholder="বাংলা নাম" />
         </label>
-        <label className="field span-2">
-          <span>District</span>
+        {twins.length > 0 && (
+          <div className="alert alert-warn span-2" style={{ display: 'block' }}>
+            <strong>এই নামে আগে থেকেই স্টপ আছে:</strong>{' '}
+            {twins.map((s) => `${s.name} (${[s.district, s.pincode].filter(Boolean).join(', ') || 'no district'})`).join(' • ')}
+            <div className="small">আলাদা জায়গা হলে নিচে জেলা আর পিন কোড দিন, তাহলে অ্যাপে আলাদা করে দেখাবে। একই জায়গা হলে নতুন করে যোগ করার দরকার নেই।</div>
+          </div>
+        )}
+        <label className="field">
+          <span>District (জেলা)</span>
           <input list="wb-districts" value={district} onChange={(e) => setDistrict(e.target.value)} placeholder="Choose or type…" />
           <datalist id="wb-districts">
             {WB_DISTRICTS.map((d) => (
               <option key={d} value={d} />
             ))}
           </datalist>
-          <small className="hint">Pick one of the 23 West Bengal districts, or type any other place (e.g. a neighbouring state).</small>
+          <small className="hint">Pick a West Bengal district, or type another place.</small>
+        </label>
+        <label className="field">
+          <span>PIN code (পিন কোড)</span>
+          <input value={pincode} onChange={(e) => setPincode(e.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" placeholder="722101" />
+          <small className="hint">Needed when two places have the same name.</small>
         </label>
         <label className="field">
           <span>Latitude</span>

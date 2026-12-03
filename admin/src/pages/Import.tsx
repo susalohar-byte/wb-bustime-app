@@ -59,6 +59,7 @@ function buildRows(trips: ParsedTrip[], existing: Stop[]): ImportRow[] {
         stop_name: st.name,
         stop_name_bn: st.name_bn,
         district,
+        pincode: st.pincode,
         time_min: st.time,
       });
     }
@@ -152,7 +153,7 @@ export function ImportPage() {
           form one trip.
         </p>
         <ul className="muted small bullets">
-          <li>Stops are matched by name + district (case-insensitive); missing ones are created.</li>
+          <li>Stops are matched by name + district (and PIN code when you give one); missing ones are created. Two places with the same name need a district or <code>pincode</code>.</li>
           <li>Routes are matched by name; missing ones are created. If a route has no stops yet, its stop list and offsets are built from the first “up” trip in the file.</li>
           <li>Every row creates new trips — re-importing the same file will create duplicates.</li>
           <li>The import is all-or-nothing: it runs as one transaction, so if anything fails, nothing is changed and you can fix the file and retry.</li>

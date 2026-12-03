@@ -148,7 +148,10 @@ export function StopsPage() {
                       <strong>{s.name}</strong>
                     </td>
                     <td lang="bn">{s.name_bn ?? <span className="muted">—</span>}</td>
-                    <td>{s.district ?? <span className="muted">—</span>}</td>
+                    <td>
+                      {s.district ?? <span className="muted">—</span>}
+                      {s.pincode ? <span className="muted small"> • {s.pincode}</span> : null}
+                    </td>
                     <td className="mono small">
                       {s.lat !== null && s.lng !== null ? (
                         <a href={`https://www.google.com/maps?q=${s.lat},${s.lng}`} target="_blank" rel="noreferrer">

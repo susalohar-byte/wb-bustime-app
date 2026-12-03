@@ -36,6 +36,7 @@ Admin panel: `https://wb-bustime.defiant-saguaro-5cf.workers.dev/admin/`
 | `stop_name` | স্টপের ইংরেজি নাম, admin-এ যেমন আছে হুবহু (দরকারি) | `Jhargram` |
 | `stop_name_bn` | নতুন স্টপ হলে বাংলা নাম | `ঝাড়গ্রাম` |
 | `district` | নতুন স্টপ হলে জেলা | `Jhargram` |
+| `pincode` | নতুন স্টপ হলে ৬ সংখ্যার পিন কোড — একই নামের দুটো জায়গা আলাদা করতে | `722101` |
 | `time` | ২৪ ঘণ্টার সময় `HH:MM`; জানা না থাকলে ফাঁকা | `13:45` |
 
 ### সাবধান

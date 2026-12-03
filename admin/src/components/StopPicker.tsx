@@ -111,7 +111,7 @@ export function StopPicker({ onPick, excludeIds = [], placeholder = 'Search stop
                 <strong>{s.name}</strong>
                 {s.name_bn && <span className="muted"> · {s.name_bn}</span>}
               </span>
-              <span className="muted small">{s.district ?? ''}</span>
+              <span className="muted small">{[s.district, s.pincode].filter(Boolean).join(' • ')}</span>
             </button>
           ))}
           <button

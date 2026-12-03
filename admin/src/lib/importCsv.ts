@@ -13,6 +13,7 @@ export const CSV_COLUMNS = [
   'stop_name',
   'stop_name_bn',
   'district',
+  'pincode',
   'time',
 ] as const;
 const REQUIRED = ['trip_key', 'route_name', 'stop_name', 'time'] as const;
@@ -22,6 +23,7 @@ export interface ParsedStop {
   name: string;
   name_bn: string | null;
   district: string | null;
+  pincode: string | null;
   /** minutes, rolled over midnight within the trip */
   /** null = time not published for this stop */
   time: number | null;
@@ -153,7 +155,9 @@ export function parseImportCsv(text: string): ParseResult {
         trip.errors.push(`line ${line}: ${m}`);
         continue;
       }
-      trip.stops.push({ line, name: stopName, name_bn: orNull(get(r, 'stop_name_bn')), district, time: t });
+      const pinRaw = get(r, 'pincode').replace(/\s/g, '');
+      if (pinRaw && !/^\d{6}$/.test(pinRaw)) result.warnings.push({ line, message: `pincode “${pinRaw}” is not 6 digits — ignored` });
+      trip.stops.push({ line, name: stopName, name_bn: orNull(get(r, 'stop_name_bn')), district, pincode: /^\d{6}$/.test(pinRaw) ? pinRaw : null, time: t });
       rawTimes.get(key)!.push(t);
     }
   }

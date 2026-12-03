@@ -91,14 +91,14 @@ adminApi.post('/bump-version', async (c) => {
 });
 
 // ------------------------------------------------------------------ stops
-const STOP: Spec = { name: 'reqtext', name_bn: 'text', district: 'text', lat: 'num', lng: 'num', is_popular: 'bool' };
+const STOP: Spec = { name: 'reqtext', name_bn: 'text', district: 'text', pincode: 'text', lat: 'num', lng: 'num', is_popular: 'bool' };
 
 adminApi.get('/stops', async (c) => {
   const q = (c.req.query('q') ?? '').trim().toLowerCase();
   const limit = Math.min(Math.max(Number(c.req.query('limit') ?? 50) || 50, 1), 5000);
   const page = Math.max(Number(c.req.query('page') ?? 1) || 1, 1);
   const like = `%${q}%`;
-  const where = q ? 'WHERE lower(name) LIKE ?1 OR name_bn LIKE ?1 OR lower(coalesce(district, \'\')) LIKE ?1' : '';
+  const where = q ? 'WHERE lower(name) LIKE ?1 OR name_bn LIKE ?1 OR lower(coalesce(district, \'\')) LIKE ?1 OR coalesce(pincode, \'\') LIKE ?1' : '';
   const db = c.env.DB;
   const bind = (s: D1PreparedStatement) => (q ? s.bind(like) : s);
   const [rows, total] = await db.batch([
@@ -152,7 +152,7 @@ async function routeDetail(db: D1Database, id: string) {
     db
       .prepare(
         `SELECT rs.seq, rs.stop_id, rs.offset_min, rs.distance_km,
-                s.id, s.name, s.name_bn, s.district, s.lat, s.lng, s.is_popular
+                s.id, s.name, s.name_bn, s.district, s.pincode, s.lat, s.lng, s.is_popular
          FROM route_stops rs JOIN stops s ON s.id = rs.stop_id WHERE rs.route_id = ?1 ORDER BY rs.seq`,
       )
       .bind(id),
@@ -166,7 +166,7 @@ async function routeDetail(db: D1Database, id: string) {
       stop_id: x.stop_id,
       offset_min: x.offset_min,
       distance_km: x.distance_km,
-      stop: out({ id: x.id, name: x.name, name_bn: x.name_bn, district: x.district, lat: x.lat, lng: x.lng, is_popular: x.is_popular }),
+      stop: out({ id: x.id, name: x.name, name_bn: x.name_bn, district: x.district, pincode: x.pincode, lat: x.lat, lng: x.lng, is_popular: x.is_popular }),
     })),
   };
 }
@@ -252,7 +252,7 @@ async function tripDetail(db: D1Database, id: string) {
     db.prepare('SELECT t.*, r.name AS route_name FROM trips t JOIN routes r ON r.id = t.route_id WHERE t.id = ?1').bind(id),
     db
       .prepare(
-        `SELECT ts.seq, ts.stop_id, ts.arr_min, ts.dep_min, s.id, s.name, s.name_bn, s.district, s.lat, s.lng, s.is_popular
+        `SELECT ts.seq, ts.stop_id, ts.arr_min, ts.dep_min, s.id, s.name, s.name_bn, s.district, s.pincode, s.lat, s.lng, s.is_popular
          FROM trip_stops ts JOIN stops s ON s.id = ts.stop_id WHERE ts.trip_id = ?1 ORDER BY ts.seq`,
       )
       .bind(id),
@@ -266,7 +266,7 @@ async function tripDetail(db: D1Database, id: string) {
       stop_id: x.stop_id,
       arr_min: x.arr_min,
       dep_min: x.dep_min,
-      stop: out({ id: x.id, name: x.name, name_bn: x.name_bn, district: x.district, lat: x.lat, lng: x.lng, is_popular: x.is_popular }),
+      stop: out({ id: x.id, name: x.name, name_bn: x.name_bn, district: x.district, pincode: x.pincode, lat: x.lat, lng: x.lng, is_popular: x.is_popular }),
     })),
   };
 }
@@ -433,6 +433,7 @@ interface ImportRow {
   stop_name: string;
   stop_name_bn?: string | null;
   district?: string | null;
+  pincode?: string | null;
   /** minutes after midnight; null/omitted = time not known for this stop */
   time_min?: number | null;
   source?: string | null;
@@ -451,12 +452,18 @@ adminApi.post('/import', async (c) => {
   const db = c.env.DB;
   const lc = (s: string | null | undefined) => (s ?? '').trim().toLowerCase();
   const [stopsRes, routesRes, rsRes] = await db.batch([
-    db.prepare('SELECT id, name, district FROM stops'),
+    db.prepare('SELECT id, name, district, pincode FROM stops'),
     db.prepare('SELECT id, name FROM routes'),
     db.prepare('SELECT DISTINCT route_id FROM route_stops'),
   ]);
   const stopKey = (n: string, d: string | null | undefined) => `${lc(n)}|${lc(d)}`;
-  const stopIds = new Map((stopsRes.results as { id: string; name: string; district: string | null }[]).map((s) => [stopKey(s.name, s.district), s.id]));
+  const stopRows = stopsRes.results as { id: string; name: string; district: string | null; pincode: string | null }[];
+  // same name + district can exist twice with different PIN codes: the first one is the default match
+  const stopIds = new Map<string, string>();
+  for (const s of stopRows) if (!stopIds.has(stopKey(s.name, s.district))) stopIds.set(stopKey(s.name, s.district), s.id);
+  const pinKey = (n: string, d: string | null | undefined, p: string | null | undefined) => `${stopKey(n, d)}|${(p ?? '').trim()}`;
+  const pinOf = new Map(stopRows.map((s) => [s.id, s.pincode]));
+  const stopIdsByPin = new Map(stopRows.filter((s) => s.pincode).map((s) => [pinKey(s.name, s.district, s.pincode), s.id]));
   const routeIds = new Map((routesRes.results as { id: string; name: string }[]).map((r) => [lc(r.name), r.id]));
   const routesWithStops = new Set((rsRes.results as { route_id: string }[]).map((r) => r.route_id));
 
@@ -477,11 +484,21 @@ adminApi.post('/import', async (c) => {
 
   const ensureStop = (r: ImportRow) => {
     const key = stopKey(r.stop_name, r.district);
-    let id = stopIds.get(key);
+    const pin = r.pincode?.trim() || null;
+    const pk = pin ? pinKey(r.stop_name, r.district, pin) : null;
+    // a PIN code names one exact stop; without it (or when no stop has that PIN) match on name + district
+    let id = pk ? stopIdsByPin.get(pk) : undefined;
+    if (!id) {
+      const cand = stopIds.get(key);
+      const candPin = cand ? pinOf.get(cand) : null;
+      if (cand && !(pin && candPin && candPin !== pin)) id = cand;
+    }
     if (!id) {
       id = uuid();
-      stopIds.set(key, id);
-      stmts.push(insertStmt(db, 'stops', { id, name: r.stop_name.trim(), name_bn: r.stop_name_bn?.trim() || null, district: r.district?.trim() || null }));
+      if (!stopIds.has(key)) stopIds.set(key, id);
+      if (pk) stopIdsByPin.set(pk, id);
+      pinOf.set(id, pin);
+      stmts.push(insertStmt(db, 'stops', { id, name: r.stop_name.trim(), name_bn: r.stop_name_bn?.trim() || null, district: r.district?.trim() || null, pincode: pin }));
       summary.stops_created++;
     }
     return id;
