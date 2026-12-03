@@ -175,7 +175,7 @@ export default function SearchScreen() {
                         <IconTile icon="git-branch" />
                         <View style={{ flex: 1, gap: 2 }}>
                           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                            <Txt variant="heading" numberOfLines={1} style={{ flex: 1 }}>
+                            <Txt variant="heading" numberOfLines={3} style={{ flex: 1 }}>
                               {routeLabel(m.route)}
                             </Txt>
                             <Ionicons name="chevron-forward" size={18} color={theme.textFaint} />

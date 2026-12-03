@@ -43,7 +43,11 @@ export function Segmented<T extends string>({
           }}
           accessibilityRole="tab"
           accessibilityState={{ selected: o.value === value }}>
-          <Txt variant="label" numberOfLines={1} color={o.value === value ? theme.onActive : theme.textDim} style={{ paddingHorizontal: 6 }}>
+          <Txt
+            variant="label"
+            numberOfLines={2}
+            color={o.value === value ? theme.onActive : theme.textDim}
+            style={[{ paddingHorizontal: 6, textAlign: 'center' }, o.label.length > 12 ? { fontSize: 12, lineHeight: 16 } : null]}>
             {o.label}
           </Txt>
         </Pressable>

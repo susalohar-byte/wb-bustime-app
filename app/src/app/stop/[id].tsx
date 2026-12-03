@@ -173,7 +173,7 @@ export default function StopScreen() {
                 {routesHere.map((r) => (
                   <ListCard key={r.id} onPress={() => router.push({ pathname: '/route/[id]', params: { id: r.id } })}>
                     <View style={{ flex: 1, gap: 2 }}>
-                      <Txt variant="heading" numberOfLines={1}>
+                      <Txt variant="heading" numberOfLines={3}>
                         {routeLabel(r)}
                       </Txt>
                       <Txt variant="caption" dim numberOfLines={2} style={{ lineHeight: 19 }}>

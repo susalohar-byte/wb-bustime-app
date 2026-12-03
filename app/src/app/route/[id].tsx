@@ -74,7 +74,7 @@ export default function RouteScreen() {
             ) : undefined
           }>
           <Animated.View entering={FadeInDown.springify()}>
-            <Txt variant="display" color="#fff" numberOfLines={2} style={{ fontSize: 28, lineHeight: 40 }}>
+            <Txt variant="display" color="#fff" style={name.length > 26 ? { fontSize: 21, lineHeight: 31 } : { fontSize: 28, lineHeight: 40 }}>
               {name}
             </Txt>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>

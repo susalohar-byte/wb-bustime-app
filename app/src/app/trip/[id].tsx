@@ -118,7 +118,7 @@ export default function TripScreen() {
           <Animated.View entering={FadeInDown.springify()}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
               <BusTypeBadge type={trip.bus_type} onDark />
-              <Txt variant="caption" color="rgba(255,255,255,0.9)" numberOfLines={1} style={{ flexShrink: 1 }}>
+              <Txt variant="caption" color="rgba(255,255,255,0.9)" numberOfLines={3} style={{ flexShrink: 1 }}>
                 {daysLabel}
               </Txt>
             </View>

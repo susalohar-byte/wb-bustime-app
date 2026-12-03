@@ -86,7 +86,7 @@ export default function RoutesTab() {
                 <ListCard onPress={() => router.push({ pathname: '/route/[id]', params: { id: item.id } })}>
                   <IconTile icon={item.is_featured ? 'flame' : 'bus'} tone={item.is_featured ? 'pink' : 'lime'} />
                   <View style={{ flex: 1, gap: 1 }}>
-                    <Txt variant="heading" numberOfLines={1}>
+                    <Txt variant="heading" numberOfLines={3}>
                       {routeLabel(item)}
                     </Txt>
                     <Txt variant="label" dim numberOfLines={1}>
