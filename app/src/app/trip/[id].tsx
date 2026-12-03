@@ -16,12 +16,14 @@ import { useNow } from '@/hooks/use-now';
 import { fetchTrip } from '@/lib/api';
 import { WEEKDAYS } from '@/lib/i18n';
 import { palette, radius } from '@/lib/theme';
+import { distanceKm, stopCoord } from '@/lib/geo';
+import { estimateTimes, fillPath } from '@/lib/path';
 import { fmtDuration, fmtTime, runsOn, todayWeekday } from '@/lib/time';
 import { useApp } from '@/state/app-state';
 
 export default function TripScreen() {
   const { id, from, to } = useLocalSearchParams<{ id: string; from?: string; to?: string }>();
-  const { theme, t, n, time, stopName, settings, config, toggleSavedTrip, isTripSaved, routeLabel } = useApp();
+  const { theme, t, n, time, stopName, settings, config, toggleSavedTrip, isTripSaved, routeLabel, routes, stopMap } = useApp();
   const insets = useSafeAreaInsets();
   const now = useNow();
   const { data: trip, error, loading, stale, refreshing, refresh, reload } = useFetch(id ?? null, () => fetchTrip(id));
@@ -50,6 +52,10 @@ export default function TripScreen() {
   }
 
   const stops = trip.stops;
+  // the full path for display: listed stops plus the places in between
+  const pathStops = estimateTimes(fillPath(stops, routes, stopMap), stopCoord, distanceKm);
+  const hasInferred = pathStops.length > stops.length;
+  const hasEstimates = pathStops.some((s) => s.est_min != null);
   const fromStop = stops.find((s) => s.stop.id === from);
   const toStop = stops.find((s) => s.stop.id === to);
   const a = fromStop ?? stops[0];
@@ -195,14 +201,24 @@ export default function TripScreen() {
           <SectionTitle icon="pulse" color={palette.pink} title={t('timeline')} />
           <Card style={{ paddingHorizontal: 6 }}>
             <TripTimeline
-              stops={stops}
+              stops={pathStops}
               progress={progress}
-              live={today && progress.state !== 'unknown'}
+              live={today && progress.state !== 'unknown' && !hasInferred}
               fromId={fromStop?.stop.id}
               toId={toStop?.stop.id}
               onStopPress={(sid) => router.push({ pathname: '/stop/[id]', params: { id: sid } })}
             />
           </Card>
+          {hasEstimates ? (
+            <Txt variant="caption" dim style={{ marginTop: 8, lineHeight: 18 }}>
+              ≈ {t('estimatedTimesNote')}
+            </Txt>
+          ) : null}
+          {hasInferred ? (
+            <Txt variant="caption" dim style={{ marginTop: 6, lineHeight: 18 }}>
+              〰 {t('inferredStopsNote')}
+            </Txt>
+          ) : null}
 
           <AdBanner placement="trip" />
 

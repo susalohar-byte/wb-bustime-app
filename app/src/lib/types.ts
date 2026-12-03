@@ -70,6 +70,10 @@ export interface TripStop {
   stop: Stop;
   arr_min: number | null;
   dep_min: number | null;
+  /** added by the app from a road route: the bus passes here, but the timetable does not list it */
+  inferred?: boolean;
+  /** estimated by the app from road distance when the timetable gives no time for this stop */
+  est_min?: number | null;
 }
 
 export interface TripDetail {

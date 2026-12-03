@@ -115,7 +115,7 @@ export function TripTimeline({
               accessibilityRole={onStopPress ? 'button' : undefined}>
               <View style={{ width: LINE_X - 16, alignItems: 'flex-end' }}>
                 <Txt variant="mono" style={{ fontSize: 14 }} color={isFromTo ? theme.primary : passed ? theme.textFaint : theme.text}>
-                  {time(tm)}
+                  {tm == null && s.est_min != null ? `≈ ${time(s.est_min)}` : time(tm)}
                 </Txt>
               </View>
               <View style={{ width: 32, alignItems: 'center' }}>
@@ -142,9 +142,9 @@ export function TripTimeline({
                   color={passed && !isFromTo ? theme.textDim : undefined}>
                   {stopName(s.stop)}
                 </Txt>
-                {s.stop.district ? (
+                {s.stop.district || s.inferred ? (
                   <Txt variant="caption" dim numberOfLines={1}>
-                    {districtName(s.stop.district)}
+                    {[districtName(s.stop.district), s.inferred ? t('onTheRoad') : null].filter(Boolean).join(' • ')}
                   </Txt>
                 ) : null}
               </View>
