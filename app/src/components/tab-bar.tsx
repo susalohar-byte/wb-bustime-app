@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { LinearGradient } from 'expo-linear-gradient';
 import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
@@ -19,9 +20,10 @@ const TABS: Record<string, { icon: IconName; iconActive: IconName; label: string
 
 export const TAB_BAR_SPACE = 96;
 
-// The tab bar always uses its light look (white bar, violet active tab), in both themes.
-const ACTIVE = '#6C4CF1';
-const INACTIVE = '#9A95B5';
+// Light bar in both themes; the active tab wears the logo's violet → pink gradient with a lime dot.
+const ACTIVE = '#FFFFFF';
+const INACTIVE = '#8C82C4';
+const BRAND = ['#6C4CF1', '#B44BD0', '#FF4D8D'] as const;
 
 interface TabBarProps {
   state: { index: number; routes: { key: string; name: string }[] };
@@ -59,7 +61,8 @@ export function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
         ]}>
         {w > 0 ? (
           <Animated.View style={[styles.indicatorWrap, { width: tabW }, indicator]}>
-            <View style={[styles.indicator, { backgroundColor: ACTIVE + '1C' }]} />
+            <LinearGradient colors={BRAND} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.indicator} />
+            <View style={styles.dot} />
           </Animated.View>
         ) : null}
         {state.routes.map((route, i) => {
@@ -115,5 +118,6 @@ const styles = StyleSheet.create({
   },
   indicatorWrap: { position: 'absolute', top: 0, bottom: 0, left: 0, padding: 7 },
   indicator: { flex: 1, borderRadius: radius.lg },
+  dot: { position: 'absolute', top: 11, right: 13, width: 6, height: 6, borderRadius: 3, backgroundColor: '#C6F432' },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center' },
 });
