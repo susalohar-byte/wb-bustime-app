@@ -2,7 +2,7 @@
   "expo": {
     "name": "Bus Asche",
     "slug": "wb-bustime",
-    "version": "1.4.3",
+    "version": "1.4.4",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "wbbustime",
@@ -18,7 +18,7 @@
     },
     "android": {
       "package": "in.wbbustime.app",
-      "versionCode": 12,
+      "versionCode": 13,
       "adaptiveIcon": {
         "backgroundColor": "#6C4CF1",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
