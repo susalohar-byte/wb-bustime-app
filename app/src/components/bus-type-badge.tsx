@@ -2,7 +2,7 @@ import React from 'react';
 import { Text, View } from 'react-native';
 
 import { BUS_TYPE_LABEL } from '@/lib/i18n';
-import { busTypeColor, radius } from '@/lib/theme';
+import { busTypeColor, palette, radius } from '@/lib/theme';
 import { useApp } from '@/state/app-state';
 
 import { Chip } from './ui';
@@ -14,8 +14,9 @@ export function BusTypeBadge({ type, onDark }: { type: string; onDark?: boolean 
   const color = busTypeColor[type] ?? '#888';
   if (onDark) {
     return (
-      <View style={{ backgroundColor: '#fff', borderRadius: radius.pill, paddingHorizontal: 9, paddingVertical: 3 }}>
-        <Text style={{ color, fontWeight: '800', fontSize: 11 }}>{label}</Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: '#fff', borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 2 }}>
+        <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: color }} />
+        <Text style={{ color: palette.navy, fontWeight: '800', fontSize: 12, lineHeight: 19 }}>{label}</Text>
       </View>
     );
   }

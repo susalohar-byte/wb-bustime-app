@@ -19,7 +19,7 @@ export function SearchBox({
   const { theme } = useApp();
   return (
     <View style={[styles.box, { backgroundColor: theme.card, borderColor: theme.border }]}>
-      <Ionicons name="search" size={18} color={theme.textFaint} />
+      <Ionicons name="search" size={19} color={theme.primary} />
       <TextInput
         value={value}
         onChangeText={onChangeText}
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     borderWidth: StyleSheet.hairlineWidth,
     paddingHorizontal: 14,
-    height: 50,
+    height: 52,
   },
   input: { flex: 1, fontSize: 16, fontWeight: '600', height: '100%' },
 });

@@ -24,14 +24,14 @@ export function Segmented<T extends string>({
   useEffect(() => {
     x.set(withSpring(idx * segW, { damping: 18, stiffness: 200 }));
   }, [idx, segW, x]);
-  const style = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
+  const style = useAnimatedStyle(() => ({ transform: [{ translateX: x.get() }] }));
 
   return (
     <View
       onLayout={(e: LayoutChangeEvent) => setW(e.nativeEvent.layout.width)}
       style={[styles.wrap, { backgroundColor: theme.cardAlt }]}>
       {w > 0 ? (
-        <Animated.View style={[styles.thumb, { width: segW, backgroundColor: theme.card, shadowColor: theme.shadow }, style]} />
+        <Animated.View style={[styles.thumb, { width: segW, backgroundColor: theme.active, shadowColor: theme.shadow }, style]} />
       ) : null}
       {options.map((o) => (
         <Pressable
@@ -43,7 +43,7 @@ export function Segmented<T extends string>({
           }}
           accessibilityRole="tab"
           accessibilityState={{ selected: o.value === value }}>
-          <Txt variant="label" color={o.value === value ? theme.primary : theme.textDim}>
+          <Txt variant="label" numberOfLines={1} color={o.value === value ? theme.onActive : theme.textDim} style={{ paddingHorizontal: 6 }}>
             {o.label}
           </Txt>
         </Pressable>
@@ -53,7 +53,7 @@ export function Segmented<T extends string>({
 }
 
 const styles = StyleSheet.create({
-  wrap: { flexDirection: 'row', borderRadius: radius.md, padding: 4, height: 46 },
+  wrap: { flexDirection: 'row', borderRadius: radius.md, padding: 4, height: 48 },
   thumb: {
     position: 'absolute',
     top: 4,

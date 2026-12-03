@@ -6,10 +6,10 @@ import { Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { radius } from '@/lib/theme';
 import { useApp } from '@/state/app-state';
 
-import { PrimaryButton, Txt } from './ui';
+import { BusMascot, Wordmark } from './brand';
+import { PrimaryButton, surface, Txt } from './ui';
 
 export function currentVersionCode(): number {
   const raw = Application.nativeBuildVersion;
@@ -40,8 +40,9 @@ export function UpdateGate() {
   return (
     <FullScreen>
       <View style={styles.center}>
-        <Animated.View entering={FadeInDown.springify()} style={styles.iconBubble}>
-          <Ionicons name="rocket" size={46} color="#fff" />
+        <Wordmark size={22} />
+        <Animated.View entering={FadeInDown.springify()} style={{ marginTop: 28 }}>
+          <BusMascot onGradient mood="driving" icon="arrow-up" size={96} />
         </Animated.View>
         <Txt variant="title" color="#fff" style={{ textAlign: 'center', marginTop: 20 }}>
           {t('updateTitle')}
@@ -53,7 +54,7 @@ export function UpdateGate() {
           label={t('updateNow')}
           icon="download-outline"
           onPress={() => openStore(config.update_url)}
-          style={{ marginTop: 28, alignSelf: 'stretch', backgroundColor: '#15122B' }}
+          style={{ marginTop: 28, alignSelf: 'stretch', backgroundColor: '#1D1640' }}
         />
       </View>
     </FullScreen>
@@ -65,8 +66,9 @@ export function MaintenanceGate() {
   return (
     <FullScreen>
       <View style={styles.center}>
-        <Animated.View entering={FadeInDown.springify()} style={styles.iconBubble}>
-          <Ionicons name="construct" size={44} color="#fff" />
+        <Wordmark size={22} />
+        <Animated.View entering={FadeInDown.springify()} style={{ marginTop: 28 }}>
+          <BusMascot onGradient mood="sleepy" icon="construct" size={96} />
         </Animated.View>
         <Txt variant="title" color="#fff" style={{ textAlign: 'center', marginTop: 20 }}>
           {t('maintenance')}
@@ -80,7 +82,7 @@ export function MaintenanceGate() {
           label={t('retry')}
           icon="refresh"
           onPress={() => void reload()}
-          style={{ marginTop: 28, alignSelf: 'stretch', backgroundColor: '#15122B' }}
+          style={{ marginTop: 28, alignSelf: 'stretch', backgroundColor: '#1D1640' }}
         />
       </View>
     </FullScreen>
@@ -92,7 +94,7 @@ export function SoftUpdateBanner() {
   const [hidden, setHidden] = useState(false);
   if (hidden) return null;
   return (
-    <Animated.View entering={FadeInUp} style={[styles.soft, { backgroundColor: theme.card, borderColor: theme.border }]}>
+    <Animated.View entering={FadeInUp} style={[surface(theme, 1), styles.soft]}>
       <Ionicons name="sparkles" size={18} color={theme.primary} />
       <Txt variant="label" style={{ flex: 1 }}>
         {t('updateAvailable')}
@@ -111,21 +113,11 @@ export function SoftUpdateBanner() {
 
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 28 },
-  iconBubble: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   soft: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
     padding: 12,
-    borderRadius: radius.md,
-    borderWidth: StyleSheet.hairlineWidth,
     marginBottom: 12,
   },
 });

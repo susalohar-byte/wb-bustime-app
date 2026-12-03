@@ -3,7 +3,7 @@ import React, { useMemo, useState } from 'react';
 import { FlatList, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { ScreenHeader } from '@/components/screen-header';
+import { BrandHeader } from '@/components/screen-header';
 import { SearchBox } from '@/components/search-box';
 import { StopRow } from '@/components/stop-row';
 import { EmptyState, haptic, Skeleton } from '@/components/ui';
@@ -29,10 +29,9 @@ export default function PickStop() {
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
-      <ScreenHeader title={field === 'to' ? t('to') : t('from')} />
-      <View style={{ paddingHorizontal: 16, paddingBottom: 8 }}>
+      <BrandHeader title={field === 'to' ? t('to') : t('from')} subtitle={t('selectStop')} contentStyle={{ paddingHorizontal: 16 }}>
         <SearchBox value={q} onChangeText={setQ} placeholder={t('searchStops')} autoFocus />
-      </View>
+      </BrandHeader>
       {loadingData && stops.length === 0 ? (
         <View style={{ padding: 16, gap: 10 }}>
           {[0, 1, 2, 3].map((i) => (
@@ -44,10 +43,10 @@ export default function PickStop() {
           data={list}
           keyExtractor={(s) => s.id}
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 24 }}
+          contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 24 }}
           initialNumToRender={20}
           renderItem={({ item }) => <StopRow stop={item} onPress={() => choose(item.id)} />}
-          ListEmptyComponent={<EmptyState icon="search" title={t('noResults')} />}
+          ListEmptyComponent={<EmptyState mood="question" title={t('noResults')} />}
         />
       )}
     </View>

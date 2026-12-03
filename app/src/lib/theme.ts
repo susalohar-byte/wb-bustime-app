@@ -31,6 +31,19 @@ export interface Theme {
   heroGradient: [string, string, string];
   cardGradient: [string, string];
   shadow: string;
+  /** soft primary wash for icon tiles, selected rows, time boxes */
+  tint: string;
+  /** brand highlight (logo lime) and the ink that sits on it — never use `highlight` as a text colour on light surfaces */
+  highlight: string;
+  onHighlight: string;
+  /** fill + foreground for "selected" controls (chips, segmented thumb): navy/lime in light, lime/navy in dark */
+  active: string;
+  onActive: string;
+  /** readable version of the lime accent for text/icons on this theme's surfaces */
+  highlightText: string;
+  /** status colours dark enough to be used as text on this theme's surfaces */
+  successText: string;
+  warningText: string;
 }
 
 export const lightTheme: Theme = {
@@ -52,6 +65,14 @@ export const lightTheme: Theme = {
   heroGradient: ['#6C4CF1', '#9B4DF3', '#FF4D8D'],
   cardGradient: ['#FFFFFF', '#F7F4FF'],
   shadow: '#4B2FD6',
+  tint: '#EFEBFF',
+  highlight: palette.lime,
+  onHighlight: palette.navy,
+  active: palette.navy,
+  onActive: palette.lime,
+  highlightText: palette.violet,
+  successText: '#0B7A58',
+  warningText: '#8A5A00',
 };
 
 export const darkTheme: Theme = {
@@ -73,6 +94,14 @@ export const darkTheme: Theme = {
   heroGradient: ['#3B22B8', '#6C2FD1', '#C2307A'],
   cardGradient: ['#1B1633', '#16122B'],
   shadow: '#000000',
+  tint: '#2A2158',
+  highlight: palette.lime,
+  onHighlight: palette.navy,
+  active: palette.lime,
+  onActive: palette.navy,
+  highlightText: palette.lime,
+  successText: palette.mint,
+  warningText: palette.amber,
 };
 
 export const busTypeColor: Record<string, string> = {
@@ -86,3 +115,38 @@ export const busTypeColor: Record<string, string> = {
 };
 
 export const radius = { sm: 10, md: 16, lg: 22, xl: 28, pill: 999 };
+
+/** 4-pt spacing scale. `screen` is the horizontal page gutter used by every screen. */
+export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, screen: 16 };
+
+/** Bottom corner radius shared by every gradient header. */
+export const HEADER_RADIUS = radius.xl;
+
+/**
+ * Type scale. Line heights are generous on purpose: Bengali glyphs carry matras above and
+ * below the line and get clipped with the tight defaults.
+ */
+export const type = {
+  display: { fontSize: 30, lineHeight: 42 },
+  title: { fontSize: 22, lineHeight: 32 },
+  heading: { fontSize: 17, lineHeight: 26 },
+  body: { fontSize: 15, lineHeight: 23 },
+  label: { fontSize: 14, lineHeight: 21 },
+  caption: { fontSize: 13, lineHeight: 20 },
+  mono: { fontSize: 15, lineHeight: 22 },
+} as const;
+
+/** Line height for an ad-hoc font size, matching the scale above. */
+export const lineHeightFor = (fontSize: number) => Math.round(fontSize * 1.45);
+
+/** One shadow recipe for the whole app. level 1 = list rows, 2 = cards, 3 = floating (search card, tab bar). */
+export function elevation(theme: Theme, level: 1 | 2 | 3 = 2) {
+  const spec = { 1: [0.06, 10, 4, 1], 2: [0.09, 18, 8, 3], 3: [0.16, 24, 12, 8] }[level];
+  return {
+    shadowColor: theme.shadow,
+    shadowOpacity: theme.dark ? spec[0] * 3 : spec[0],
+    shadowRadius: spec[1],
+    shadowOffset: { width: 0, height: spec[2] },
+    elevation: spec[3],
+  };
+}

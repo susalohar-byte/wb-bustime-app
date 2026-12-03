@@ -81,9 +81,9 @@ export function TripTimeline({
     pulse.set(withRepeat(withTiming(1.9, { duration: 1100, easing: Easing.out(Easing.quad) }), -1, false));
   }, [pulse]);
 
-  const busStyle = useAnimatedStyle(() => ({ transform: [{ translateY: y.value }] }));
-  const fillStyle = useAnimatedStyle(() => ({ height: fill.value }));
-  const ringStyle = useAnimatedStyle(() => ({ transform: [{ scale: pulse.value }], opacity: 2 - pulse.value }));
+  const busStyle = useAnimatedStyle(() => ({ transform: [{ translateY: y.get() }] }));
+  const fillStyle = useAnimatedStyle(() => ({ height: fill.get() }));
+  const ringStyle = useAnimatedStyle(() => ({ transform: [{ scale: pulse.get() }], opacity: 2 - pulse.get() }));
 
   const fromIdx = fromId ? stops.findIndex((s) => s.stop.id === fromId) : -1;
   const toIdx = toId ? stops.findIndex((s) => s.stop.id === toId) : -1;
@@ -134,7 +134,7 @@ export function TripTimeline({
               <View
                 style={[
                   styles.label,
-                  inJourney && { backgroundColor: theme.primary + (theme.dark ? '22' : '12') },
+                  inJourney && { backgroundColor: theme.tint },
                 ]}>
                 <Txt
                   variant={isEnd || isFromTo ? 'heading' : 'body'}
@@ -143,7 +143,7 @@ export function TripTimeline({
                   {stopName(s.stop)}
                 </Txt>
                 {s.stop.district ? (
-                  <Txt variant="caption" faint numberOfLines={1}>
+                  <Txt variant="caption" dim numberOfLines={1}>
                     {s.stop.district}
                   </Txt>
                 ) : null}
@@ -155,17 +155,17 @@ export function TripTimeline({
 
       {showBus ? (
         <Animated.View style={[styles.busMarker, { left: LINE_X - 15, top: ROW_H / 2 - 15 + 4 }, busStyle]} pointerEvents="none">
-          <Animated.View style={[styles.ring, { backgroundColor: palette.pink }, ringStyle]} />
-          <View style={[styles.busIcon, { backgroundColor: palette.pink }]}>
-            <Ionicons name="bus" size={16} color="#fff" />
+          <Animated.View style={[styles.ring, { backgroundColor: palette.lime }, ringStyle]} />
+          <View style={[styles.busIcon, { backgroundColor: palette.lime }]}>
+            <Ionicons name="bus" size={16} color={palette.navy} />
           </View>
         </Animated.View>
       ) : null}
 
       {live ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 8, marginLeft: 4 }}>
-          <Ionicons name="information-circle-outline" size={14} color={theme.textFaint} />
-          <Txt variant="caption" faint>
+          <Ionicons name="information-circle-outline" size={15} color={theme.textDim} />
+          <Txt variant="caption" dim>
             {t('liveHint')}
           </Txt>
         </View>
@@ -181,5 +181,5 @@ const styles = StyleSheet.create({
   label: { flex: 1, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 12, marginRight: 4 },
   busMarker: { position: 'absolute', width: 30, height: 30, alignItems: 'center', justifyContent: 'center' },
   ring: { position: 'absolute', width: 30, height: 30, borderRadius: 15 },
-  busIcon: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#fff' },
+  busIcon: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#1D1640' },
 });

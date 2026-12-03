@@ -1,18 +1,16 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import React, { useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, FlatList, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useAds } from '@/ads/ads-context';
 import { BusTypeBadge } from '@/components/bus-type-badge';
-import { ScreenHeader } from '@/components/screen-header';
+import { BrandHeader } from '@/components/screen-header';
 import { SearchBox } from '@/components/search-box';
-import { EmptyState, ErrorState, PressableScale, Txt } from '@/components/ui';
+import { EmptyState, ErrorState, IconTile, ListCard, LoadingState, Txt } from '@/components/ui';
 import { useFetch } from '@/hooks/use-fetch';
 import { fetchBuses } from '@/lib/api';
-import { radius } from '@/lib/theme';
 import type { BusSummary } from '@/lib/types';
 import { useApp } from '@/state/app-state';
 
@@ -52,23 +50,19 @@ export default function BusesScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
-      <ScreenHeader title={t('busesTitle')} subtitle={data ? `${n(data.length)} ${t('trips')}` : undefined} />
-      <View style={{ paddingHorizontal: 16, paddingBottom: 8 }}>
+      <BrandHeader title={t('busesTitle')} subtitle={data ? `${n(data.length)} ${t('trips')}` : undefined} contentStyle={{ paddingHorizontal: 16 }}>
         <SearchBox value={q} onChangeText={setQ} placeholder={t('searchByBusHint')} autoFocus />
-      </View>
+      </BrandHeader>
       {error ? (
         <ErrorState onRetry={reload} />
       ) : !data ? (
-        <View style={{ alignItems: 'center', paddingTop: 48, gap: 12 }}>
-          <ActivityIndicator color={theme.primary} size="large" />
-          <Txt dim>{t('loadingBuses')}</Txt>
-        </View>
+        <LoadingState label={t('loadingBuses')} />
       ) : (
         <FlatList
           data={list}
           keyExtractor={(b) => b.trip_id}
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ padding: 16, paddingTop: 8, paddingBottom: insets.bottom + 24 }}
+          contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 24 }}
           ListHeaderComponent={
             loading && partial ? (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 10 }}>
@@ -81,43 +75,41 @@ export default function BusesScreen() {
           }
           ListEmptyComponent={
             q.trim() ? (
-              <EmptyState icon="search" title={t('noResults')} />
+              <EmptyState mood="question" title={t('noResults')} />
             ) : (
-              <EmptyState icon="bus-outline" title={t('searchByBus')} hint={t('typeToSearchBus')} />
+              <EmptyState mood="idle" icon="search" title={t('searchByBus')} hint={t('typeToSearchBus')} />
             )
           }
           renderItem={({ item, index }) => (
             <Animated.View entering={FadeInDown.delay(Math.min(index, 8) * 35).duration(220)}>
-              <PressableScale
-                scaleTo={0.97}
+              <ListCard
                 onPress={() => {
                   maybeShowInterstitial();
                   router.push({ pathname: '/trip/[id]', params: { id: item.trip_id } });
-                }}
-                style={[styles.row, { backgroundColor: theme.card, borderColor: theme.border }]}>
-                <View style={[styles.icon, { backgroundColor: theme.primary + '1C' }]}>
-                  <Ionicons name="bus" size={20} color={theme.primary} />
-                </View>
-                <View style={{ flex: 1, gap: 3 }}>
+                }}>
+                <IconTile icon="bus" />
+                <View style={{ flex: 1, gap: 1 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                     <Txt variant="heading" numberOfLines={1} style={{ flexShrink: 1 }}>
                       {item.bus_name || item.route_name}
                     </Txt>
                     <BusTypeBadge type={item.bus_type} />
                   </View>
-                  <Txt variant="caption" dim numberOfLines={1}>
+                  <Txt variant="label" dim numberOfLines={1}>
                     {item.origin_name} → {item.destination_name}
                   </Txt>
-                  <Txt variant="caption" faint numberOfLines={1}>
+                  <Txt variant="caption" dim numberOfLines={1}>
                     {[item.bus_number, settings.lang === 'bn' && item.route_name_bn ? item.route_name_bn : item.route_name]
                       .filter(Boolean)
                       .join(' • ')}
                   </Txt>
                 </View>
-                <Txt variant="mono" color={theme.primary}>
-                  {time(item.first_min)}
-                </Txt>
-              </PressableScale>
+                <View style={{ backgroundColor: theme.tint, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 6 }}>
+                  <Txt variant="mono" color={theme.dark ? '#CFC6FF' : theme.primary}>
+                    {time(item.first_min)}
+                  </Txt>
+                </View>
+              </ListCard>
             </Animated.View>
           )}
         />
@@ -126,15 +118,3 @@ export default function BusesScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    padding: 14,
-    borderRadius: radius.lg,
-    borderWidth: StyleSheet.hairlineWidth,
-    marginBottom: 10,
-  },
-  icon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-});

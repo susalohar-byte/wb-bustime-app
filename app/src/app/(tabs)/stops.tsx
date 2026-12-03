@@ -28,13 +28,12 @@ export default function StopsTab() {
 
   return (
     <TabRoot>
-      <TabHeader title={t('stops')} subtitle={`${n(stops.length)} ${t('stops')}`} />
-      <View style={{ paddingHorizontal: 16 }}>
+      <TabHeader title={t('stops')} subtitle={`${n(stops.length)} ${t('stopsCount')}`}>
         <SearchBox value={q} onChangeText={setQ} placeholder={t('searchStops')} />
-      </View>
+      </TabHeader>
       {districts.length > 1 ? (
         <View>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingVertical: 12 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 4 }}>
             <Chip label={t('all')} active={!district} onPress={() => setDistrict(null)} />
             {districts.map((d) => (
               <Chip key={d} label={d} active={district === d} onPress={() => setDistrict(district === d ? null : d)} />
@@ -56,9 +55,9 @@ export default function StopsTab() {
           keyExtractor={(s) => s.id}
           keyboardShouldPersistTaps="handled"
           initialNumToRender={20}
-          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: TAB_BAR_SPACE + insets.bottom }}
+          contentContainerStyle={{ padding: 16, paddingTop: 12, paddingBottom: TAB_BAR_SPACE + insets.bottom }}
           ListHeaderComponent={dataStale ? <OfflineBanner /> : undefined}
-          ListEmptyComponent={<EmptyState icon="location-outline" title={t('noResults')} />}
+          ListEmptyComponent={<EmptyState mood="question" title={t('noResults')} />}
           renderItem={({ item }) => (
             <StopRow stop={item} onPress={() => router.push({ pathname: '/stop/[id]', params: { id: item.id } })} />
           )}

@@ -1,29 +1,26 @@
 import React from 'react';
 import { View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useApp } from '@/state/app-state';
 
-import { Txt } from './ui';
+import { BrandHeader } from './screen-header';
 
-/** Title block used at the top of each tab. */
-export function TabHeader({ title, subtitle, right }: { title: string; subtitle?: string; right?: React.ReactNode }) {
-  const insets = useSafeAreaInsets();
+/** Branded header used at the top of each tab: wordmark, big title, the logo bus, optional content (search box…). */
+export function TabHeader({
+  title,
+  subtitle,
+  right,
+  children,
+}: {
+  title: string;
+  subtitle?: string;
+  right?: React.ReactNode;
+  children?: React.ReactNode;
+}) {
   return (
-    <Animated.View
-      entering={FadeInDown.springify()}
-      style={{ paddingTop: insets.top + 14, paddingHorizontal: 16, paddingBottom: 12, flexDirection: 'row', alignItems: 'flex-end' }}>
-      <View style={{ flex: 1 }}>
-        <Txt variant="display">{title}</Txt>
-        {subtitle ? (
-          <Txt dim style={{ marginTop: 2 }}>
-            {subtitle}
-          </Txt>
-        ) : null}
-      </View>
-      {right}
-    </Animated.View>
+    <BrandHeader back={false} title={title} subtitle={subtitle} right={right}>
+      {children}
+    </BrandHeader>
   );
 }
 

@@ -1,5 +1,4 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import { FlatList, RefreshControl, ScrollView, View } from 'react-native';
@@ -8,9 +7,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useAds } from '@/ads/ads-context';
 import { AdBanner } from '@/ads/ad-banner';
-import { HeaderIcon, ScreenHeader } from '@/components/screen-header';
+import { BrandHeader, HeaderIcon } from '@/components/screen-header';
 import { TripCard } from '@/components/trip-card';
-import { Chip, EmptyState, ErrorState, HeartButton, OfflineBanner, PressableScale, TripCardSkeleton, Txt } from '@/components/ui';
+import { Chip, EmptyState, ErrorState, HeartButton, IconTile, ListCard, OfflineBanner, TripCardSkeleton, Txt } from '@/components/ui';
 import { useFetch } from '@/hooks/use-fetch';
 import { useNow } from '@/hooks/use-now';
 import { searchTrips } from '@/lib/api';
@@ -66,10 +65,7 @@ export default function SearchScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
-      <LinearGradient colors={theme.heroGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderBottomLeftRadius: 28, borderBottomRightRadius: 28 }}>
-        <ScreenHeader
-          transparent
-          light
+      <BrandHeader
           right={
             <>
               <HeartButton light active={saved} label={saved ? t('savedTxt') : t('save')} onToggle={() => toggleSavedSearch(pair)} />
@@ -80,25 +76,26 @@ export default function SearchScreen() {
                 onPress={() => router.replace({ pathname: '/search', params: { from: to, to: from } })}
               />
             </>
-          }
-        />
-        <Animated.View entering={FadeInDown.springify()} style={{ paddingHorizontal: 20, paddingBottom: 22 }}>
+          }>
+        <Animated.View entering={FadeInDown.springify()}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
             <Txt variant="title" color="#fff" numberOfLines={1} style={{ flexShrink: 1 }}>
               {stopNameById(from)}
             </Txt>
-            <Ionicons name="arrow-forward" size={20} color="#fff" />
+            <View style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: theme.highlight, alignItems: 'center', justifyContent: 'center' }}>
+              <Ionicons name="arrow-forward" size={16} color={theme.onHighlight} />
+            </View>
             <Txt variant="title" color="#fff" numberOfLines={1} style={{ flexShrink: 1 }}>
               {stopNameById(to)}
             </Txt>
           </View>
           {data ? (
-            <Txt variant="label" color="rgba(255,255,255,0.85)" style={{ marginTop: 4 }}>
+            <Txt variant="label" color="rgba(255,255,255,0.88)" style={{ marginTop: 4 }}>
               {n(data.length)} {t('busesFound')}
             </Txt>
           ) : null}
         </Animated.View>
-      </LinearGradient>
+      </BrandHeader>
 
       {data && data.length > 0 ? (
         <View>
@@ -150,48 +147,42 @@ export default function SearchScreen() {
           ListFooterComponent={list.length > 0 && list.length < 3 ? <AdBanner placement="results" /> : undefined}
           ListEmptyComponent={
             (data?.length ?? 0) > 0 ? (
-              <EmptyState icon="moon-outline" title={t('noBuses')} action={t('showAll')} onAction={() => setMode('all')} />
+              <EmptyState mood="sleepy" title={t('noBuses')} action={t('showAll')} onAction={() => setMode('all')} />
             ) : (
               <View>
                 {routeMatches.length > 0 ? (
                   <View style={{ marginBottom: 8 }}>
                     <Txt variant="heading">{t('routesBetween')}</Txt>
-                    <Txt variant="caption" dim style={{ marginTop: 4, marginBottom: 12, lineHeight: 19 }}>
+                    <Txt variant="caption" dim style={{ marginTop: 4, marginBottom: 12 }}>
                       {t('routesBetweenHint')}
                     </Txt>
                     {routeMatches.map((m) => (
-                      <PressableScale
+                      <ListCard
                         key={m.route.id}
-                        scaleTo={0.97}
                         onPress={() => router.push({ pathname: '/route/[id]', params: { id: m.route.id } })}
-                        style={{
-                          backgroundColor: theme.card,
-                          borderColor: theme.border,
-                          borderWidth: 1,
-                          borderRadius: 18,
-                          padding: 14,
-                          marginBottom: 10,
-                          gap: 6,
-                        }}>
-                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                          <Ionicons name="git-branch" size={18} color={theme.primary} />
-                          <Txt variant="heading" numberOfLines={1} style={{ flex: 1 }}>
-                            {settings.lang === 'bn' && m.route.name_bn ? m.route.name_bn : m.route.name}
+                        style={{ alignItems: 'flex-start' }}>
+                        <IconTile icon="git-branch" />
+                        <View style={{ flex: 1, gap: 2 }}>
+                          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                            <Txt variant="heading" numberOfLines={1} style={{ flex: 1 }}>
+                              {settings.lang === 'bn' && m.route.name_bn ? m.route.name_bn : m.route.name}
+                            </Txt>
+                            <Ionicons name="chevron-forward" size={18} color={theme.textFaint} />
+                          </View>
+                          <Txt variant="caption" dim numberOfLines={3}>
+                            {m.path.map((id) => stopNameById(id)).join(' → ')}
                           </Txt>
-                          <Ionicons name="chevron-forward" size={18} color={theme.textFaint} />
+                          <Txt variant="caption" color={theme.warningText} style={{ fontWeight: '700' }}>
+                            {n(m.path.length - 2)} {t('stopsBetween')} • {t('noTimingsYet')}
+                          </Txt>
                         </View>
-                        <Txt variant="caption" dim numberOfLines={3} style={{ lineHeight: 19 }}>
-                          {m.path.map((id) => stopNameById(id)).join(' → ')}
-                        </Txt>
-                        <Txt variant="caption" color={theme.warning} style={{ fontWeight: '700' }}>
-                          {n(m.path.length - 2)} {t('stopsBetween')} • {t('noTimingsYet')}
-                        </Txt>
-                      </PressableScale>
+                      </ListCard>
                     ))}
                   </View>
                 ) : null}
                 <EmptyState
-                  icon="bus-outline"
+                  mood="question"
+                  compact={routeMatches.length > 0}
                   title={t('noBuses')}
                   hint={t('noBusesHint')}
                   action={t('reportMissing')}

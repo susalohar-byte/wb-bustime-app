@@ -2,14 +2,14 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { busTypeColor, radius } from '@/lib/theme';
+import { busTypeColor } from '@/lib/theme';
 import { fmtDuration, runsOn, todayWeekday } from '@/lib/time';
 import type { SearchResult } from '@/lib/types';
 import { useApp } from '@/state/app-state';
 
 import { BusTypeBadge } from './bus-type-badge';
 import { Countdown } from './countdown';
-import { PressableScale, Txt } from './ui';
+import { PressableScale, surface, Txt } from './ui';
 
 export function TripCard({ r, now, onPress }: { r: SearchResult; now: number; onPress: () => void }) {
   const { theme, time, t, n, isTripSaved } = useApp();
@@ -23,15 +23,7 @@ export function TripCard({ r, now, onPress }: { r: SearchResult; now: number; on
       onPress={onPress}
       scaleTo={0.97}
       accessibilityRole="button"
-      style={[
-        styles.card,
-        {
-          backgroundColor: theme.card,
-          borderColor: theme.border,
-          shadowColor: theme.shadow,
-          shadowOpacity: theme.dark ? 0.3 : 0.07,
-        },
-      ]}>
+      style={[surface(theme, 1), styles.card]}>
       <View style={[styles.accent, { backgroundColor: color }]} />
       <View style={{ flex: 1 }}>
         <View style={styles.headerRow}>
@@ -46,27 +38,29 @@ export function TripCard({ r, now, onPress }: { r: SearchResult; now: number; on
 
         <View style={styles.timesRow}>
           <View>
-            <Txt variant="mono" style={{ fontSize: 22 }}>
+            <Txt variant="mono" style={{ fontSize: 22, lineHeight: 30 }}>
               {time(r.dep_min)}
             </Txt>
           </View>
           <View style={styles.middle}>
-            <Txt variant="caption" faint>
+            <Txt variant="caption" dim>
               {dur != null ? n(fmtDuration(dur)) : ' '}
             </Txt>
             <View style={styles.lineWrap}>
               <View style={[styles.endDot, { borderColor: theme.primary }]} />
               <View style={[styles.line, { backgroundColor: theme.border }]} />
-              <Ionicons name="bus" size={14} color={theme.primary} />
+              <View style={[styles.busDot, { backgroundColor: theme.highlight }]}>
+                <Ionicons name="bus" size={13} color={theme.onHighlight} />
+              </View>
               <View style={[styles.line, { backgroundColor: theme.border }]} />
               <View style={[styles.endDot, { borderColor: theme.accent, backgroundColor: theme.accent }]} />
             </View>
-            <Txt variant="caption" faint>
+            <Txt variant="caption" dim>
               {r.stops_between > 0 ? `${n(r.stops_between)} ${t('stopsBetween')}` : t('nonStop')}
             </Txt>
           </View>
           <View style={{ alignItems: 'flex-end' }}>
-            <Txt variant="mono" style={{ fontSize: 22 }}>
+            <Txt variant="mono" style={{ fontSize: 22, lineHeight: 30 }}>
               {time(r.arr_min)}
             </Txt>
           </View>
@@ -85,16 +79,8 @@ export function TripCard({ r, now, onPress }: { r: SearchResult; now: number; on
 }
 
 const styles = StyleSheet.create({
-  card: {
-    flexDirection: 'row',
-    borderRadius: radius.lg,
-    borderWidth: StyleSheet.hairlineWidth,
-    overflow: 'hidden',
-    shadowRadius: 14,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 2,
-    marginBottom: 12,
-  },
+  card: { flexDirection: 'row', overflow: 'hidden', marginBottom: 10 },
+  busDot: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   accent: { width: 5 },
   headerRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingTop: 14, gap: 8 },
   timesRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingTop: 10, gap: 10 },
@@ -102,5 +88,5 @@ const styles = StyleSheet.create({
   lineWrap: { flexDirection: 'row', alignItems: 'center', width: '100%', gap: 4 },
   line: { flex: 1, height: 2, borderRadius: 1 },
   endDot: { width: 9, height: 9, borderRadius: 5, borderWidth: 2 },
-  footer: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 12 },
+  footer: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingTop: 8, paddingBottom: 12 },
 });

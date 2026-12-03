@@ -144,6 +144,12 @@ const en = {
   allRoutes: 'All routes',
   allStops: 'All stops',
   savedShort: 'Saved',
+  loading: 'Loading…',
+  preferences: 'Preferences',
+  support: 'Support & feedback',
+  legal: 'About',
+  madeIn: 'Made with love in West Bengal',
+  back: 'Back',
 };
 
 export type TKey = keyof typeof en;
@@ -292,6 +298,12 @@ const bn: Record<TKey, string> = {
   allRoutes: 'সব রুট',
   allStops: 'সব স্টপ',
   savedShort: 'সেভড',
+  loading: 'লোড হচ্ছে…',
+  preferences: 'পছন্দ',
+  support: 'সহায়তা ও মতামত',
+  legal: 'অ্যাপ সম্পর্কে',
+  madeIn: 'পশ্চিমবঙ্গে ভালোবাসা দিয়ে তৈরি',
+  back: 'পিছনে',
 };
 
 export const dictionaries: Record<Lang, Record<TKey, string>> = { en, bn };

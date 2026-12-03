@@ -67,7 +67,7 @@ export function StopCombo({
       <View style={styles.field}>
         <View style={[styles.dot, { borderColor: dotColor }]} />
         <View style={{ flex: 1 }}>
-          <Txt variant="caption" faint style={{ fontWeight: '700' }}>
+          <Txt variant="caption" dim style={{ fontWeight: '700' }}>
             {label}
           </Txt>
           <TextInput
@@ -125,12 +125,12 @@ export function StopCombo({
                   onPress={() => choose(s)}
                   style={({ pressed }) => [styles.row, { opacity: pressed ? 0.55 : 1, borderColor: theme.border }]}
                   accessibilityRole="button">
-                  <Ionicons name={s.is_popular ? 'star' : 'location-outline'} size={16} color={s.is_popular ? theme.accent : theme.primary} />
+                  <Ionicons name={s.is_popular ? 'star' : 'location-outline'} size={17} color={s.is_popular ? theme.accent : theme.primary} />
                   <View style={{ flex: 1 }}>
                     <Txt variant="label" numberOfLines={1} style={{ fontSize: 15 }}>
                       {stopName(s)}
                     </Txt>
-                    <Txt variant="caption" faint numberOfLines={1}>
+                    <Txt variant="caption" dim numberOfLines={1}>
                       {[settings.lang === 'bn' ? s.name : s.name_bn, s.district].filter(Boolean).join(' • ')}
                     </Txt>
                   </View>
@@ -161,7 +161,7 @@ export function StopCombo({
 const styles = StyleSheet.create({
   field: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 6 },
   dot: { width: 14, height: 14, borderRadius: 7, borderWidth: 3.5 },
-  input: { fontSize: 17, fontWeight: '700', paddingVertical: 4, marginTop: 1, minHeight: 34, ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null) },
+  input: { fontSize: 17, fontWeight: '700', paddingVertical: 4, marginTop: 1, minHeight: 36, ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null) },
   chevron: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center', marginRight: 52 },
   dropdown: { borderRadius: radius.md, borderWidth: StyleSheet.hairlineWidth, marginTop: 4, marginBottom: 8, overflow: 'hidden' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth },

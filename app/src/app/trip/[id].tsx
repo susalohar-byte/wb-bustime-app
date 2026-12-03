@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AdBanner } from '@/ads/ad-banner';
 import { BusTypeBadge } from '@/components/bus-type-badge';
-import { HeaderIcon, ScreenHeader } from '@/components/screen-header';
+import { BrandHeader, HeaderIcon } from '@/components/screen-header';
 import { computeProgress, TripTimeline } from '@/components/trip-timeline';
 import { Card, ErrorState, HeartButton, OfflineBanner, PressableScale, SectionTitle, Skeleton, Txt } from '@/components/ui';
 import { useFetch } from '@/hooks/use-fetch';
@@ -32,7 +32,7 @@ export default function TripScreen() {
   if (loading) {
     return (
       <View style={{ flex: 1, backgroundColor: theme.bg }}>
-        <ScreenHeader />
+        <BrandHeader />
         <View style={{ padding: 16, gap: 12 }}>
           <Skeleton height={120} />
           <Skeleton height={380} />
@@ -43,7 +43,7 @@ export default function TripScreen() {
   if (error || !trip) {
     return (
       <View style={{ flex: 1, backgroundColor: theme.bg }}>
-        <ScreenHeader />
+        <BrandHeader />
         <ErrorState onRetry={reload} />
       </View>
     );
@@ -60,14 +60,14 @@ export default function TripScreen() {
   const routeName = settings.lang === 'bn' && trip.route_name_bn ? trip.route_name_bn : trip.route_name;
 
   const status = progress.state === 'unknown'
-    ? { label: t('timeUnknown'), color: theme.textFaint, icon: 'help-circle-outline' as const }
+    ? { label: t('timeUnknown'), color: theme.textDim, icon: 'help-circle-outline' as const }
     : !today
-    ? { label: t('notToday'), color: theme.textFaint, icon: 'calendar-outline' as const }
+    ? { label: t('notToday'), color: theme.textDim, icon: 'calendar-outline' as const }
     : progress.state === 'before'
       ? { label: t('notStarted'), color: theme.primary, icon: 'hourglass-outline' as const }
       : progress.state === 'after'
-        ? { label: t('reached'), color: theme.success, icon: 'checkmark-circle' as const }
-        : { label: t('onTheWay'), color: theme.accent, icon: 'navigate' as const };
+        ? { label: t('reached'), color: theme.successText, icon: 'checkmark-circle' as const }
+        : { label: t('onTheWay'), color: theme.dark ? '#FF8FB6' : '#D81B66', icon: 'navigate' as const };
 
   const daysLabel =
     !trip.days.length || trip.days.length === 7
@@ -91,10 +91,8 @@ export default function TripScreen() {
       <ScrollView
         contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor="#fff" />}>
-        <LinearGradient colors={theme.heroGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
-          <ScreenHeader
-            transparent
-            light
+        <BrandHeader
+            contentStyle={{ paddingBottom: 60 }}
             right={
               <>
                 <HeartButton
@@ -116,12 +114,11 @@ export default function TripScreen() {
                 />
                 <HeaderIcon light icon="share-social-outline" label={t('share')} onPress={onShare} />
               </>
-            }
-          />
-          <Animated.View entering={FadeInDown.springify()} style={{ paddingHorizontal: 20, paddingBottom: 60 }}>
+            }>
+          <Animated.View entering={FadeInDown.springify()}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
               <BusTypeBadge type={trip.bus_type} onDark />
-              <Txt variant="caption" color="rgba(255,255,255,0.85)">
+              <Txt variant="caption" color="rgba(255,255,255,0.9)" numberOfLines={1} style={{ flexShrink: 1 }}>
                 {daysLabel}
               </Txt>
             </View>
@@ -138,31 +135,33 @@ export default function TripScreen() {
               </View>
             </PressableScale>
           </Animated.View>
-        </LinearGradient>
+        </BrandHeader>
 
         <View style={{ paddingHorizontal: 16, marginTop: -44 }}>
           <Animated.View entering={FadeInDown.delay(100).springify()}>
             <Card style={{ borderRadius: radius.xl }}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <View style={{ flex: 1 }}>
-                  <Txt variant="caption" faint numberOfLines={1}>
+                  <Txt variant="caption" dim numberOfLines={1}>
                     {stopName(a?.stop)}
                   </Txt>
-                  <Txt variant="mono" style={{ fontSize: 26 }}>
+                  <Txt variant="mono" style={{ fontSize: 26, lineHeight: 34 }}>
                     {time(depA)}
                   </Txt>
                 </View>
                 <View style={{ alignItems: 'center', paddingHorizontal: 8 }}>
-                  <Ionicons name="bus" size={20} color={theme.primary} />
+                  <View style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: theme.highlight, alignItems: 'center', justifyContent: 'center' }}>
+                    <Ionicons name="bus" size={18} color={theme.onHighlight} />
+                  </View>
                   <Txt variant="caption" dim>
                     {depA != null && arrB != null ? n(fmtDuration(arrB - depA)) : ''}
                   </Txt>
                 </View>
                 <View style={{ flex: 1, alignItems: 'flex-end' }}>
-                  <Txt variant="caption" faint numberOfLines={1}>
+                  <Txt variant="caption" dim numberOfLines={1}>
                     {stopName(b?.stop)}
                   </Txt>
-                  <Txt variant="mono" style={{ fontSize: 26 }}>
+                  <Txt variant="mono" style={{ fontSize: 26, lineHeight: 34 }}>
                     {time(arrB)}
                   </Txt>
                 </View>
@@ -188,7 +187,7 @@ export default function TripScreen() {
 
           {stale ? <View style={{ marginTop: 12 }}><OfflineBanner /></View> : null}
           {progress.state === 'unknown' ? (
-            <Txt variant="caption" dim style={{ marginTop: 12, lineHeight: 18 }}>
+            <Txt variant="caption" dim style={{ marginTop: 12 }}>
               ℹ️ {t('timeUnknownHint')}
             </Txt>
           ) : null}
@@ -218,8 +217,8 @@ export default function TripScreen() {
               <PressableScale
                 onPress={() => void Linking.openURL(`tel:${trip.contact_phone}`).catch(() => {})}
                 style={[styles.action, { backgroundColor: theme.success + '1A' }]}>
-                <Ionicons name="call" size={18} color={theme.success} />
-                <Txt variant="label" color={theme.success}>
+                <Ionicons name="call" size={18} color={theme.successText} />
+                <Txt variant="label" color={theme.successText}>
                   {t('call')} {trip.contact_phone}
                 </Txt>
               </PressableScale>
@@ -234,8 +233,8 @@ export default function TripScreen() {
               })
             }
             style={[styles.action, { marginTop: 12, backgroundColor: theme.warning + '1A' }]}>
-            <Ionicons name="flag-outline" size={18} color={theme.warning} />
-            <Txt variant="label" color={theme.warning}>
+            <Ionicons name="flag-outline" size={18} color={theme.warningText} />
+            <Txt variant="label" color={theme.warningText}>
               {t('reportTiming')}
             </Txt>
           </PressableScale>
@@ -263,7 +262,6 @@ function InfoRow({ icon, label, value }: { icon: React.ComponentProps<typeof Ion
 }
 
 const styles = StyleSheet.create({
-  hero: { borderBottomLeftRadius: 32, borderBottomRightRadius: 32 },
   track: { height: 6, borderRadius: 3, marginTop: 14, overflow: 'hidden' },
   trackFill: { height: 6, borderRadius: 3 },
   status: {

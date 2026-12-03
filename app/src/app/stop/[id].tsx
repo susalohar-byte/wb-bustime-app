@@ -1,5 +1,4 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import { FlatList, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
@@ -10,8 +9,8 @@ import { useAds } from '@/ads/ads-context';
 import { AdBanner } from '@/ads/ad-banner';
 import { BusTypeBadge } from '@/components/bus-type-badge';
 import { Countdown } from '@/components/countdown';
-import { HeaderIcon, ScreenHeader } from '@/components/screen-header';
-import { Chip, EmptyState, ErrorState, OfflineBanner, PressableScale, Skeleton, Txt } from '@/components/ui';
+import { BrandHeader, HeaderIcon } from '@/components/screen-header';
+import { Chip, EmptyState, ErrorState, ListCard, OfflineBanner, PressableScale, Skeleton, Txt } from '@/components/ui';
 import { useFetch } from '@/hooks/use-fetch';
 import { useNow } from '@/hooks/use-now';
 import { fetchDepartures } from '@/lib/api';
@@ -46,10 +45,7 @@ export default function StopScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
-      <LinearGradient colors={theme.heroGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
-        <ScreenHeader
-          transparent
-          light
+      <BrandHeader
           right={
             <HeaderIcon
               light
@@ -59,13 +55,12 @@ export default function StopScreen() {
                 router.push({ pathname: '/report', params: { kind: 'timing', stopId: id, context: stop?.name ?? '' } })
               }
             />
-          }
-        />
-        <Animated.View entering={FadeInDown.springify()} style={{ paddingHorizontal: 20, paddingBottom: 22 }}>
-          <Txt variant="caption" color="rgba(255,255,255,0.8)" style={{ fontWeight: '800', letterSpacing: 1 }}>
+          }>
+        <Animated.View entering={FadeInDown.springify()}>
+          <Txt variant="caption" color="rgba(255,255,255,0.88)" style={{ fontWeight: '800', letterSpacing: 1 }}>
             {t('departures').toUpperCase()}
           </Txt>
-          <Txt variant="display" color="#fff" numberOfLines={2}>
+          <Txt variant="display" color="#fff" numberOfLines={2} style={{ fontSize: 28, lineHeight: 40 }}>
             {stopName(stop) || '…'}
           </Txt>
           <Txt variant="label" color="rgba(255,255,255,0.85)" style={{ marginTop: 2 }}>
@@ -83,7 +78,7 @@ export default function StopScreen() {
             </Txt>
           </PressableScale>
         </Animated.View>
-      </LinearGradient>
+      </BrandHeader>
 
       {data && data.length > 0 ? (
         <View>
@@ -115,19 +110,18 @@ export default function StopScreen() {
           ListHeaderComponent={stale ? <OfflineBanner /> : undefined}
           renderItem={({ item, index }) => (
             <Animated.View entering={FadeInDown.delay(Math.min(index, 8) * 50).springify()}>
-              <PressableScale
-                scaleTo={0.97}
+              <ListCard
+                style={{ padding: 12 }}
                 onPress={() => {
                   maybeShowInterstitial();
                   router.push({ pathname: '/trip/[id]', params: { id: item.trip_id, from: id } });
-                }}
-                style={[styles.row, { backgroundColor: theme.card, borderColor: theme.border }]}>
-                <View style={[styles.timeBox, { backgroundColor: theme.primary + '14' }]}>
-                  <Txt variant="mono" color={theme.primary} style={{ fontSize: 16 }}>
+                }}>
+                <View style={[styles.timeBox, { backgroundColor: theme.tint }]}>
+                  <Txt variant="mono" color={theme.dark ? '#CFC6FF' : theme.primary} style={{ fontSize: 16 }}>
                     {time(item.time_min)}
                   </Txt>
                 </View>
-                <View style={{ flex: 1, gap: 4 }}>
+                <View style={{ flex: 1, gap: 2 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                     <Txt variant="heading" numberOfLines={1} style={{ flexShrink: 1 }}>
                       {item.bus_name || item.route_name}
@@ -139,20 +133,20 @@ export default function StopScreen() {
                   </Txt>
                 </View>
                 <Countdown min={item.time_min} now={now} runsToday={runsOn(item.days, weekday)} />
-              </PressableScale>
+              </ListCard>
               {index === 3 ? <AdBanner placement="stop" /> : null}
             </Animated.View>
           )}
           ListEmptyComponent={
             (data?.length ?? 0) > 0 ? (
-              <EmptyState icon="moon-outline" title={t('noBuses')} action={t('showAll')} onAction={() => setOnlyUpcoming(false)} />
+              <EmptyState mood="sleepy" title={t('noBuses')} action={t('showAll')} onAction={() => setOnlyUpcoming(false)} />
             ) : (
-              <EmptyState title={t('noBuses')} hint={t('noBusesHint')} />
+              <EmptyState mood="question" title={t('noBuses')} hint={t('noBusesHint')} />
             )
           }
           ListFooterComponent={
             list.length > 0 ? (
-              <Txt variant="caption" faint style={{ textAlign: 'center', marginTop: 8 }}>
+              <Txt variant="caption" dim style={{ textAlign: 'center', marginTop: 8 }}>
                 {n(list.length)} {t('trips')}
               </Txt>
             ) : undefined
@@ -164,7 +158,6 @@ export default function StopScreen() {
 }
 
 const styles = StyleSheet.create({
-  hero: { borderBottomLeftRadius: 28, borderBottomRightRadius: 28 },
   fromBtn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -176,14 +169,5 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     marginTop: 12,
   },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    padding: 12,
-    borderRadius: radius.lg,
-    borderWidth: StyleSheet.hairlineWidth,
-    marginBottom: 10,
-  },
-  timeBox: { paddingHorizontal: 10, paddingVertical: 10, borderRadius: radius.md, minWidth: 84, alignItems: 'center' },
+  timeBox: { paddingHorizontal: 6, paddingVertical: 10, borderRadius: radius.md, width: 96, alignItems: 'center' },
 });

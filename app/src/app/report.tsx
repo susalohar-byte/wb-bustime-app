@@ -3,9 +3,9 @@ import React, { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeInUp, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Ionicons from '@expo/vector-icons/Ionicons';
 
-import { ScreenHeader } from '@/components/screen-header';
+import { BusMascot } from '@/components/brand';
+import { BrandHeader } from '@/components/screen-header';
 import { Chip, haptic, PrimaryButton, Txt } from '@/components/ui';
 import { sendFeedback } from '@/lib/api';
 import { radius } from '@/lib/theme';
@@ -62,23 +62,20 @@ export default function ReportScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: theme.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <ScreenHeader title={t('reportTitle')} subtitle={params.context} />
+      <BrandHeader title={t('reportTitle')} subtitle={params.context} />
       {done ? (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
-          <View style={{ alignItems: 'center', justifyContent: 'center' }}>
-            <Animated.View entering={ZoomIn.delay(80).duration(500)} style={[styles.okHalo, { backgroundColor: theme.success + '22' }]} />
-            <Animated.View entering={ZoomIn.springify()} style={[styles.okBubble, { backgroundColor: theme.success }]}>
-              <Ionicons name="checkmark" size={56} color="#fff" />
-            </Animated.View>
-          </View>
+          <Animated.View entering={ZoomIn.springify()}>
+            <BusMascot mood="happy" size={104} />
+          </Animated.View>
           <Animated.View entering={FadeInUp.delay(180).springify()}>
-            <Txt variant="title" style={{ marginTop: 22, textAlign: 'center', lineHeight: 32 }}>
+            <Txt variant="title" style={{ marginTop: 22, textAlign: 'center' }}>
               {t('thanks')}
             </Txt>
           </Animated.View>
         </View>
       ) : (
-        <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 24, gap: 14 }} keyboardShouldPersistTaps="handled">
+        <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 18, paddingBottom: insets.bottom + 24, gap: 14 }} keyboardShouldPersistTaps="handled">
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
             {kinds.map((x) => (
               <Chip key={x.k} label={x.label} active={kind === x.k} onPress={() => setKind(x.k)} />
@@ -106,7 +103,7 @@ export default function ReportScreen() {
               {err}
             </Txt>
           ) : null}
-          <PrimaryButton label={t('submit')} icon="send" onPress={submit} loading={sending} disabled={message.trim().length < 3} />
+          <PrimaryButton gradient label={t('submit')} icon="send" onPress={submit} loading={sending} disabled={message.trim().length < 3} />
         </ScrollView>
       )}
     </KeyboardAvoidingView>
@@ -114,7 +111,5 @@ export default function ReportScreen() {
 }
 
 const styles = StyleSheet.create({
-  input: { borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.md, padding: 14, fontSize: 16 },
-  okHalo: { position: 'absolute', width: 170, height: 170, borderRadius: 85 },
-  okBubble: { width: 110, height: 110, borderRadius: 55, alignItems: 'center', justifyContent: 'center' },
+  input: { borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.md, padding: 14, fontSize: 16, lineHeight: 24 },
 });

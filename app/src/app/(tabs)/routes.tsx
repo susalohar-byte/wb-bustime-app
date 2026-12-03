@@ -1,4 +1,3 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
@@ -8,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SearchBox } from '@/components/search-box';
 import { TAB_BAR_SPACE } from '@/components/tab-bar';
 import { TabHeader, TabRoot } from '@/components/tab-screen';
-import { EmptyState, ErrorState, OfflineBanner, PressableScale, Skeleton, Txt } from '@/components/ui';
+import { EmptyState, ErrorState, IconTile, ListCard, OfflineBanner, Skeleton, Txt } from '@/components/ui';
 import { radius } from '@/lib/theme';
 import { useApp } from '@/state/app-state';
 
@@ -36,10 +35,9 @@ export default function RoutesTab() {
 
   return (
     <TabRoot>
-      <TabHeader title={t('routes')} subtitle={`${n(routes.length)} ${t('routes')}`} />
-      <View style={{ paddingHorizontal: 16, paddingBottom: 8 }}>
+      <TabHeader title={t('routes')} subtitle={`${n(routes.length)} ${t('routesCount')}`}>
         <SearchBox value={q} onChangeText={setQ} placeholder={t('searchRoutes')} />
-      </View>
+      </TabHeader>
       {loadingData && routes.length === 0 ? (
         <View style={{ padding: 16, gap: 10 }}>
           {[0, 1, 2].map((i) => (
@@ -53,7 +51,7 @@ export default function RoutesTab() {
           data={list}
           keyExtractor={(r) => r.id}
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ padding: 16, paddingTop: 8, paddingBottom: TAB_BAR_SPACE + insets.bottom }}
+          contentContainerStyle={{ padding: 16, paddingBottom: TAB_BAR_SPACE + insets.bottom }}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
@@ -66,44 +64,41 @@ export default function RoutesTab() {
             />
           }
           ListHeaderComponent={dataStale ? <OfflineBanner /> : undefined}
-          ListEmptyComponent={<EmptyState icon="git-branch-outline" title={t('noResults')} />}
+          ListEmptyComponent={<EmptyState mood="question" title={t('noResults')} />}
           renderItem={({ item, index }) => {
             const first = item.stop_ids[0];
             const last = item.stop_ids[item.stop_ids.length - 1];
             const via = item.stop_ids.slice(1, -1).map((id) => stopNameById(id)).filter(Boolean);
             return (
               <Animated.View entering={FadeInDown.delay(Math.min(index, 10) * 45).springify()}>
-                <PressableScale
-                  scaleTo={0.97}
-                  onPress={() => router.push({ pathname: '/route/[id]', params: { id: item.id } })}
-                  style={[styles.card, { backgroundColor: theme.card, borderColor: theme.border }]}>
-                  <View style={[styles.icon, { backgroundColor: (item.is_featured ? theme.accent : theme.primary) + '1C' }]}>
-                    <Ionicons name={item.is_featured ? 'flame' : 'bus'} size={20} color={item.is_featured ? theme.accent : theme.primary} />
-                  </View>
-                  <View style={{ flex: 1, gap: 3 }}>
+                <ListCard onPress={() => router.push({ pathname: '/route/[id]', params: { id: item.id } })}>
+                  <IconTile icon={item.is_featured ? 'flame' : 'bus'} tone={item.is_featured ? 'pink' : 'lime'} />
+                  <View style={{ flex: 1, gap: 1 }}>
                     <Txt variant="heading" numberOfLines={1}>
                       {settings.lang === 'bn' && item.name_bn ? item.name_bn : item.name}
                     </Txt>
-                    <Txt variant="caption" dim numberOfLines={1}>
+                    <Txt variant="label" dim numberOfLines={1}>
                       {stopNameById(first)} → {stopNameById(last)}
                     </Txt>
                     {via.length > 0 ? (
-                      <Txt variant="caption" faint numberOfLines={1}>
+                      <Txt variant="caption" dim numberOfLines={1}>
                         {t('via')}: {via.join(' • ')}
                       </Txt>
                     ) : null}
                   </View>
                   <View style={{ alignItems: 'flex-end', gap: 4 }}>
                     {item.code ? (
-                      <Txt variant="caption" color={theme.primary} style={{ fontWeight: '800' }}>
-                        {item.code}
-                      </Txt>
+                      <View style={[styles.code, { backgroundColor: theme.highlight }]}>
+                        <Txt variant="caption" color={theme.onHighlight} style={{ fontWeight: '800' }}>
+                          {item.code}
+                        </Txt>
+                      </View>
                     ) : null}
-                    <Txt variant="caption" faint>
+                    <Txt variant="caption" dim>
                       {n(item.stop_ids.length)} {t('stops')}
                     </Txt>
                   </View>
-                </PressableScale>
+                </ListCard>
               </Animated.View>
             );
           }}
@@ -114,14 +109,5 @@ export default function RoutesTab() {
 }
 
 const styles = StyleSheet.create({
-  card: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    padding: 14,
-    borderRadius: radius.lg,
-    borderWidth: StyleSheet.hairlineWidth,
-    marginBottom: 10,
-  },
-  icon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  code: { paddingHorizontal: 9, paddingVertical: 1, borderRadius: radius.pill },
 });

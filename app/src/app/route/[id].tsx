@@ -1,5 +1,4 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
@@ -10,13 +9,13 @@ import { useAds } from '@/ads/ads-context';
 import { AdBanner } from '@/ads/ad-banner';
 import { BusTypeBadge } from '@/components/bus-type-badge';
 import { Countdown } from '@/components/countdown';
-import { ScreenHeader } from '@/components/screen-header';
+import { BrandHeader } from '@/components/screen-header';
 import { Segmented } from '@/components/segmented';
-import { Card, EmptyState, ErrorState, OfflineBanner, PressableScale, Skeleton, Txt } from '@/components/ui';
+import { Card, EmptyState, ErrorState, ListCard, OfflineBanner, PressableScale, Skeleton, Txt } from '@/components/ui';
 import { useFetch } from '@/hooks/use-fetch';
 import { useNow } from '@/hooks/use-now';
 import { fetchRoute } from '@/lib/api';
-import { radius } from '@/lib/theme';
+import { busTypeColor, palette } from '@/lib/theme';
 import { fmtDuration, runsOn, todayWeekday } from '@/lib/time';
 import { useApp } from '@/state/app-state';
 
@@ -37,7 +36,7 @@ export default function RouteScreen() {
   if (loading) {
     return (
       <View style={{ flex: 1, backgroundColor: theme.bg }}>
-        <ScreenHeader />
+        <BrandHeader />
         <View style={{ padding: 16, gap: 12 }}>
           <Skeleton height={100} />
           <Skeleton height={300} />
@@ -48,7 +47,7 @@ export default function RouteScreen() {
   if (error || !route) {
     return (
       <View style={{ flex: 1, backgroundColor: theme.bg }}>
-        <ScreenHeader />
+        <BrandHeader />
         <ErrorState onRetry={reload} />
       </View>
     );
@@ -64,19 +63,27 @@ export default function RouteScreen() {
       <ScrollView
         contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor="#fff" />}>
-        <LinearGradient colors={theme.heroGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
-          <ScreenHeader transparent light subtitle={route.code ?? undefined} />
-          <Animated.View entering={FadeInDown.springify()} style={{ paddingHorizontal: 20, paddingBottom: 24 }}>
-            <Txt variant="display" color="#fff" numberOfLines={2}>
+        <BrandHeader
+          right={
+            route.code ? (
+              <View style={styles.code}>
+                <Txt variant="label" color={palette.navy} style={{ fontWeight: '800' }}>
+                  {route.code}
+                </Txt>
+              </View>
+            ) : undefined
+          }>
+          <Animated.View entering={FadeInDown.springify()}>
+            <Txt variant="display" color="#fff" numberOfLines={2} style={{ fontSize: 28, lineHeight: 40 }}>
               {name}
             </Txt>
-            <View style={{ flexDirection: 'row', gap: 16, marginTop: 10 }}>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
               <Stat icon="location" value={n(route.stops.length)} label={t('stops')} />
               <Stat icon="bus" value={n(route.trips.length)} label={t('trips')} />
               {km ? <Stat icon="speedometer" value={`${n(km)} km`} label="" /> : null}
             </View>
           </Animated.View>
-        </LinearGradient>
+        </BrandHeader>
 
         <View style={{ padding: 16 }}>
           {stale ? <OfflineBanner /> : null}
@@ -111,7 +118,7 @@ export default function RouteScreen() {
                       <Txt variant="heading" numberOfLines={1}>
                         {stopName(s.stop)}
                       </Txt>
-                      <Txt variant="caption" faint>
+                      <Txt variant="caption" dim>
                         {[s.stop.district, s.distance_km != null ? `${n(s.distance_km)} km` : null].filter(Boolean).join(' • ')}
                       </Txt>
                     </View>
@@ -123,21 +130,20 @@ export default function RouteScreen() {
               ))}
             </Card>
           ) : trips.length === 0 ? (
-            <EmptyState title={t('noBuses')} />
+            <EmptyState mood="sleepy" title={t('noBuses')} />
           ) : (
             <View style={{ marginTop: 14 }}>
               {trips.map((trip, i) => {
                 const today = runsOn(trip.days, weekday);
                 return (
                   <Animated.View key={trip.id} entering={FadeInDown.delay(Math.min(i, 10) * 50).springify()}>
-                    <PressableScale
-                      scaleTo={0.97}
+                    <ListCard
+                      accent={busTypeColor[trip.bus_type] ?? theme.primary}
                       onPress={() => {
                         maybeShowInterstitial();
                         router.push({ pathname: '/trip/[id]', params: { id: trip.id } });
-                      }}
-                      style={[styles.tripRow, { backgroundColor: theme.card, borderColor: theme.border }]}>
-                      <View style={{ flex: 1, gap: 6 }}>
+                      }}>
+                      <View style={{ flex: 1, gap: 2 }}>
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                           <Txt variant="heading" numberOfLines={1} style={{ flexShrink: 1 }}>
                             {trip.bus_name || name}
@@ -151,12 +157,12 @@ export default function RouteScreen() {
                             {time(trip.last_min)}
                           </Txt>
                         </View>
-                        <Txt variant="caption" faint numberOfLines={1}>
+                        <Txt variant="caption" dim numberOfLines={1}>
                           {stopNameById(trip.origin_id) || stopName(first)} → {stopNameById(trip.destination_id) || stopName(last)}
                         </Txt>
                       </View>
                       <Countdown min={trip.first_min} now={now} runsToday={today} />
-                    </PressableScale>
+                    </ListCard>
                     {i === 2 ? <AdBanner placement="results" /> : null}
                   </Animated.View>
                 );
@@ -171,9 +177,9 @@ export default function RouteScreen() {
 
 function Stat({ icon, value, label }: { icon: React.ComponentProps<typeof Ionicons>['name']; value: string; label: string }) {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-      <Ionicons name={icon} size={15} color="rgba(255,255,255,0.85)" />
-      <Txt variant="label" color="#fff">
+    <View style={styles.stat}>
+      <Ionicons name={icon} size={14} color={palette.lime} />
+      <Txt variant="caption" color="#fff" style={{ fontWeight: '800' }}>
         {value} {label}
       </Txt>
     </View>
@@ -181,17 +187,9 @@ function Stat({ icon, value, label }: { icon: React.ComponentProps<typeof Ionico
 }
 
 const styles = StyleSheet.create({
-  hero: { borderBottomLeftRadius: 32, borderBottomRightRadius: 32 },
+  code: { backgroundColor: palette.lime, paddingHorizontal: 12, paddingVertical: 4, borderRadius: 999 },
+  stat: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(21,18,43,0.28)', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999 },
   stopRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 10, paddingHorizontal: 4 },
   dot: { width: 14, height: 14, borderRadius: 7, borderWidth: 3 },
   vline: { position: 'absolute', top: 24, width: 2, height: 40 },
-  tripRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    padding: 14,
-    borderRadius: radius.lg,
-    borderWidth: StyleSheet.hairlineWidth,
-    marginBottom: 10,
-  },
 });

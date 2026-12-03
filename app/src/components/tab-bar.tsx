@@ -41,7 +41,7 @@ export function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
     x.set(withSpring(state.index * tabW, { damping: 18, stiffness: 180 }));
   }, [state.index, tabW, x]);
 
-  const indicator = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
+  const indicator = useAnimatedStyle(() => ({ transform: [{ translateX: x.get() }] }));
 
   return (
     <View style={[styles.wrap, { bottom: Math.max(insets.bottom, 10) }]} pointerEvents="box-none">
@@ -58,6 +58,7 @@ export function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
         {w > 0 ? (
           <Animated.View style={[styles.indicatorWrap, { width: tabW }, indicator]}>
             <View style={[styles.indicator, { backgroundColor: 'rgba(198,244,50,0.16)' }]} />
+            <View style={styles.notch} />
           </Animated.View>
         ) : null}
         {state.routes.map((route, i) => {
@@ -81,13 +82,13 @@ export function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
               <Ionicons
                 name={focused ? cfg.iconActive : cfg.icon}
                 size={22}
-                color={focused ? palette.lime : 'rgba(255,255,255,0.6)'}
+                color={focused ? palette.lime : 'rgba(255,255,255,0.68)'}
               />
               <Txt
                 variant="caption"
                 numberOfLines={1}
-                style={{ fontSize: 10.5, fontWeight: focused ? '800' : '600', marginTop: 2 }}
-                color={focused ? palette.lime : 'rgba(255,255,255,0.6)'}>
+                style={{ fontSize: 11.5, lineHeight: 16, fontWeight: focused ? '800' : '600', marginTop: 2 }}
+                color={focused ? palette.lime : 'rgba(255,255,255,0.68)'}>
                 {cfg.label}
               </Txt>
             </Pressable>
@@ -102,7 +103,7 @@ const styles = StyleSheet.create({
   wrap: { position: 'absolute', left: 14, right: 14 },
   bar: {
     flexDirection: 'row',
-    height: 64,
+    height: 66,
     borderRadius: radius.xl,
     borderWidth: StyleSheet.hairlineWidth,
     shadowOpacity: 0.18,
@@ -113,5 +114,6 @@ const styles = StyleSheet.create({
   },
   indicatorWrap: { position: 'absolute', top: 0, bottom: 0, left: 0, padding: 7 },
   indicator: { flex: 1, borderRadius: radius.lg },
+  notch: { position: 'absolute', top: 0, alignSelf: 'center', width: 24, height: 4, borderBottomLeftRadius: 4, borderBottomRightRadius: 4, backgroundColor: palette.lime },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center' },
 });

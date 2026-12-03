@@ -17,25 +17,31 @@ export function Countdown({ min, now, runsToday }: { min: number | null; now: nu
   useEffect(() => {
     pulse.set(soon ? withRepeat(withTiming(0.35, { duration: 700 }), -1, true) : 1);
   }, [soon, pulse]);
-  const dot = useAnimatedStyle(() => ({ opacity: pulse.value }));
+  const dot = useAnimatedStyle(() => ({ opacity: pulse.get() }));
 
+  // lime badge = leaving soon (the brand highlight); violet wash = later today; grey = not catchable
   let label: string;
-  let color: string;
+  let bg = theme.cardAlt;
+  let color = theme.textDim;
   if (min == null) {
     label = t('timeUnknown');
-    color = theme.textFaint;
   } else if (!runsToday) {
     label = t('notToday');
-    color = theme.textFaint;
   } else if (diff < 0) {
     label = t('departed');
-    color = theme.textFaint;
   } else if (diff === 0) {
     label = t('now');
-    color = theme.success;
+    bg = theme.highlight;
+    color = theme.onHighlight;
   } else {
     label = `${t('leavesIn')} ${n(fmtDuration(diff))}`;
-    color = diff <= 30 ? theme.success : theme.primary;
+    if (diff <= 30) {
+      bg = theme.highlight;
+      color = theme.onHighlight;
+    } else {
+      bg = theme.tint;
+      color = theme.dark ? '#CFC6FF' : theme.primary;
+    }
   }
 
   return (
@@ -44,9 +50,9 @@ export function Countdown({ min, now, runsToday }: { min: number | null; now: nu
         flexDirection: 'row',
         alignItems: 'center',
         gap: 6,
-        backgroundColor: color + '1E',
+        backgroundColor: bg,
         paddingHorizontal: 10,
-        paddingVertical: 5,
+        paddingVertical: 4,
         borderRadius: radius.pill,
       }}>
       {soon || (min != null && runsToday && diff === 0) ? (

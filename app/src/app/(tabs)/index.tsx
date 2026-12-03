@@ -14,16 +14,17 @@ import { GetAppBanner } from '@/components/get-app-banner';
 import { HeroBus } from '@/components/hero-bus';
 import { StopCombo } from '@/components/stop-combo';
 import { TAB_BAR_SPACE } from '@/components/tab-bar';
-import { Chip, haptic, OfflineBanner, PressableScale, PrimaryButton, SectionTitle, Skeleton, Txt, type IconName } from '@/components/ui';
+import { Chip, haptic, IconTile, OfflineBanner, PressableScale, PrimaryButton, SectionTitle, Skeleton, surface, Txt, type IconName } from '@/components/ui';
 import type { TKey } from '@/lib/i18n';
-import { palette, radius } from '@/lib/theme';
+import { HEADER_RADIUS, palette, radius } from '@/lib/theme';
 import { useApp } from '@/state/app-state';
 
+// featured route cards stay inside the logo's violet → pink family (plus navy)
 const ROUTE_GRADIENTS: [string, string][] = [
-  ['#FF8A3D', '#FF4D8D'],
-  ['#36B5FF', '#6C4CF1'],
-  ['#2ED3A1', '#36B5FF'],
-  ['#9B4DF3', '#FF4D8D'],
+  ['#6C4CF1', '#9B4DF3'],
+  ['#9B4DF3', '#E8438A'],
+  ['#2A1F6B', '#6C4CF1'],
+  ['#E8438A', '#FF7A59'],
 ];
 
 type DayPart = 'morning' | 'afternoon' | 'evening' | 'night';
@@ -54,7 +55,7 @@ export default function Home() {
   const [refreshing, setRefreshing] = useState(false);
   const [openField, setOpenField] = useState<'from' | 'to' | null>(null);
   const rot = useSharedValue(0);
-  const swapStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${rot.value}deg` }] }));
+  const swapStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${rot.get()}deg` }] }));
 
   const part = DAY_PARTS[dayPart(new Date().getHours())];
 
@@ -111,10 +112,10 @@ export default function Home() {
           </Animated.View>
         </View>
         <Animated.View entering={FadeInDown.springify()} style={{ marginTop: 18 }}>
-          <Txt variant="display" color="#fff" style={{ lineHeight: 42 }}>
+          <Txt variant="display" color="#fff" accessibilityRole="header">
             {t('whereTo')}
           </Txt>
-          <Txt variant="body" color="rgba(255,255,255,0.88)" style={{ marginTop: 4, lineHeight: 23 }}>
+          <Txt variant="body" color="rgba(255,255,255,0.9)" style={{ marginTop: 4 }}>
             {t(part.line)}
           </Txt>
         </Animated.View>
@@ -140,10 +141,7 @@ export default function Home() {
       {/* Search card */}
       <Animated.View entering={FadeInDown.delay(120).springify()} style={{ paddingHorizontal: 16, marginTop: -44 }}>
         <View
-          style={[
-            styles.searchCard,
-            { backgroundColor: theme.card, borderColor: theme.border, shadowColor: theme.shadow },
-          ]}>
+          style={[surface(theme, 3), styles.searchCard]}>
           <StopCombo
             label={t('from')}
             valueId={fromId}
@@ -170,9 +168,9 @@ export default function Home() {
             onPress={swap}
             accessibilityRole="button"
             accessibilityLabel={t('swap')}
-            style={[styles.swap, { backgroundColor: theme.primary, borderColor: theme.card }]}>
+            style={[styles.swap, { backgroundColor: theme.highlight, borderColor: theme.card }]}>
             <Animated.View style={swapStyle}>
-              <Ionicons name="swap-vertical" size={20} color="#fff" />
+              <Ionicons name="swap-vertical" size={20} color={theme.onHighlight} />
             </Animated.View>
           </Pressable>
           )}
@@ -182,14 +180,10 @@ export default function Home() {
             onPress={() => router.push('/buses')}
             accessibilityRole="button"
             style={[styles.busSearch, { backgroundColor: theme.cardAlt, borderColor: theme.border }]}>
-            <View style={styles.busSearchIcon}>
-              <Ionicons name="bus" size={17} color={palette.navy} />
-            </View>
+            <IconTile icon="bus" size={38} />
             <View style={{ flex: 1 }}>
-              <Txt variant="label" style={{ fontSize: 14 }}>
-                {t('searchByBus')}
-              </Txt>
-              <Txt variant="caption" faint numberOfLines={1}>
+              <Txt variant="label">{t('searchByBus')}</Txt>
+              <Txt variant="caption" dim numberOfLines={1}>
                 {t('searchByBusHint')}
               </Txt>
             </View>
@@ -206,8 +200,8 @@ export default function Home() {
         {announcement ? (
           <Animated.View entering={FadeInDown.delay(200)}>
             <View style={[styles.announce, { backgroundColor: palette.lime }]}>
-              <Ionicons name="megaphone" size={18} color="#15122B" />
-              <Txt variant="label" color="#15122B" style={{ flex: 1, lineHeight: 19 }}>
+              <Ionicons name="megaphone" size={18} color={palette.navy} />
+              <Txt variant="label" color={palette.navy} style={{ flex: 1 }}>
                 {announcement}
               </Txt>
             </View>
@@ -215,14 +209,14 @@ export default function Home() {
         ) : null}
 
         <Animated.View entering={FadeInDown.delay(180).springify()} style={styles.quickRow}>
-          <QuickTile icon="git-branch" color={palette.violet} label={t('allRoutes')} onPress={() => router.push('/routes')} />
-          <QuickTile icon="location" color={palette.pink} label={t('allStops')} onPress={() => router.push('/stops')} />
-          <QuickTile icon="heart" color={palette.orange} label={t('savedShort')} onPress={() => router.push('/saved')} />
+          <QuickTile icon="git-branch" tone="lime" label={t('allRoutes')} onPress={() => router.push('/routes')} />
+          <QuickTile icon="location" tone="tint" label={t('allStops')} onPress={() => router.push('/stops')} />
+          <QuickTile icon="heart" tone="pink" label={t('savedShort')} onPress={() => router.push('/saved')} />
         </Animated.View>
 
         {recents.length > 0 ? (
           <>
-            <SectionTitle icon="time" color={palette.sky} title={t('recentSearches')} action={t('clear')} onAction={() => { haptic('light'); app.clearRecents(); }} />
+            <SectionTitle title={t('recentSearches')} action={t('clear')} onAction={() => { haptic('light'); app.clearRecents(); }} />
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingRight: 16 }}>
               {recents.map((r, i) => (
                 <Animated.View key={`${r.from}-${r.to}`} entering={FadeInRight.delay(i * 60).springify()}>
@@ -232,8 +226,8 @@ export default function Home() {
                       setToId(r.to);
                       go(r.from, r.to);
                     }}
-                    style={[styles.recent, { backgroundColor: theme.card, borderColor: theme.border }]}>
-                    <Ionicons name="time-outline" size={16} color={theme.primary} />
+                    style={[surface(theme, 1), styles.recent]}>
+                    <IconTile icon="time" tone="tint" size={34} />
                     <View>
                       <Txt variant="label" numberOfLines={1}>
                         {stopNameById(r.from)}
@@ -253,7 +247,7 @@ export default function Home() {
 
         {featured.length > 0 ? (
           <>
-            <SectionTitle icon="flame" color={palette.orange} title={t('popularRoutes')} action={t('showAll')} onAction={() => router.push('/routes')} />
+            <SectionTitle title={t('popularRoutes')} action={t('showAll')} onAction={() => router.push('/routes')} />
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingRight: 16 }}>
               {featured.map((r, i) => (
                 <Animated.View key={r.id} entering={FadeInRight.delay(i * 80).springify()}>
@@ -265,12 +259,12 @@ export default function Home() {
                       style={styles.routeCard}>
                       <Ionicons name="bus" size={84} color="rgba(255,255,255,0.13)" style={styles.routeWatermark} />
                       <View style={styles.routeIcon}>
-                        <Ionicons name="bus" size={18} color="#fff" />
+                        <Ionicons name="bus" size={18} color={palette.navy} />
                       </View>
-                      <Txt variant="heading" color="#fff" numberOfLines={2} style={{ marginTop: 10 }}>
+                      <Txt variant="heading" color="#fff" numberOfLines={2} style={{ marginTop: 8 }}>
                         {settings.lang === 'bn' && r.name_bn ? r.name_bn : r.name}
                       </Txt>
-                      <Txt variant="caption" color="rgba(255,255,255,0.85)" style={{ marginTop: 4 }}>
+                      <Txt variant="caption" color="rgba(255,255,255,0.9)" style={{ marginTop: 2 }}>
                         {n(r.stop_ids.length)} {t('stops')}
                       </Txt>
                     </LinearGradient>
@@ -283,17 +277,17 @@ export default function Home() {
 
         {app.loadingData && routes.length === 0 ? (
           <>
-            <SectionTitle icon="flame" color={palette.orange} title={t('popularRoutes')} />
+            <SectionTitle title={t('popularRoutes')} />
             <View style={{ flexDirection: 'row', gap: 12 }}>
-              <Skeleton height={128} style={{ width: 168 }} />
-              <Skeleton height={128} style={{ width: 168 }} />
+              <Skeleton height={140} style={{ width: 168 }} />
+              <Skeleton height={140} style={{ width: 168 }} />
             </View>
           </>
         ) : null}
 
         {popularStops.length > 0 ? (
           <>
-            <SectionTitle icon="location" color={palette.pink} title={t('popularStops')} />
+            <SectionTitle title={t('popularStops')} />
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
               {popularStops.map((s) => (
                 <Chip
@@ -311,7 +305,7 @@ export default function Home() {
   );
 }
 
-function QuickTile({ icon, color, label, onPress }: { icon: IconName; color: string; label: string; onPress: () => void }) {
+function QuickTile({ icon, tone, label, onPress }: { icon: IconName; tone: 'lime' | 'tint' | 'pink'; label: string; onPress: () => void }) {
   const { theme } = useApp();
   return (
     <View style={{ flex: 1 }}>
@@ -319,11 +313,9 @@ function QuickTile({ icon, color, label, onPress }: { icon: IconName; color: str
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
-      style={[styles.quick, { backgroundColor: theme.card, borderColor: theme.border, shadowColor: theme.shadow }]}>
-      <View style={[styles.quickIcon, { backgroundColor: color + (theme.dark ? '33' : '1C') }]}>
-        <Ionicons name={icon} size={20} color={theme.dark && color === palette.violet ? theme.primary : color} />
-      </View>
-      <Txt variant="label" numberOfLines={1} style={{ marginTop: 8, lineHeight: 19 }}>
+      style={[surface(theme, 1), styles.quick]}>
+      <IconTile icon={icon} tone={tone} />
+      <Txt variant="label" numberOfLines={1} style={{ marginTop: 8 }}>
         {label}
       </Txt>
     </PressableScale>
@@ -342,12 +334,11 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     borderWidth: StyleSheet.hairlineWidth,
   },
-  busSearchIcon: { width: 36, height: 36, borderRadius: 12, backgroundColor: palette.lime, alignItems: 'center', justifyContent: 'center' },
   hero: {
     paddingHorizontal: 20,
     paddingBottom: 56,
-    borderBottomLeftRadius: 34,
-    borderBottomRightRadius: 34,
+    borderBottomLeftRadius: HEADER_RADIUS,
+    borderBottomRightRadius: HEADER_RADIUS,
     overflow: 'hidden',
   },
   heroTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
@@ -369,29 +360,10 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
   },
   quickRow: { flexDirection: 'row', gap: 10, marginTop: 4 },
-  quick: {
-    alignItems: 'center',
-    paddingVertical: 14,
-    paddingHorizontal: 6,
-    borderRadius: radius.lg,
-    borderWidth: StyleSheet.hairlineWidth,
-    shadowOpacity: 0.06,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 1,
-  },
-  quickIcon: { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  quick: { alignItems: 'center', paddingVertical: 14, paddingHorizontal: 6 },
   routeWatermark: { position: 'absolute', right: -14, bottom: -14, transform: [{ rotate: '-12deg' }] },
-  routeIcon: { width: 34, height: 34, borderRadius: 11, backgroundColor: 'rgba(255,255,255,0.22)', alignItems: 'center', justifyContent: 'center' },
-  searchCard: {
-    borderRadius: radius.xl,
-    padding: 16,
-    borderWidth: StyleSheet.hairlineWidth,
-    shadowOpacity: 0.16,
-    shadowRadius: 24,
-    shadowOffset: { width: 0, height: 12 },
-    elevation: 8,
-  },
+  routeIcon: { width: 34, height: 34, borderRadius: 11, backgroundColor: palette.lime, alignItems: 'center', justifyContent: 'center' },
+  searchCard: { borderRadius: radius.xl, padding: 16 },
   field: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 8 },
   fieldDot: { width: 14, height: 14, borderRadius: 7, borderWidth: 3.5 },
   divider: { height: StyleSheet.hairlineWidth, marginLeft: 28, marginVertical: 4 },
@@ -411,11 +383,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
     borderRadius: radius.md,
-    borderWidth: StyleSheet.hairlineWidth,
-    maxWidth: 220,
+    maxWidth: 240,
   },
-  routeCard: { width: 168, height: 132, borderRadius: radius.lg, padding: 14, justifyContent: 'flex-start', overflow: 'hidden' },
+  routeCard: { width: 168, height: 140, borderRadius: radius.lg, padding: 14, justifyContent: 'flex-start', overflow: 'hidden' },
 });
