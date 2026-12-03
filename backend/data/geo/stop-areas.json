@@ -1,1 +1,149 @@
-{}
+{
+"Adra|Purulia": {
+"block": "Kashipur",
+"district": "Purulia",
+"pincode": "723121"
+},
+"Ahmadpur|Birbhum": {
+"block": "Sainthia",
+"district": "Birbhum",
+"pincode": "731201"
+},
+"Algarah|Kalimpong": {
+"block": "Kalimpong-II",
+"district": "Kalimpong",
+"pincode": "734314"
+},
+"Alipurduar|Alipurduar": {
+"block": "Alipurduar-I",
+"district": "Alipurduar",
+"pincode": "736121"
+},
+"Amarkanan|Bankura": {
+"block": "Gangajalghati",
+"district": "Bankura",
+"pincode": "722133"
+},
+"Amtala|South 24 Parganas": {
+"block": "Bishnupur-II",
+"district": "South 24 Parganas",
+"pincode": "743337"
+},
+"Amta|Howrah": {
+"block": "Amta-I",
+"district": "Howrah",
+"pincode": "711401"
+},
+"Andal|Paschim Bardhaman": {
+"block": "Ondal",
+"district": "Paschim Bardhaman"
+},
+"Arambagh|Hooghly": {
+"block": "Arambag",
+"district": "Hooghly",
+"pincode": "712601"
+},
+"Asansol|Paschim Bardhaman": {
+"block": "Asansol Kulti Township",
+"district": "Paschim Bardhaman"
+},
+"Badkulla|Nadia": {
+"block": "Hanskhali",
+"district": "Nadia",
+"pincode": "741121"
+},
+"Bagdogra Airport|Darjeeling": {
+"block": "Naxalbari",
+"district": "Darjeeling"
+},
+"Bagdogra|Darjeeling": {
+"block": "Naxalbari",
+"district": "Darjeeling",
+"pincode": "734014"
+},
+"Baghmundi|Purulia": {
+"block": "Bagmundi",
+"district": "Purulia",
+"pincode": "723152"
+},
+"Bagula|Nadia": {
+"block": "Hanskhali",
+"district": "Nadia",
+"pincode": "741502"
+},
+"Bajkul|Purba Medinipur": {
+"block": "Bhagwanpur-II",
+"district": "Purba Medinipur",
+"pincode": "721655"
+},
+"Balarampur|Purulia": {
+"block": "Balarampur",
+"district": "Purulia",
+"pincode": null
+},
+"Balgona|Purba Bardhaman": {
+"block": "Bhatar",
+"district": "Purba Bardhaman",
+"pincode": "713125"
+},
+"Bally|Howrah": {
+"block": "Barrackpur-II",
+"district": "North 24 Parganas",
+"pincode": "700076"
+},
+"Barakar|Paschim Bardhaman": {
+"block": "Asansol Kulti Township",
+"district": "Paschim Bardhaman",
+"pincode": "713324"
+},
+"Barasat|North 24 Parganas": {
+"block": "Barasat-I",
+"district": "North 24 Parganas",
+"pincode": "700124"
+},
+"Bargachia|Howrah": {
+"block": "Jagatballavpur",
+"district": "Howrah",
+"pincode": "711408"
+},
+"Barrackpore|North 24 Parganas": {
+"block": "Barrackpur-II",
+"district": "North 24 Parganas",
+"pincode": "712104"
+},
+"Basirhat|North 24 Parganas": {
+"block": "Basirhat-I",
+"district": "North 24 Parganas",
+"pincode": "743411"
+},
+"Beldanga|Murshidabad": {
+"block": "Beldanga-I",
+"district": "Murshidabad",
+"pincode": "742189"
+},
+"Belda|Paschim Medinipur": {
+"block": "Narayangarh",
+"district": "Paschim Medinipur",
+"pincode": "721424"
+},
+"Beliatore|Bankura": {
+"block": "Barjora",
+"district": "Bankura",
+"pincode": "722203"
+},
+"Berachampa|North 24 Parganas": {
+"block": "Hugli",
+"district": "North 24 Parganas",
+"pincode": null
+},
+"Berhampore|Murshidabad": {
+"block": "Berhampore",
+"district": "Murshidabad",
+"pincode": "742102"
+},
+"Bethuadahari|Nadia": {
+"block": "Nakashipara",
+"district": "Nadia",
+"pincode": "741126"
+}
+}

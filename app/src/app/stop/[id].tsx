@@ -200,7 +200,7 @@ export default function StopScreen() {
                 <EmptyState mood="question" title={t('noRoutesHere')} />
               )
             ) : (data?.length ?? 0) > 0 ? (
-              <EmptyState mood="sleepy" title={t('noBuses')} action={t('showAll')} onAction={() => setOnlyUpcoming(false)} />
+              <EmptyState mood="sleepy" title={t('noUpcomingHere')} action={t('showAll')} onAction={() => setOnlyUpcoming(false)} />
             ) : routesHere.length > 0 ? (
               <View>
                 <Txt variant="heading">{t('routesHere')}</Txt>
