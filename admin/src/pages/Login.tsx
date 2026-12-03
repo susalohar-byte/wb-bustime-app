@@ -24,7 +24,7 @@ export function Login() {
         <div className="auth-brand">
           <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={44} height={44} />
           <div>
-            <h2>WB BusTime Admin</h2>
+            <h2>Bus Asche Admin</h2>
             <p className="muted">Sign in to manage timetables</p>
           </div>
         </div>

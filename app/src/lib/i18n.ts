@@ -1,7 +1,7 @@
 export type Lang = 'bn' | 'en';
 
 const en = {
-  appName: 'WB BusTime',
+  appName: 'Bus Asche',
   tagline: 'Every bus. Every stop. On time.',
   greetingMorning: 'Good morning',
   greetingAfternoon: 'Good afternoon',
@@ -178,7 +178,7 @@ const en = {
 export type TKey = keyof typeof en;
 
 const bn: Record<TKey, string> = {
-  appName: 'WB BusTime',
+  appName: 'বাস আসছে',
   tagline: 'সব বাস। সব স্টপ। ঠিক সময়ে।',
   greetingMorning: 'সুপ্রভাত',
   greetingAfternoon: 'শুভ দুপুর',

@@ -86,7 +86,7 @@ export default function TripScreen() {
 
   const onShare = async () => {
     const lines = stops.map((s) => `${fmtTime(s.dep_min ?? s.arr_min, settings.use24)}  ${s.stop.name}`);
-    const msg = `🚌 ${trip.bus_name ?? ''} (${trip.route_name})\n${lines.join('\n')}\n\n${config.share_text ?? 'WB BusTime'}`;
+    const msg = `🚌 ${trip.bus_name ?? ''} (${trip.route_name})\n${lines.join('\n')}\n\n${config.share_text ?? 'Bus Asche'}`;
     try {
       await Share.share({ message: msg });
     } catch {}

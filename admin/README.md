@@ -1,6 +1,6 @@
-# WB BusTime — Admin panel
+# Bus Asche — Admin panel
 
-Web admin for the WB BusTime timetable database. Built with Vite + React + TypeScript and `react-router-dom`; it talks to the
+Web admin for the Bus Asche timetable database. Built with Vite + React + TypeScript and `react-router-dom`; it talks to the
 Cloudflare Worker REST API in `../backend` (`/api/admin/*`, D1 database) through a small typed client (`src/lib/api.ts`).
 No UI kit, one stylesheet (`src/styles.css`).
 

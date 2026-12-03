@@ -1,4 +1,4 @@
-# WB BusTime — backend (Cloudflare Worker + D1)
+# Bus Asche — backend (Cloudflare Worker + D1)
 
 One Worker serves:
 - `/api/*`: JSON API for the mobile app (public, edge-cached) and the admin panel (`/api/admin/*`, Bearer token)

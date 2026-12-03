@@ -40,7 +40,7 @@ export default function SettingsTab() {
 
   const shareApp = async () => {
     try {
-      await Share.share({ message: `${config.share_text ?? 'WB BusTime — West Bengal bus timetable'} ${storeUrl}`.trim() });
+      await Share.share({ message: `${config.share_text ?? 'Bus Asche — West Bengal bus timetable'} ${storeUrl}`.trim() });
     } catch {}
   };
 

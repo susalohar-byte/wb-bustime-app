@@ -63,7 +63,7 @@ export function Dashboard() {
     <>
       <div className="hero">
         <div>
-          <h1>WB BusTime Admin</h1>
+          <h1>Bus Asche Admin</h1>
           <p>এখান থেকে বাস, রুট, স্টপ আর অ্যাপের সব সেটিংস বদলানো যায়। সেভ করলেই অ্যাপে চলে আসে।</p>
         </div>
         <Link to="/add" className="btn btn-lime btn-lg">

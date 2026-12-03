@@ -1,4 +1,4 @@
-# WB BusTime 🚌
+# Bus Asche 🚌
 
 পশ্চিমবঙ্গের সব বাসের রুট ও সময়সূচি: কোন বাস কোন স্টপে কখন পৌঁছাবে।
 *Every bus route and timetable in West Bengal, stop by stop.*

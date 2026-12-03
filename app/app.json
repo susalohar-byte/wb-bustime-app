@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "WB BusTime",
+    "name": "Bus Asche",
     "slug": "wb-bustime",
     "version": "1.4.3",
     "orientation": "portrait",
@@ -78,7 +78,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "WB BusTime uses your location to show the bus stops nearest to you.",
+          "locationWhenInUsePermission": "Bus Asche uses your location to show the bus stops nearest to you.",
           "isAndroidBackgroundLocationEnabled": false,
           "isAndroidForegroundServiceEnabled": false
         }

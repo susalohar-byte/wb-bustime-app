@@ -12,8 +12,8 @@ import { parseDays } from './db';
 import type { AppEnv } from './env';
 
 /** Change this when the app name is final. */
-export const SITE_NAME = 'WB BusTime';
-const SITE_NAME_BN = 'WB BusTime';
+export const SITE_NAME = 'Bus Asche';
+const SITE_NAME_BN = 'বাস আসছে';
 
 export const site = new Hono<AppEnv>();
 

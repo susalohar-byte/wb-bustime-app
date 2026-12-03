@@ -34,7 +34,7 @@ export function Layout() {
         <div className="brand">
           <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={32} height={32} />
           <div>
-            <div className="brand-name">WB BusTime</div>
+            <div className="brand-name">Bus Asche</div>
             <div className="brand-sub">Admin panel</div>
           </div>
         </div>
@@ -66,7 +66,7 @@ export function Layout() {
           <button className="icon-btn menu-btn" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu">
             ☰
           </button>
-          <span className="topbar-title">WB BusTime Admin</span>
+          <span className="topbar-title">Bus Asche Admin</span>
         </header>
         <main className="content">
           <Outlet />

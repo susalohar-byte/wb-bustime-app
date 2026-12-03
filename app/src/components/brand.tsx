@@ -91,14 +91,14 @@ export function BusGlyph({
   );
 }
 
-/** "WB BusTime" wordmark: lime pill "WB" + heavy white "BusTime". */
+/** "Bus Asche" wordmark: lime pill "Bus" + heavy white "Asche". */
 export function Wordmark({ size = 34, color = '#fff' }: { size?: number; color?: string }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: size * 0.22 }}>
       <View style={[styles.wb, { borderRadius: size * 0.3, paddingHorizontal: size * 0.24, paddingVertical: size * 0.04 }]}>
-        <Text style={{ color: INK, fontSize: size * 0.82, fontWeight: '900', letterSpacing: -0.5 }}>WB</Text>
+        <Text style={{ color: INK, fontSize: size * 0.82, fontWeight: '900', letterSpacing: -0.5 }}>Bus</Text>
       </View>
-      <Text style={{ color, fontSize: size, fontWeight: '900', letterSpacing: -1 }}>BusTime</Text>
+      <Text style={{ color, fontSize: size, fontWeight: '900', letterSpacing: -1 }}>Asche</Text>
     </View>
   );
 }
