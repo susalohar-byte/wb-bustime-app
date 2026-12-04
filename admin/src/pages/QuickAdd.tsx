@@ -402,7 +402,7 @@ export function QuickAdd() {
               <span>Runs on (কোন কোন দিন)</span>
               <div className="chips">
                 <button type="button" className={`chip ${days.length === 7 ? 'on' : ''}`} onClick={() => setDays(ALL_DAYS)}>
-                  Every day
+                  ✓ All days (সব দিন)
                 </button>
                 {DAY_LABELS.map((d, i) => (
                   <button

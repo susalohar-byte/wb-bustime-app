@@ -414,15 +414,19 @@ export function TripEdit() {
           <div className="field span-2">
             <span>Running days</span>
             <div className="days">
+              <button
+                type="button"
+                className={`day ${form.days.length === 7 ? 'on' : ''}`}
+                style={{ font: 'inherit', fontWeight: 650 }}
+                onClick={() => set('days', [...ALL_DAYS])}>
+                ✓ All days (সব দিন)
+              </button>
               {DAY_LABELS.map((lbl, d) => (
                 <label key={d} className={`day ${form.days.includes(d) ? 'on' : ''}`}>
                   <input type="checkbox" checked={form.days.includes(d)} onChange={() => toggleDay(d)} />
                   {lbl}
                 </label>
               ))}
-              <button type="button" className="btn btn-sm" onClick={() => set('days', [...ALL_DAYS])}>
-                Daily
-              </button>
               <button type="button" className="btn btn-sm" onClick={() => set('days', [1, 2, 3, 4, 5, 6])}>
                 Mon–Sat
               </button>

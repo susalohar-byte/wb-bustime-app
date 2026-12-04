@@ -201,7 +201,7 @@ export default function AddBusScreen() {
 
             {label(t('addBusDays'), '3')}
             <View style={styles.wrap}>
-              <Chip label={t('everyDay')} active={days.length === 7} onPress={() => setDays([0, 1, 2, 3, 4, 5, 6])} />
+              <Chip label={t('allDays')} icon="checkmark-done" active={days.length === 7} onPress={() => setDays([0, 1, 2, 3, 4, 5, 6])} />
               {WEEKDAYS[settings.lang].map((d, i) => (
                 <Chip
                   key={i}
