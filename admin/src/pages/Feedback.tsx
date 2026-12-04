@@ -3,7 +3,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { api, qs } from '../lib/api';
 import { errorMessage } from '../lib/errors';
 import { formatDateTime } from '../lib/util';
-import { parseSuggestedBus } from '../lib/newBus';
+import { parseSuggestedBus, type SuggestedBus } from '../lib/newBus';
+import { parseHHMM, rollOver } from '../lib/time';
+import type { ImportResult, ImportRow, Stop } from '../lib/types';
 import type { FeedbackKind, FeedbackRow, FeedbackStatus } from '../lib/types';
 import { Badge, Empty, ErrorBox, Loading, PageHeader, Pagination } from '../components/States';
 import { useConfirm } from '../components/Confirm';
@@ -20,6 +22,53 @@ const PAGE_SIZE = 20;
 
 export function FeedbackPage() {
   const navigate = useNavigate();
+  const [approving, setApproving] = useState<string | null>(null);
+
+  /** One tap: add the suggested bus exactly as sent. Anything unclear opens the form to fix by hand instead. */
+  const approve = async (r: FeedbackRow, bus: SuggestedBus) => {
+    const edit = (why: string) => {
+      toast.info(why);
+      navigate('/add', { state: { suggested: bus, feedbackId: r.id } });
+    };
+    if (!bus.busName.trim()) return edit('The bus has no name — write it, then save.');
+    if (bus.stops.length < 2 || !bus.stops[0]!.time) return edit('The first stop needs a time — check it, then save.');
+    setApproving(r.id);
+    try {
+      const found: Stop[] = [];
+      for (const s of bus.stops) {
+        const term = s.name.trim().toLowerCase();
+        const res = await api.get<{ rows: Stop[] }>(`/api/admin/stops${qs({ q: term, page: 1, limit: 50 })}`);
+        const hit = res.rows.filter((x) => x.name.trim().toLowerCase() === term);
+        // an unknown place, or a name shared by two places, needs a person to decide
+        if (hit.length !== 1) return edit(`“${s.name}” ${hit.length ? 'matches more than one stop' : 'is not a stop yet'} — fix it, then save.`);
+        found.push(hit[0]!);
+      }
+      const times = rollOver(bus.stops.map((s) => (s.time ? parseHHMM(s.time) : null)));
+      const key = `fb-${r.id}`;
+      const rows: ImportRow[] = found.map((st, i) => ({
+        trip_key: key,
+        route_name: `${found[0]!.name} – ${found[found.length - 1]!.name}`,
+        bus_name: bus.busName.trim(),
+        bus_type: bus.busType,
+        operator: 'Private',
+        direction: 'up',
+        days: bus.days,
+        stop_name: st.name,
+        stop_name_bn: st.name_bn,
+        district: st.district,
+        pincode: st.pincode ?? null,
+        time_min: times[i] ?? null,
+      }));
+      const result = await api.post<ImportResult>('/api/admin/import', { rows });
+      await api.patch(`/api/admin/feedback/${r.id}`, { status: 'resolved' });
+      toast.success(`${bus.busName} approved — ${result.trip_stops_created} stop times are now in the app`);
+      void load();
+    } catch (e) {
+      toast.error(errorMessage(e));
+    } finally {
+      setApproving(null);
+    }
+  };
   const toast = useToast();
   const confirm = useConfirm();
   const [status, setStatus] = useState<FeedbackStatus | 'all'>('new');
@@ -133,9 +182,15 @@ export function FeedbackPage() {
                         ))}
                       </ol>
                       {bus.note && <p className="muted small">Note: {bus.note}</p>}
-                      <button className="btn btn-primary btn-sm" onClick={() => navigate('/add', { state: { suggested: bus, feedbackId: r.id } })}>
-                        ＋ Check and add this bus
-                      </button>
+                      <div className="row gap wrap">
+                        <button className="btn btn-primary btn-sm" disabled={approving === r.id} onClick={() => void approve(r, bus)}>
+                          ✓ Approve — show in the app
+                        </button>
+                        <button className="btn btn-sm" onClick={() => navigate('/add', { state: { suggested: bus, feedbackId: r.id } })}>
+                          ✏️ Edit first
+                        </button>
+                      </div>
+                      <span className="muted small">মঞ্জুর (Approve) করলে তবেই বাসটা অ্যাপে দেখাবে।</span>
                     </div>
                   );
                 })()}
