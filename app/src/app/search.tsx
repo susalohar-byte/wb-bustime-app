@@ -198,10 +198,7 @@ export default function SearchScreen() {
                   hint={t('noBusesHint')}
                   action={t('reportMissing')}
                   onAction={() =>
-                    router.push({
-                      pathname: '/report',
-                      params: { kind: 'missing_bus', stopId: from, context: `${stopNameById(from)} → ${stopNameById(to)}` },
-                    })
+                    router.push({ pathname: '/add-bus', params: { from, to } })
                   }
                 />
               </View>

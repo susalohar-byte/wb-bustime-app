@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { api, qs } from '../lib/api';
 import { errorMessage } from '../lib/errors';
 import { formatDateTime } from '../lib/util';
+import { parseSuggestedBus } from '../lib/newBus';
 import type { FeedbackKind, FeedbackRow, FeedbackStatus } from '../lib/types';
 import { Badge, Empty, ErrorBox, Loading, PageHeader, Pagination } from '../components/States';
 import { useConfirm } from '../components/Confirm';
@@ -18,6 +19,7 @@ const STATUS_TONE: Record<FeedbackStatus, 'red' | 'amber' | 'green'> = { new: 'r
 const PAGE_SIZE = 20;
 
 export function FeedbackPage() {
+  const navigate = useNavigate();
   const toast = useToast();
   const confirm = useConfirm();
   const [status, setStatus] = useState<FeedbackStatus | 'all'>('new');
@@ -112,7 +114,31 @@ export function FeedbackPage() {
                   <Badge tone="blue">{KIND_LABEL[r.kind] ?? r.kind}</Badge>
                   <span className="muted small">{formatDateTime(r.created_at)}</span>
                 </div>
-                <p className="feedback-message">{r.message}</p>
+                {(() => {
+                  const bus = parseSuggestedBus(r.message);
+                  if (!bus) return <p className="feedback-message">{r.message}</p>;
+                  return (
+                    <div className="suggested-bus">
+                      <div className="row gap wrap">
+                        <strong>🚌 {bus.busName || 'Unnamed bus'}</strong>
+                        <Badge tone="teal">{bus.busType}</Badge>
+                        <Badge tone="gray">{bus.by === 'owner' ? 'from bus owner / staff' : 'from a passenger'}</Badge>
+                      </div>
+                      <ol className="suggested-stops">
+                        {bus.stops.map((s, i) => (
+                          <li key={i}>
+                            <span>{s.name}</span>
+                            <span className="mono">{s.time || '—'}</span>
+                          </li>
+                        ))}
+                      </ol>
+                      {bus.note && <p className="muted small">Note: {bus.note}</p>}
+                      <button className="btn btn-primary btn-sm" onClick={() => navigate('/add', { state: { suggested: bus, feedbackId: r.id } })}>
+                        ＋ Check and add this bus
+                      </button>
+                    </div>
+                  );
+                })()}
                 <div className="feedback-links small">
                   {r.trip_id && r.trip_route_name !== null && (
                     <span>

@@ -94,6 +94,7 @@ export default function SettingsTab() {
         <Card style={{ paddingVertical: 4 }}>
           <Row icon="star" tone="lime" text={t('rateApp')} onPress={rate} />
           <Row icon="share-social" tone="tint" text={t('shareApp')} onPress={shareApp} />
+          <Row icon="add-circle" tone="lime" text={t('addBusCard')} onPress={() => router.push('/add-bus')} />
           <Row
             icon="chatbubble-ellipses"
             tone="pink"

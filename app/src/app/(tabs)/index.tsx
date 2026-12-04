@@ -218,6 +218,20 @@ export default function Home() {
             </View>
             <Ionicons name="chevron-forward" size={18} color={theme.textFaint} />
           </PressableScale>
+          <PressableScale
+            scaleTo={0.97}
+            onPress={() => router.push('/add-bus')}
+            accessibilityRole="button"
+            style={[styles.busSearch, { backgroundColor: theme.cardAlt, borderColor: theme.border }]}>
+            <IconTile icon="add" size={38} tone="lime" />
+            <View style={{ flex: 1 }}>
+              <Txt variant="label">{t('addBusCard')}</Txt>
+              <Txt variant="caption" dim numberOfLines={1}>
+                {t('addBusCardHint')}
+              </Txt>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={theme.textFaint} />
+          </PressableScale>
         </View>
       </Animated.View>
 

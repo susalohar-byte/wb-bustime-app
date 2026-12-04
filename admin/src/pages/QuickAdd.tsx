@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { api } from '../lib/api';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { api, qs } from '../lib/api';
 import { errorMessage } from '../lib/errors';
 import { formatTime12, minToHHMM, parseHHMM, rollOver } from '../lib/time';
 import { ALL_DAYS, BUS_TYPES, BUS_TYPE_LABELS, DAY_LABELS, type BusType, type ImportResult, type ImportRow, type RouteDetail, type RouteRow, type Stop } from '../lib/types';
 import { ErrorBox, Loading, PageHeader, Spinner } from '../components/States';
 import { StopPicker } from '../components/StopPicker';
+import type { SuggestedBus } from '../lib/newBus';
 import { useToast } from '../components/Toast';
 
 interface Line {
@@ -26,6 +27,11 @@ const OPERATORS = ['Private', 'SBSTC', 'NBSTC', 'WBTC', 'CSTC'];
 export function QuickAdd() {
   const toast = useToast();
   const [params] = useSearchParams();
+  // a bus suggested from the app (opened from the Feedback page): the form starts filled in
+  const incoming = useLocation().state as { suggested?: SuggestedBus; feedbackId?: string } | null;
+  const [suggested] = useState(incoming?.suggested ?? null);
+  const [feedbackId] = useState(incoming?.feedbackId ?? null);
+  const [unknownStops, setUnknownStops] = useState<string[]>([]);
   const [routes, setRoutes] = useState<RouteRow[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -74,6 +80,36 @@ export function QuickAdd() {
       setLoadingStops(false);
     }
   };
+
+  useEffect(() => {
+    if (!suggested) return;
+    setBusName(suggested.busName);
+    setBusType(suggested.busType);
+    setDays(suggested.days);
+    setNewRoute(true);
+    let cancelled = false;
+    void (async () => {
+      const found: Line[] = [];
+      const missing: string[] = [];
+      for (const s of suggested.stops) {
+        const term = s.name.trim().toLowerCase();
+        try {
+          const res = await api.get<{ rows: Stop[] }>(`/api/admin/stops${qs({ q: term, page: 1, limit: 50 })}`);
+          const hit = res.rows.find((x) => x.name.trim().toLowerCase() === term || (x.name_bn ?? '').trim() === s.name.trim());
+          if (hit && !found.some((l) => l.stop.id === hit.id)) found.push({ stop: hit, offset: 0, time: s.time, skip: false });
+          else if (!hit) missing.push(`${s.name}${s.time ? ` (${s.time})` : ''}`);
+        } catch {
+          missing.push(s.name);
+        }
+      }
+      if (cancelled) return;
+      setLines(found);
+      setUnknownStops(missing);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [suggested]);
 
   // deep link: /add?route=<id> (from the Routes and Trips pages)
   const wanted = params.get('route');
@@ -167,6 +203,8 @@ export function QuickAdd() {
     setSaving(true);
     try {
       const result = await api.post<ImportResult>('/api/admin/import', { rows });
+      // the suggestion is dealt with: close it in the Feedback list
+      if (feedbackId) await api.patch(`/api/admin/feedback/${feedbackId}`, { status: 'resolved' }).catch(() => undefined);
       setSaved({ result, name: busName.trim() });
       toast.success(`Saved ${busName.trim()}`);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -225,6 +263,16 @@ export function QuickAdd() {
   return (
     <>
       <PageHeader title="Add a bus" subtitle="বাস যোগ করুন — ৩টে সহজ ধাপ: রুট → বাসের নাম → কোন স্টপে কটায়" />
+      {suggested && (
+        <div className="alert alert-warn" style={{ display: 'block' }}>
+          <strong>অ্যাপ থেকে পাঠানো বাস।</strong> নাম, স্টপ আর সময় মিলিয়ে দেখে তবেই সেভ করুন।
+          {unknownStops.length > 0 && (
+            <div className="small" style={{ marginTop: 4 }}>
+              এই স্টপগুলো ডেটাবেসে পাওয়া যায়নি, নিচে খুঁজে বা নতুন বানিয়ে ঠিক জায়গায় যোগ করুন: <strong>{unknownStops.join(' • ')}</strong>
+            </div>
+          )}
+        </div>
+      )}
       <div className="steps-bar">
         {['Route', 'Bus', 'Times'].map((label, i) => (
           <div key={label} className={`step-pill ${step === i + 1 ? 'on' : step > i + 1 ? 'done' : ''}`}>
