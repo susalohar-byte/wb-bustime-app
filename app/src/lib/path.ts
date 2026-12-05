@@ -50,18 +50,21 @@ export function estimateTimes(
 ): TripStop[] {
   const known = (s: TripStop) => s.dep_min ?? s.arr_min;
   if (!stops.some((s) => known(s) == null) || !stops.some((s) => known(s) != null)) return stops;
-  // cumulative road distance; null once a position is missing
+  // cumulative road distance. A stop whose position is unknown gets no distance (so no estimate),
+  // but the chain carries on from the last located stop instead of breaking for everything after it.
   const cum: (number | null)[] = [];
   let prev: Coord | null = null;
-  let total: number | null = 0;
-  stops.forEach((s, i) => {
+  let total = 0;
+  for (const s of stops) {
     const c = coordOf(s.stop);
-    if (i === 0) total = c ? 0 : null;
-    else if (total != null && c && prev) total += distanceKm(prev, c) * ROAD_FACTOR;
-    else total = null;
+    if (!c) {
+      cum.push(null);
+      continue;
+    }
+    if (prev) total += distanceKm(prev, c) * ROAD_FACTOR;
     cum.push(total);
-    if (c) prev = c;
-  });
+    prev = c;
+  }
   const out = stops.map((s) => ({ ...s }));
   let lastKnown = -1;
   for (let i = 0; i < out.length; i++) {

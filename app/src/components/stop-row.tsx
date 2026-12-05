@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import React from 'react';
 import { View } from 'react-native';
 
+import { stopArea } from '@/lib/geo';
 import type { Stop } from '@/lib/types';
 import { useApp } from '@/state/app-state';
 
@@ -18,7 +19,7 @@ export function StopRow({ stop, onPress, right }: { stop: Stop; onPress: () => v
           {stopName(stop)}
         </Txt>
         <Txt variant="caption" dim numberOfLines={1}>
-          {[secondary, districtName(stop.district), stop.pincode ? n(stop.pincode) : null].filter(Boolean).join(' • ')}
+          {[secondary, districtName(stop.district), stopArea(stop).pincode ? n(stopArea(stop).pincode ?? '') : null].filter(Boolean).join(' • ')}
         </Txt>
       </View>
       {right ?? <Ionicons name="chevron-forward" size={18} color={theme.textFaint} />}

@@ -1,3 +1,4 @@
+import { stopArea } from './geo';
 import type { Stop } from './types';
 
 const norm = (s: string) =>
@@ -23,7 +24,8 @@ export function filterStops(stops: Stop[], query: string, limit = 200): Stop[] {
     else if (en.split(' ').some((w) => w.startsWith(q))) score = 60;
     else if (en.includes(q) || bn.includes(q)) score = 40;
     else if (d.startsWith(q)) score = 20;
-    else if (s.pincode && /^\d{3,6}$/.test(q) && s.pincode.startsWith(q)) score = 30;
+    else if (/^\d{3,6}$/.test(q) && (stopArea(s).pincode ?? '').startsWith(q)) score = 30;
+    else if (q.length >= 3 && norm(stopArea(s).block ?? '').startsWith(q)) score = 15;
     if (score >= 0) scored.push({ s, score: score + (s.is_popular ? 5 : 0) });
   }
   scored.sort((a, b) => b.score - a.score || a.s.name.localeCompare(b.s.name));

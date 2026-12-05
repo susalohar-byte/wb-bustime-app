@@ -130,7 +130,18 @@ export default function RouteScreen() {
               ))}
             </Card>
           ) : trips.length === 0 ? (
-            <EmptyState mood="sleepy" title={t('noBuses')} />
+            <EmptyState
+              mood="sleepy"
+              title={t('noTripsOnRoute')}
+              hint={t('noTripsOnRouteHint')}
+              action={t('addBusCard')}
+              onAction={() =>
+                router.push({
+                  pathname: '/add-bus',
+                  params: tab === 'down' ? { from: last?.id ?? '', to: first?.id ?? '' } : { from: first?.id ?? '', to: last?.id ?? '' },
+                })
+              }
+            />
           ) : (
             <View style={{ marginTop: 14 }}>
               {trips.map((trip, i) => {
