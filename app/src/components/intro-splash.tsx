@@ -1,4 +1,3 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import React, { useEffect, useRef } from 'react';
 import { AccessibilityInfo, Pressable, StyleSheet, useColorScheme, useWindowDimensions, View } from 'react-native';
 import Animated, {
@@ -17,16 +16,20 @@ import { useApp } from '@/state/app-state';
 import { BusGlyph, Wordmark } from './brand';
 
 /** Total length of the intro, including the fade-out. */
-const TOTAL_MS = 2700;
-const EXIT_AT = 2360;
+/** The bus first stands still, exactly as on the native splash, so the two screens read as one. */
+const HOLD = 650;
+const TOTAL_MS = 2900 + HOLD;
+const EXIT_AT = 2560 + HOLD;
 /** When the bus stops cruising and drives off to the right. */
-const LEAVE_AT = 1950;
+const LEAVE_AT = 2150 + HOLD;
 /** Hard upper bound: whatever happens (busy JS thread, animation hiccup), the intro is gone by then. */
-const FAILSAFE_MS = 3800;
+const FAILSAFE_MS = 4800;
 /** How far the bus rises to make room for the wordmark. */
 const LIFT = 56;
 /** Width of one repeat of the roadside scenery. */
 const SCENE_W = 440;
+/** Width of one repeat of the far hills. */
+const HILLS_W = 560;
 /** The bus grows from the native-splash size to this scale while it rises onto the road. */
 const GROW = 1.75;
 
@@ -49,7 +52,7 @@ export function IntroSplash({ onDone }: { onDone: () => void }) {
   const { width } = useWindowDimensions();
   const finished = useRef(false);
 
-  const bg = useSharedValue(0);
+  const far = useSharedValue(0);
   const busY = useSharedValue(0);
   const busX = useSharedValue(0);
   const tilt = useSharedValue(0);
@@ -71,23 +74,29 @@ export function IntroSplash({ onDone }: { onDone: () => void }) {
       onDone();
     };
 
-    bg.set(withTiming(1, { duration: 320 }));
+    // 1) stand still (same picture as the native splash)  2) engine starts: a little hop, wheels turn
+    // 3) the bus rises onto the road while the scenery fades in  4) cruise  5) drive off
     busY.set(
-      withSequence(
-        withTiming(-14, { duration: 160, easing: Easing.out(Easing.quad) }),
-        withTiming(0, { duration: 170, easing: Easing.in(Easing.quad) }),
-        withDelay(40, withTiming(-LIFT, { duration: 380, easing: Easing.out(Easing.back(1.6)) })),
+      withDelay(
+        HOLD,
+        withSequence(
+          withTiming(-10, { duration: 150, easing: Easing.out(Easing.quad) }),
+          withTiming(0, { duration: 160, easing: Easing.in(Easing.quad) }),
+          withDelay(40, withTiming(-LIFT, { duration: 420, easing: Easing.out(Easing.back(1.4)) })),
+        ),
       ),
     );
-    grow.set(withDelay(370, withTiming(1, { duration: 380, easing: Easing.out(Easing.cubic) })));
-    wheel.set(withRepeat(withTiming(360, { duration: 420, easing: Easing.linear }), -1, false));
-    dash.set(withRepeat(withTiming(1, { duration: 260, easing: Easing.linear }), -1, false));
-    scene.set(withRepeat(withTiming(1, { duration: 1500, easing: Easing.linear }), -1, false));
+    grow.set(withDelay(HOLD + 350, withTiming(1, { duration: 420, easing: Easing.out(Easing.cubic) })));
+    wheel.set(withDelay(HOLD, withRepeat(withTiming(360, { duration: 420, easing: Easing.linear }), -1, false)));
+    dash.set(withDelay(HOLD, withRepeat(withTiming(1, { duration: 260, easing: Easing.linear }), -1, false)));
+    scene.set(withDelay(HOLD, withRepeat(withTiming(1, { duration: 1500, easing: Easing.linear }), -1, false)));
+    // far hills and clouds drift much slower than the roadside (parallax)
+    far.set(withDelay(HOLD, withRepeat(withTiming(1, { duration: 9000, easing: Easing.linear }), -1, false)));
     // engine rumble: a small, quick bob once the bus is on the road
-    bob.set(withDelay(760, withRepeat(withSequence(withTiming(1, { duration: 150 }), withTiming(0, { duration: 150 })), -1, false)));
-    road.set(withDelay(260, withTiming(1, { duration: 420, easing: Easing.out(Easing.cubic) })));
-    word.set(withDelay(520, withTiming(1, { duration: 380, easing: Easing.out(Easing.back(1.4)) })));
-    tag.set(withDelay(780, withTiming(1, { duration: 320, easing: Easing.out(Easing.quad) })));
+    bob.set(withDelay(HOLD + 780, withRepeat(withSequence(withTiming(1, { duration: 150 }), withTiming(0, { duration: 150 })), -1, false)));
+    road.set(withDelay(HOLD + 260, withTiming(1, { duration: 460, easing: Easing.out(Easing.cubic) })));
+    word.set(withDelay(HOLD + 620, withTiming(1, { duration: 380, easing: Easing.out(Easing.back(1.4)) })));
+    tag.set(withDelay(HOLD + 880, withTiming(1, { duration: 320, easing: Easing.out(Easing.quad) })));
     // drive off: lean back, then accelerate out to the right
     tilt.set(withDelay(LEAVE_AT - 40, withSequence(withTiming(-6, { duration: 140 }), withTiming(0, { duration: 260 }))));
     busX.set(withDelay(LEAVE_AT, withTiming(width, { duration: 440, easing: Easing.in(Easing.cubic) })));
@@ -106,10 +115,12 @@ export function IntroSplash({ onDone }: { onDone: () => void }) {
       clearTimeout(done);
       clearTimeout(failsafe);
     };
-  }, [onDone, width, bg, busY, busX, tilt, wheel, road, word, tag, exit, grow, dash, bob, scene]);
+  }, [onDone, width, far, busY, busX, tilt, wheel, road, word, tag, exit, grow, dash, bob, scene]);
 
   const rootStyle = useAnimatedStyle(() => ({ opacity: 1 - exit.get() }));
-  const gradStyle = useAnimatedStyle(() => ({ opacity: bg.get() }));
+  const skyStyle = useAnimatedStyle(() => ({ opacity: road.get() }));
+  const hillStyle = useAnimatedStyle(() => ({ opacity: road.get(), transform: [{ translateX: -far.get() * HILLS_W }] }));
+  const cloudStyle = useAnimatedStyle(() => ({ transform: [{ translateX: -far.get() * 2 * width }] }));
   const stageStyle = useAnimatedStyle(() => ({ transform: [{ scale: 1 + exit.get() * 0.06 }] }));
   const busStyle = useAnimatedStyle(() => ({
     transform: [
@@ -135,7 +146,6 @@ export function IntroSplash({ onDone }: { onDone: () => void }) {
 
   const night = scheme === 'dark';
   const startColor = night ? '#0B0918' : palette.violet;
-  const gradient: [string, string, string] = night ? ['#1A1240', '#3B22B8', '#6C2FD1'] : ['#6C4CF1', '#9B4DF3', '#FF4D8D'];
   const busSize = 80;
   const busH = busSize * 0.41;
   // where the wheels touch down once the bus has risen and grown (relative to the bus row's top)
@@ -152,15 +162,33 @@ export function IntroSplash({ onDone }: { onDone: () => void }) {
         }}
         accessibilityRole="button"
         accessibilityLabel={t('appName')}>
-        <Animated.View style={[StyleSheet.absoluteFill, gradStyle]}>
-          <LinearGradient colors={gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
-          <View style={[styles.glow, { top: '18%', right: -60 }]} />
-          <View style={[styles.glow, { bottom: '14%', left: -80, backgroundColor: 'rgba(198,244,50,0.14)' }]} />
+        {/* sky: a lime sun and slow clouds, on the same flat colour as the splash */}
+        <Animated.View style={[StyleSheet.absoluteFill, skyStyle]} pointerEvents="none">
+          <View style={styles.sun} />
+          <Animated.View style={[{ position: 'absolute', top: '22%', left: 0, flexDirection: 'row' }, cloudStyle]}>
+            {[0, 1, 2].map((k) => (
+              <View key={k} style={{ width, height: 60 }}>
+                <View style={[styles.cloud, { left: width * 0.12, top: 6, width: 86 }]} />
+                <View style={[styles.cloud, { left: width * 0.2, top: 0, width: 48, opacity: 0.7 }]} />
+                <View style={[styles.cloud, { left: width * 0.66, top: 30, width: 64, opacity: 0.6 }]} />
+              </View>
+            ))}
+          </Animated.View>
         </Animated.View>
 
         <Animated.View style={[StyleSheet.absoluteFill, styles.center, stageStyle]}>
           {/* the bus sits exactly at the screen centre, like the native splash icon */}
           <View style={{ width: '100%', alignItems: 'center', height: busH }}>
+            {/* far hills, drifting slowly behind everything */}
+            <Animated.View style={[styles.hills, { top: groundY - 8 - 70 }, hillStyle]}>
+              {[0, 1, 2].map((k) => (
+                <View key={k} style={{ width: HILLS_W, height: 70 }}>
+                  <View style={[styles.hill, { left: -20, width: 240, height: 240, bottom: -180 }]} />
+                  <View style={[styles.hill, { left: 170, width: 300, height: 300, bottom: -238, backgroundColor: 'rgba(255,255,255,0.07)' }]} />
+                  <View style={[styles.hill, { left: 380, width: 200, height: 200, bottom: -156 }]} />
+                </View>
+              ))}
+            </Animated.View>
             {/* roadside trees and a bus-stop sign streaming past */}
             <Animated.View style={[styles.scene, { top: groundY - 8 - 46 }, sceneStyle]}>
               {[0, 1].map((k) => (
@@ -214,7 +242,10 @@ export function IntroSplash({ onDone }: { onDone: () => void }) {
 const styles = StyleSheet.create({
   center: { alignItems: 'center', justifyContent: 'center' },
   textBlock: { position: 'absolute', top: '50%', left: 0, right: 0, alignItems: 'center', paddingHorizontal: 28 },
-  glow: { position: 'absolute', width: 220, height: 220, borderRadius: 110, backgroundColor: 'rgba(255,255,255,0.10)' },
+  sun: { position: 'absolute', top: '13%', right: 44, width: 54, height: 54, borderRadius: 27, backgroundColor: 'rgba(198,244,50,0.85)' },
+  cloud: { position: 'absolute', height: 16, borderRadius: 8, backgroundColor: 'rgba(255,255,255,0.28)' },
+  hills: { position: 'absolute', left: 0, flexDirection: 'row', height: 70, overflow: 'hidden' },
+  hill: { position: 'absolute', borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.10)' },
   road: {
     position: 'absolute',
     left: -40,

@@ -74,9 +74,14 @@ export function ScreenHeader({
 function HeaderDecor() {
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
-      <View style={[styles.blob, { width: 180, height: 180, top: -70, right: -50, backgroundColor: 'rgba(255,255,255,0.10)' }]} />
-      <View style={[styles.blob, { width: 120, height: 120, bottom: -60, left: -40, backgroundColor: 'rgba(198,244,50,0.14)' }]} />
-      <View style={[styles.blob, { width: 64, height: 64, bottom: 18, right: 70, backgroundColor: 'rgba(255,255,255,0.07)' }]} />
+      <View style={[styles.blob, { width: 190, height: 190, top: -80, right: -50, backgroundColor: 'rgba(255,255,255,0.09)' }]} />
+      <View style={[styles.blob, { width: 110, height: 110, top: -30, right: 40, backgroundColor: 'rgba(255,255,255,0.06)' }]} />
+      <View style={[styles.blob, { width: 130, height: 130, bottom: -70, left: -45, backgroundColor: 'rgba(198,244,50,0.16)' }]} />
+      {/* the bus's own colours as a small accent: lime + pink stripes along the bottom edge */}
+      <View style={{ position: 'absolute', left: 22, bottom: 9, flexDirection: 'row', gap: 5 }}>
+        <View style={{ width: 26, height: 4, borderRadius: 2, backgroundColor: '#C6F432' }} />
+        <View style={{ width: 10, height: 4, borderRadius: 2, backgroundColor: '#FF4D8D' }} />
+      </View>
     </View>
   );
 }

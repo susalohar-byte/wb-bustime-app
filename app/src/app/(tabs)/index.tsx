@@ -24,10 +24,10 @@ import { useApp } from '@/state/app-state';
 
 // featured route cards stay inside the logo's violet → pink family (plus navy)
 const ROUTE_GRADIENTS: [string, string][] = [
-  ['#6C4CF1', '#9B4DF3'],
-  ['#9B4DF3', '#E8438A'],
-  ['#2A1F6B', '#6C4CF1'],
-  ['#E8438A', '#FF7A59'],
+  ['#6C4CF1', '#5A3BE0'],
+  ['#1D1640', '#3A2C8C'],
+  ['#4B2FD6', '#6C4CF1'],
+  ['#2A1F6B', '#4B2FD6'],
 ];
 
 type DayPart = 'morning' | 'afternoon' | 'evening' | 'night';

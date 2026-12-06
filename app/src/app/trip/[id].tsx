@@ -175,7 +175,7 @@ export default function TripScreen() {
               {today && progress.state === 'running' && stops.length > 1 ? (
                 <View style={[styles.track, { backgroundColor: theme.cardAlt }]}>
                   <LinearGradient
-                    colors={[theme.primary, palette.pink]}
+                    colors={[theme.primary, palette.lime]}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 0 }}
                     style={[styles.trackFill, { width: `${Math.max(4, Math.min(100, (progress.pos / (stops.length - 1)) * 100))}%` }]}

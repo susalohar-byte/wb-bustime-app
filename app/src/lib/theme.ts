@@ -62,7 +62,8 @@ export const lightTheme: Theme = {
   success: '#13B886',
   danger: palette.red,
   warning: '#E89A00',
-  heroGradient: ['#6C4CF1', '#9B4DF3', '#FF4D8D'],
+  // one flat colour — the logo's purple — on every header (kept as a 3-stop list for LinearGradient)
+  heroGradient: ['#6C4CF1', '#6C4CF1', '#6C4CF1'],
   cardGradient: ['#FFFFFF', '#F7F4FF'],
   shadow: '#4B2FD6',
   tint: '#EFEBFF',
@@ -91,7 +92,7 @@ export const darkTheme: Theme = {
   success: palette.mint,
   danger: palette.red,
   warning: palette.amber,
-  heroGradient: ['#3B22B8', '#6C2FD1', '#C2307A'],
+  heroGradient: ['#4B2FD6', '#4B2FD6', '#4B2FD6'],
   cardGradient: ['#1B1633', '#16122B'],
   shadow: '#000000',
   tint: '#2A2158',

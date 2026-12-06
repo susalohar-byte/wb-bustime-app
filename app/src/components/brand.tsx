@@ -139,7 +139,7 @@ function Blob({ spec, active }: { spec: BlobSpec; active: boolean }) {
 const DEFAULT_BLOBS: BlobSpec[] = [
   { size: 190, top: -50, right: -40, color: 'rgba(255,255,255,0.12)', dx: -18, dy: 14, duration: 5200 },
   { size: 150, top: 110, left: -70, color: 'rgba(198,244,50,0.18)', dx: 22, dy: -10, duration: 6400 },
-  { size: 90, bottom: 30, right: 40, color: 'rgba(255,77,141,0.22)', dx: -14, dy: -16, duration: 4600 },
+  { size: 90, bottom: 30, right: 40, color: 'rgba(255,255,255,0.10)', dx: -14, dy: -16, duration: 4600 },
 ];
 
 /** Soft drifting circles for gradient backgrounds. Animated on the UI thread; pass active={false} to pause. */

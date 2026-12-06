@@ -526,7 +526,7 @@ export function PrimaryButton({
   loading?: boolean;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
-  /** violet → pink brand gradient fill */
+  /** solid brand purple fill (a touch deeper at the far corner) */
   gradient?: boolean;
 }) {
   const { theme } = useApp();
@@ -557,7 +557,7 @@ export function PrimaryButton({
       ]}>
       {gradient ? (
         <LinearGradient
-          colors={[palette.violet, '#9B4DF3', '#E8438A']}
+          colors={[palette.violet, palette.violet, palette.violetDeep]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={[StyleSheet.absoluteFill, { borderRadius: radius.md }]}
