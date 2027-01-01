@@ -40,7 +40,7 @@ export function UpdateGate() {
     <FullScreen>
       <View style={styles.center}>
         <Wordmark size={22} />
-        <Animated.View entering={FadeInDown.springify()} style={{ marginTop: 28 }}>
+        <Animated.View entering={FadeInDown.duration(220)} style={{ marginTop: 28 }}>
           <BusMascot onGradient mood="driving" icon="arrow-up" size={96} />
         </Animated.View>
         <Txt variant="title" color="#fff" style={{ textAlign: 'center', marginTop: 20 }}>
@@ -66,7 +66,7 @@ export function MaintenanceGate() {
     <FullScreen>
       <View style={styles.center}>
         <Wordmark size={22} />
-        <Animated.View entering={FadeInDown.springify()} style={{ marginTop: 28 }}>
+        <Animated.View entering={FadeInDown.duration(220)} style={{ marginTop: 28 }}>
           <BusMascot onGradient mood="sleepy" icon="construct" size={96} />
         </Animated.View>
         <Txt variant="title" color="#fff" style={{ textAlign: 'center', marginTop: 20 }}>

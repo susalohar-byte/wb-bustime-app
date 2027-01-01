@@ -36,7 +36,7 @@ function runBus(path){
   if(!path||path.length<2)return;
   var cum=[0];for(var i=1;i<path.length;i++){var dx=path[i][0]-path[i-1][0],dy=path[i][1]-path[i-1][1];cum.push(cum[i-1]+Math.sqrt(dx*dx+dy*dy));}
   var total=cum[cum.length-1];if(!total)return;
-  var el=document.createElement('div');el.className='bus';el.textContent='\\uD83D\\uDE8C';
+  var el=document.createElement('div');el.className='bus';el.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D1640" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 17v3M16 17v3"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/></svg>';
   bus=new maplibregl.Marker({element:el}).setLngLat(path[0]).addTo(map);
   var dur=Math.min(12000,Math.max(5000,total*9000)),t0=performance.now();
   (function step(now){var p=((now-t0)%dur)/dur*total,i=1;while(i<cum.length-1&&cum[i]<p)i++;

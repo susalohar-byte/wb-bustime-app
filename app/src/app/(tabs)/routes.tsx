@@ -71,7 +71,7 @@ export default function RoutesTab() {
             />
           }
           ListHeaderComponent={
-            <View style={{ marginHorizontal: -16, marginBottom: 14 }}>
+            <View style={{ marginHorizontal: -16, marginBottom: 16 }}>
               {header}
               <View style={{ paddingHorizontal: 16 }}>{dataStale ? <OfflineBanner /> : undefined}</View>
             </View>
@@ -79,7 +79,7 @@ export default function RoutesTab() {
           ListEmptyComponent={<EmptyState mood="question" title={t('noResults')} />}
           renderItem={({ item, index }) => {
             return (
-              <Animated.View entering={FadeInDown.delay(Math.min(index, 10) * 45).springify()}>
+              <Animated.View entering={FadeInDown.delay(Math.min(index, 10) * 45).duration(220)}>
                 <ListCard onPress={() => router.push({ pathname: '/route/[id]', params: { id: item.id } })}>
                   <IconTile icon={item.is_featured ? 'flame' : 'bus'} tone={item.is_featured ? 'pink' : 'lime'} />
                   <View style={{ flex: 1, gap: 1 }}>
@@ -110,5 +110,5 @@ export default function RoutesTab() {
 }
 
 const styles = StyleSheet.create({
-  code: { paddingHorizontal: 9, paddingVertical: 1, borderRadius: radius.pill },
+  code: { paddingHorizontal: 8, paddingVertical: 1, borderRadius: radius.pill },
 });

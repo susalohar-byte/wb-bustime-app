@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
     gap: 10,
     borderRadius: radius.md,
     borderWidth: StyleSheet.hairlineWidth,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     height: 52,
   },
   input: { flex: 1, fontSize: 16, fontWeight: '600', height: '100%' },

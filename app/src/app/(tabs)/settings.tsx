@@ -51,7 +51,7 @@ export default function SettingsTab() {
           <TabHeader title={t('settings')} />
         </View>
         <GroupLabel text={t('preferences')} />
-        <Card style={{ gap: 18 }}>
+        <Card style={{ gap: 20 }}>
           <View style={{ gap: 10 }}>
             <Label icon="language" text={t('language')} />
             <Segmented
@@ -130,7 +130,7 @@ export default function SettingsTab() {
             </Txt>
           </View>
         </View>
-        <View style={{ alignItems: 'center', marginTop: 14, gap: 4 }}>
+        <View style={{ alignItems: 'center', marginTop: 16, gap: 4 }}>
           {!isConfigured ? (
             <Txt variant="caption" color={theme.warningText} style={{ textAlign: 'center' }}>
               Demo data mode — set EXPO_PUBLIC_API_URL to connect to your server
@@ -147,7 +147,7 @@ export default function SettingsTab() {
 
 function GroupLabel({ text }: { text: string }) {
   return (
-    <Txt variant="label" dim style={{ marginTop: 18, marginBottom: 8, marginLeft: 6, letterSpacing: 0.3 }} accessibilityRole="header">
+    <Txt variant="label" dim style={{ marginTop: 20, marginBottom: 8, marginLeft: 4 }} accessibilityRole="header">
       {text}
     </Txt>
   );
@@ -180,7 +180,7 @@ function Row({ icon, tone, text, onPress, last }: { icon: IconName; tone: 'lime'
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
-  brand: { flexDirection: 'row', alignItems: 'center', gap: 16, marginTop: 22, padding: 18, borderRadius: radius.lg, overflow: 'hidden' },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: 16, marginTop: 24, padding: 20, borderRadius: radius.lg, overflow: 'hidden' },
   brandBlobA: { position: 'absolute', width: 150, height: 150, borderRadius: 75, top: -70, right: -40, backgroundColor: 'rgba(255,255,255,0.10)' },
   brandBlobB: { position: 'absolute', width: 90, height: 90, borderRadius: 45, bottom: -50, left: 60, backgroundColor: 'rgba(198,244,50,0.14)' },
 });

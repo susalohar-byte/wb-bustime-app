@@ -59,7 +59,7 @@ export default function StopsTab() {
       </TabHeader>
       {districts.length > 1 ? (
         <View>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 4 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingTop: 16, paddingBottom: 4 }}>
             <Chip label={t('all')} active={!district} onPress={() => setDistrict(null)} />
             {districts.map((d) => (
               <Chip key={d} label={districtName(d)} active={district === d} onPress={() => setDistrict(district === d ? null : d)} />
@@ -97,7 +97,7 @@ export default function StopsTab() {
           }
           ListEmptyComponent={<EmptyState mood="question" title={t('noResults')} />}
           renderSectionHeader={({ section }) => (
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 14, marginBottom: 8 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 16, marginBottom: 8 }}>
               <View style={{ width: 4, height: 18, borderRadius: 2, backgroundColor: theme.accent }} />
               <Txt variant="label" style={{ flexShrink: 1 }} numberOfLines={1}>
                 {section.district ? districtName(section.district) : t('otherArea')}
@@ -114,7 +114,7 @@ export default function StopsTab() {
               onPress={() => router.push({ pathname: '/stop/[id]', params: { id: item.id } })}
               right={
                 routeCount.get(item.id) ? (
-                  <View style={{ backgroundColor: theme.tint, borderRadius: 10, paddingHorizontal: 9, paddingVertical: 4 }}>
+                  <View style={{ backgroundColor: theme.tint, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 4 }}>
                     <Txt variant="caption" color={theme.dark ? '#CFC6FF' : theme.primary} style={{ fontWeight: '800' }}>
                       {n(routeCount.get(item.id) ?? 0)} {t('routesTab')}
                     </Txt>

@@ -51,6 +51,7 @@ export function FeedbackPage() {
         bus_name: bus.busName.trim(),
         bus_type: bus.busType,
         bus_number: bus.busNumber || null,
+        contact_phone: bus.busPhone || null,
         operator: 'Private',
         direction: 'up',
         days: bus.days,
@@ -183,6 +184,7 @@ export function FeedbackPage() {
                           </li>
                         ))}
                       </ol>
+                      {bus.busPhone && <p className="muted small">Bus contact: <span className="mono">{bus.busPhone}</span></p>}
                       {bus.note && <p className="muted small">Note: {bus.note}</p>}
                       <div className="row gap wrap">
                         <button className="btn btn-primary btn-sm" disabled={approving === r.id} onClick={() => void approve(r, bus)}>

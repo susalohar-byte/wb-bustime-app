@@ -71,7 +71,7 @@ export default function BusesScreen() {
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 24 }}
           ListHeaderComponent={
-            <View style={{ marginHorizontal: -16, marginBottom: 14 }}>
+            <View style={{ marginHorizontal: -16, marginBottom: 16 }}>
               {header}
               <View style={{ paddingHorizontal: 16 }}>{loading && partial ? (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 10 }}>

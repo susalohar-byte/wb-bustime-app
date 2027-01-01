@@ -146,5 +146,5 @@ export function HeaderIcon({
 }
 
 const styles = StyleSheet.create({
-  tabTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 18 },
+  tabTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20 },
 });

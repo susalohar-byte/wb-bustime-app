@@ -48,14 +48,15 @@ export interface Theme {
 
 export const lightTheme: Theme = {
   dark: false,
-  bg: '#F7F5FF',
-  bgAlt: '#EFEBFF',
+  // surfaces stay neutral; the colour lives in the map, the route line and the one accent
+  bg: '#FAFAFA',
+  bgAlt: '#F4F4F5',
   card: '#FFFFFF',
-  cardAlt: '#F3F0FF',
-  border: '#E6E1FA',
-  text: '#1D1640',
-  textDim: '#5D5878',
-  textFaint: '#9A95B5',
+  cardAlt: '#F4F4F5',
+  border: 'rgba(23,21,31,0.09)',
+  text: '#17151F',
+  textDim: '#55525F',
+  textFaint: '#737080',
   primary: palette.violet,
   primaryText: '#FFFFFF',
   accent: palette.pink,
@@ -65,12 +66,12 @@ export const lightTheme: Theme = {
   // one flat colour — the logo's purple — on every header (kept as a 3-stop list for LinearGradient)
   heroGradient: ['#6C4CF1', '#6C4CF1', '#6C4CF1'],
   cardGradient: ['#FFFFFF', '#F7F4FF'],
-  shadow: '#4B2FD6',
-  tint: '#EFEBFF',
+  shadow: '#000000',
+  tint: '#F1EEFE',
   highlight: palette.lime,
   onHighlight: palette.navy,
-  active: palette.navy,
-  onActive: palette.lime,
+  active: palette.violet,
+  onActive: '#FFFFFF',
   highlightText: palette.violet,
   successText: '#0B7A58',
   warningText: '#8A5A00',
@@ -78,14 +79,14 @@ export const lightTheme: Theme = {
 
 export const darkTheme: Theme = {
   dark: true,
-  bg: '#0E0A24',
-  bgAlt: '#140F30',
-  card: '#1A1438',
-  cardAlt: '#251D4D',
-  border: '#322A5E',
-  text: '#F4F2FF',
-  textDim: '#B7B1D6',
-  textFaint: '#726C93',
+  bg: '#141415',
+  bgAlt: '#0F0F10',
+  card: '#19191B',
+  cardAlt: '#232325',
+  border: 'rgba(237,237,237,0.10)',
+  text: '#EDEDED',
+  textDim: '#A1A1A6',
+  textFaint: '#85858B',
   primary: '#8B70FF',
   primaryText: '#FFFFFF',
   accent: palette.pink,
@@ -95,11 +96,11 @@ export const darkTheme: Theme = {
   heroGradient: ['#4B2FD6', '#4B2FD6', '#4B2FD6'],
   cardGradient: ['#1B1633', '#16122B'],
   shadow: '#000000',
-  tint: '#2A2158',
+  tint: '#27233A',
   highlight: palette.lime,
   onHighlight: palette.navy,
-  active: palette.lime,
-  onActive: palette.navy,
+  active: '#8B70FF',
+  onActive: '#FFFFFF',
   highlightText: palette.lime,
   successText: palette.mint,
   warningText: palette.amber,
@@ -115,7 +116,7 @@ export const busTypeColor: Record<string, string> = {
   night: '#5B6CFF',
 };
 
-export const radius = { sm: 10, md: 16, lg: 22, xl: 28, pill: 999 };
+export const radius = { sm: 8, md: 12, lg: 16, xl: 20, pill: 999 };
 
 /** 4-pt spacing scale. `screen` is the horizontal page gutter used by every screen. */
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, screen: 16 };
@@ -142,10 +143,11 @@ export const lineHeightFor = (fontSize: number) => Math.round(fontSize * 1.45);
 
 /** One shadow recipe for the whole app. level 1 = list rows, 2 = cards, 3 = floating (search card, tab bar). */
 export function elevation(theme: Theme, level: 1 | 2 | 3 = 2) {
-  const spec = { 1: [0.06, 10, 4, 1], 2: [0.09, 18, 8, 3], 3: [0.16, 24, 12, 8] }[level];
+  // small, soft and neutral: depth comes from the hairline, the shadow only lifts
+  const spec = { 1: [0.04, 4, 1, 1], 2: [0.06, 8, 2, 2], 3: [0.1, 16, 6, 5] }[level];
   return {
     shadowColor: theme.shadow,
-    shadowOpacity: theme.dark ? spec[0] * 3 : spec[0],
+    shadowOpacity: theme.dark ? 0 : spec[0],
     shadowRadius: spec[1],
     shadowOffset: { width: 0, height: spec[2] },
     elevation: spec[3],

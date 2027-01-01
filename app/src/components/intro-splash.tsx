@@ -266,10 +266,10 @@ const styles = StyleSheet.create({
   sign: { position: 'absolute', bottom: 0, alignItems: 'center' },
   signBoard: { width: 18, height: 14, borderRadius: 4, backgroundColor: 'rgba(255,255,255,0.6)' },
   signPole: { width: 3, height: 24, backgroundColor: 'rgba(255,255,255,0.4)' },
-  speed: { position: 'absolute', gap: 9 },
+  speed: { position: 'absolute', gap: 8 },
   speedLine: { height: 4, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.75)' },
   tagline: {
-    marginTop: 14,
+    marginTop: 16,
     color: palette.lime,
     fontSize: 17,
     lineHeight: 27,

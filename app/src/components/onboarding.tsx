@@ -186,7 +186,7 @@ function Page({
 function LanguagePicker() {
   const { settings, updateSettings } = useApp();
   return (
-    <View style={{ flexDirection: 'row', gap: 10, marginTop: 18 }} accessibilityRole="radiogroup">
+    <View style={{ flexDirection: 'row', gap: 10, marginTop: 20 }} accessibilityRole="radiogroup">
       {(['bn', 'en'] as const).map((l) => {
         const active = settings.lang === l;
         return (
@@ -243,10 +243,10 @@ function WelcomeIllo({ active }: { active: boolean }) {
       </Animated.View>
       <Animated.View style={[styles.busShadow, shadow]} />
       <Animated.View style={[styles.bubble, { top: 18, left: 8 }, bubbleA]}>
-        <Text style={styles.bubbleText}>নমস্কার 🙏</Text>
+        <Text style={styles.bubbleText}>নমস্কার</Text>
       </Animated.View>
       <Animated.View style={[styles.bubble, { top: 46, right: 4, backgroundColor: palette.lime }, bubbleB]}>
-        <Text style={[styles.bubbleText, { color: INK }]}>Hello 👋</Text>
+        <Text style={[styles.bubbleText, { color: INK }]}>Hello</Text>
       </Animated.View>
     </View>
   );
@@ -279,10 +279,10 @@ function SearchIllo({ active }: { active: boolean }) {
         </View>
         {active
           ? rows.map((r, i) => (
-              <Animated.View key={r.time} entering={FadeInDown.delay(250 + i * 180).springify()} style={styles.mockRow}>
+              <Animated.View key={r.time} entering={FadeInDown.delay(250 + i * 180).duration(220)} style={styles.mockRow}>
                 <View style={[styles.mockBar, { backgroundColor: r.color }]} />
                 <Text style={styles.mockTime}>{r.time}</Text>
-                <View style={{ flex: 1, gap: 5 }}>
+                <View style={{ flex: 1, gap: 4 }}>
                   <View style={[styles.mockLine, { width: `${r.w * 100}%` }]} />
                   <View style={[styles.mockLine, { width: `${r.w * 60}%`, opacity: 0.5 }]} />
                 </View>
@@ -332,7 +332,7 @@ function TimelineIllo({ active }: { active: boolean }) {
   ];
   return (
     <View style={styles.illoCenter}>
-      <View style={[styles.mockCard, { paddingVertical: 18 }]}>
+      <View style={[styles.mockCard, { paddingVertical: 20 }]}>
         <View style={{ position: 'relative' }}>
           <View style={[styles.tlLine, { height: TL_ROW * 3 }]} />
           <Animated.View style={[styles.tlLine, { backgroundColor: palette.violet }, fill]} />
@@ -365,7 +365,7 @@ function TimelineIllo({ active }: { active: boolean }) {
 
 const styles = StyleSheet.create({
   topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20 },
-  skip: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: radius.pill, backgroundColor: 'rgba(255,255,255,0.2)' },
+  skip: { paddingHorizontal: 16, paddingVertical: 8, borderRadius: radius.pill, backgroundColor: 'rgba(255,255,255,0.2)' },
   skipText: { color: '#fff', fontWeight: '800', fontSize: 14 },
   illoWrap: { flex: 1, minHeight: 240, alignItems: 'center', justifyContent: 'center' },
   illoCenter: { width: 280, height: 280, alignItems: 'center', justifyContent: 'center' },
@@ -379,7 +379,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
     backgroundColor: '#fff',
-    paddingLeft: 22,
+    paddingLeft: 24,
     paddingRight: 8,
     paddingVertical: 8,
     borderRadius: radius.pill,
@@ -392,7 +392,7 @@ const styles = StyleSheet.create({
   ctaText: { color: INK, fontWeight: '900', fontSize: 16, lineHeight: 25 },
   ctaIcon: { width: 38, height: 38, borderRadius: 19, backgroundColor: palette.violet, alignItems: 'center', justifyContent: 'center' },
   lang: {
-    paddingVertical: 14,
+    paddingVertical: 16,
     paddingHorizontal: 16,
     borderRadius: radius.lg,
     borderWidth: 1.5,
@@ -419,7 +419,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     backgroundColor: '#fff',
     paddingHorizontal: 12,
-    paddingVertical: 7,
+    paddingVertical: 8,
     borderRadius: 16,
     shadowColor: '#000',
     shadowOpacity: 0.15,
@@ -432,7 +432,7 @@ const styles = StyleSheet.create({
     width: 250,
     backgroundColor: '#fff',
     borderRadius: radius.xl,
-    padding: 14,
+    padding: 16,
     shadowColor: '#000',
     shadowOpacity: 0.2,
     shadowRadius: 20,
@@ -441,7 +441,7 @@ const styles = StyleSheet.create({
   },
   mockField: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 6 },
   mockDot: { width: 12, height: 12, borderRadius: 6, borderWidth: 3 },
-  mockDivider: { height: 1, backgroundColor: '#EEEAFB', marginLeft: 22 },
+  mockDivider: { height: 1, backgroundColor: '#EEEAFB', marginLeft: 24 },
   mockRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -496,7 +496,7 @@ const styles = StyleSheet.create({
     gap: 6,
     backgroundColor: INK,
     paddingHorizontal: 12,
-    paddingVertical: 7,
+    paddingVertical: 8,
     borderRadius: radius.pill,
     maxWidth: 220,
   },
@@ -507,7 +507,7 @@ const styles = StyleSheet.create({
     height: 250,
     borderRadius: 30,
     backgroundColor: '#fff',
-    padding: 14,
+    padding: 16,
     paddingTop: 12,
     borderWidth: 5,
     borderColor: INK,
@@ -526,7 +526,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 18,
+    marginTop: 20,
     marginBottom: 12,
   },
   checkBadge: {

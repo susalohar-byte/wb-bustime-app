@@ -124,7 +124,7 @@ export default function Home() {
       </View>
 
       {/* Search card, lifted over the map */}
-      <Animated.View entering={FadeInDown.delay(120).springify()} style={{ paddingHorizontal: 14, marginTop: -30 }}>
+      <Animated.View entering={FadeInDown.delay(120).duration(220)} style={{ paddingHorizontal: 16, marginTop: -30 }}>
         <View style={[surface(theme, 3), styles.searchCard]}>
           <StopCombo
             label={t('from')}
@@ -162,8 +162,8 @@ export default function Home() {
         </View>
       </Animated.View>
 
-      <View style={{ paddingHorizontal: 14, paddingTop: 14 }}>
-        <Animated.View entering={FadeInDown.delay(180).springify()} style={styles.quickRow}>
+      <View style={{ paddingHorizontal: 16, paddingTop: 16 }}>
+        <Animated.View entering={FadeInDown.delay(180).duration(220)} style={styles.quickRow}>
           <QuickTile icon="bus" tone="lime" label={t('qBus')} onPress={() => router.push('/buses')} />
           <QuickTile icon="navigate" tone="tint" label={t('qNear')} onPress={() => router.push('/nearby')} />
           <QuickTile icon="add" tone="pink" label={t('qAdd')} onPress={() => router.push('/add-bus')} />
@@ -175,16 +175,16 @@ export default function Home() {
         {showSoftUpdate ? <SoftUpdateBanner /> : null}
 
         {announcement ? (
-          <View style={[styles.announce, { backgroundColor: palette.lime }]}>
-            <Ionicons name="megaphone" size={18} color={palette.navy} />
-            <Txt variant="label" color={palette.navy} style={{ flex: 1 }} numberOfLines={3}>
+          <View style={[styles.announce, { backgroundColor: theme.card, borderWidth: StyleSheet.hairlineWidth, borderColor: theme.border }]}>
+            <Ionicons name="megaphone-outline" size={18} color={theme.primary} />
+            <Txt variant="caption" dim style={{ flex: 1 }} numberOfLines={3}>
               {announcement}
             </Txt>
           </View>
         ) : null}
 
         {recents.length > 0 ? (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 14 }} contentContainerStyle={{ gap: 8, paddingRight: 16 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 16 }} contentContainerStyle={{ gap: 8, paddingRight: 16 }}>
             {recents.map((r) => (
               <Chip
                 key={`${r.from}-${r.to}`}
@@ -207,7 +207,7 @@ export default function Home() {
             <SectionTitle title={t('popularRoutes')} action={t('showAll')} onAction={() => router.push('/routes')} />
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingRight: 16 }}>
               {featured.map((r, i) => (
-                <Animated.View key={r.id} entering={FadeInRight.delay(i * 80).springify()}>
+                <Animated.View key={r.id} entering={FadeInRight.delay(i * 80).duration(220)}>
                   <PressableScale onPress={() => router.push({ pathname: '/route/[id]', params: { id: r.id } })}>
                     <View style={[styles.routeCard, { backgroundColor: ROUTE_COLORS[i % ROUTE_COLORS.length] }]}>
                       <View style={styles.routeIcon}>
@@ -267,13 +267,13 @@ const styles = StyleSheet.create({
   mapTop: { position: 'absolute', left: 14, right: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   brandPill: { backgroundColor: palette.navy, paddingHorizontal: 12, paddingVertical: 8, borderRadius: radius.pill },
   roundBtn: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center', elevation: 4, shadowColor: '#000', shadowOpacity: 0.18, shadowRadius: 8, shadowOffset: { width: 0, height: 3 } },
-  hint: { position: 'absolute', alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: 'rgba(29,22,64,0.82)', paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill },
+  hint: { position: 'absolute', alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: 'rgba(29,22,64,0.82)', paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill },
   quickRow: { flexDirection: 'row', gap: 10, marginTop: 4 },
-  quick: { alignItems: 'center', paddingVertical: 14, paddingHorizontal: 6 },
+  quick: { alignItems: 'center', paddingVertical: 16, paddingHorizontal: 6 },
   routeWatermark: { position: 'absolute', right: -14, bottom: -14, transform: [{ rotate: '-12deg' }] },
   routeIcon: { width: 34, height: 34, borderRadius: 11, backgroundColor: palette.lime, alignItems: 'center', justifyContent: 'center' },
   searchCard: { borderRadius: radius.xl, padding: 16 },
-  field: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 8 },
+  field: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 8 },
   fieldDot: { width: 14, height: 14, borderRadius: 7, borderWidth: 3.5 },
   divider: { height: StyleSheet.hairlineWidth, marginLeft: 28, marginVertical: 4 },
   swap: {
@@ -287,7 +287,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: 3,
   },
-  announce: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14, borderRadius: radius.md },
+  announce: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 16, borderRadius: radius.md },
   recent: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -297,5 +297,5 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     maxWidth: 240,
   },
-  routeCard: { width: 168, height: 140, borderRadius: radius.lg, padding: 14, justifyContent: 'flex-start', overflow: 'hidden' },
+  routeCard: { width: 168, height: 140, borderRadius: radius.lg, padding: 16, justifyContent: 'flex-start', overflow: 'hidden' },
 });

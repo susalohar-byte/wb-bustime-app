@@ -45,5 +45,5 @@ const styles = StyleSheet.create({
     padding: 12,
     marginBottom: 12,
   },
-  btn: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: radius.pill },
+  btn: { paddingHorizontal: 16, paddingVertical: 8, borderRadius: radius.pill },
 });

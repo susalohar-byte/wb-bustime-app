@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
     elevation: 12,
     overflow: 'hidden',
   },
-  indicatorWrap: { position: 'absolute', top: 0, bottom: 0, left: 0, padding: 7 },
+  indicatorWrap: { position: 'absolute', top: 0, bottom: 0, left: 0, padding: 8 },
   indicator: { flex: 1, borderRadius: radius.lg },
   stripe: { position: 'absolute', top: 7, right: 9, width: 7, height: 7, borderRadius: 4, backgroundColor: BUS_PINK },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center' },

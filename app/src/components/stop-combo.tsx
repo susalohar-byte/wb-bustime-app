@@ -115,7 +115,7 @@ export function StopCombo({
           entering={FadeIn.duration(140)}
           style={[styles.dropdown, { backgroundColor: theme.cardAlt, borderColor: theme.border }]}>
           {suggestions.length === 0 ? (
-            <Txt dim style={{ padding: 14 }}>
+            <Txt dim style={{ padding: 16 }}>
               {t('noResults')}
             </Txt>
           ) : (
@@ -159,11 +159,11 @@ export function StopCombo({
 }
 
 const styles = StyleSheet.create({
-  field: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 6 },
+  field: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 6 },
   dot: { width: 14, height: 14, borderRadius: 7, borderWidth: 3.5 },
   input: { fontSize: 17, fontWeight: '700', paddingVertical: 4, marginTop: 1, minHeight: 36, ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null) },
   chevron: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center', marginRight: 52 },
   dropdown: { borderRadius: radius.md, borderWidth: StyleSheet.hairlineWidth, marginTop: 4, marginBottom: 8, overflow: 'hidden' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth },
   browse: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 12 },
 });

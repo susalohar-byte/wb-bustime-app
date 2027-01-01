@@ -53,7 +53,7 @@ export default function PickStop() {
           contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 24 }}
           initialNumToRender={20}
           ListHeaderComponent={
-            <View style={{ marginHorizontal: -16, marginBottom: 14 }}>
+            <View style={{ marginHorizontal: -16, marginBottom: 16 }}>
               {header}
             </View>
           }

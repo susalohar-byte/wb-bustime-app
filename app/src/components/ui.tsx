@@ -43,13 +43,13 @@ export function haptic(kind: 'light' | 'medium' | 'success' = 'light') {
 
 type Variant = 'display' | 'title' | 'heading' | 'body' | 'label' | 'caption' | 'mono';
 const variantStyle: Record<Variant, TextStyle> = {
-  display: { ...typeScale.display, fontWeight: '800', letterSpacing: -0.6 },
-  title: { ...typeScale.title, fontWeight: '800', letterSpacing: -0.3 },
-  heading: { ...typeScale.heading, fontWeight: '700' },
-  body: { ...typeScale.body, fontWeight: '500' },
-  label: { ...typeScale.label, fontWeight: '700' },
-  caption: { ...typeScale.caption, fontWeight: '500' },
-  mono: { ...typeScale.mono, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  display: { ...typeScale.display, fontWeight: '700', letterSpacing: -0.4 },
+  title: { ...typeScale.title, fontWeight: '700' },
+  heading: { ...typeScale.heading, fontWeight: '600' },
+  body: { ...typeScale.body, fontWeight: '400' },
+  label: { ...typeScale.label, fontWeight: '600' },
+  caption: { ...typeScale.caption, fontWeight: '400' },
+  mono: { ...typeScale.mono, fontWeight: '600', fontVariant: ['tabular-nums'] },
 };
 
 /** Luminance-based ink for a solid colour fill: navy on light fills (lime, amber, mint…), white on dark ones. */
@@ -166,8 +166,8 @@ export function ListCard({
       onPress={onPress}
       style={[
         surface(theme, 1),
-        { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, marginBottom: 10, overflow: 'hidden' },
-        accent ? { paddingLeft: 18 } : null,
+        { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, marginBottom: 10, overflow: 'hidden' },
+        accent ? { paddingLeft: 20 } : null,
         style,
       ]}>
       {accent ? <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 5, backgroundColor: accent }} /> : null}
@@ -194,15 +194,9 @@ export function IconTile({
   const { theme } = useApp();
   let bg: string;
   let fg: string;
-  if (tone === 'lime') {
-    bg = theme.highlight;
-    fg = theme.onHighlight;
-  } else if (tone === 'tint') {
+  if (tone === 'lime' || tone === 'tint' || tone === 'pink') {
     bg = theme.tint;
     fg = theme.dark ? '#CFC6FF' : theme.primary;
-  } else if (tone === 'pink') {
-    bg = palette.pink + (theme.dark ? '30' : '1C');
-    fg = theme.dark ? '#FF8FB6' : '#E02C72';
   } else {
     bg = tone + (theme.dark ? '30' : '22');
     fg = tone;
@@ -334,7 +328,7 @@ export function SectionTitle({
             alignItems: 'center',
             gap: 2,
             paddingHorizontal: 10,
-            paddingVertical: 5,
+            paddingVertical: 4,
             borderRadius: radius.pill,
             backgroundColor: theme.tint,
             opacity: pressed ? 0.6 : 1,
@@ -369,7 +363,7 @@ export function Skeleton({ height = 80, style }: { height?: number; style?: Styl
 export function TripCardSkeleton() {
   const { theme } = useApp();
   return (
-    <View style={[surface(theme, 1), { padding: 14, gap: 12, marginBottom: 10 }]}>
+    <View style={[surface(theme, 1), { padding: 16, gap: 12, marginBottom: 10 }]}>
       <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
         <Skeleton height={16} style={{ width: '45%', borderRadius: 8 }} />
         <Skeleton height={16} style={{ width: 54, borderRadius: 8 }} />
@@ -485,7 +479,7 @@ export function EmptyState({
           {hint}
         </Txt>
       ) : null}
-      {action && onAction ? <PrimaryButton label={action} onPress={onAction} style={{ marginTop: 18 }} /> : null}
+      {action && onAction ? <PrimaryButton label={action} onPress={onAction} style={{ marginTop: 20 }} /> : null}
     </View>
   );
 }
@@ -501,7 +495,7 @@ export function LoadingState({ label, compact }: { label?: string; compact?: boo
   return (
     <View style={{ alignItems: 'center', paddingVertical: compact ? 16 : 40, paddingHorizontal: 24 }} accessibilityRole="progressbar">
       <BusMascot mood="driving" size={compact ? 56 : 84} />
-      <Txt dim style={{ marginTop: 14, textAlign: 'center' }}>
+      <Txt dim style={{ marginTop: 16, textAlign: 'center' }}>
         {label ?? t('loading')}
       </Txt>
     </View>
@@ -539,8 +533,8 @@ export function PrimaryButton({
           backgroundColor: theme.primary,
           opacity: disabled ? 0.5 : 1,
           borderRadius: radius.md,
-          paddingVertical: 14,
-          paddingHorizontal: 22,
+          paddingVertical: 16,
+          paddingHorizontal: 24,
           minHeight: 54,
           flexDirection: 'row',
           alignItems: 'center',

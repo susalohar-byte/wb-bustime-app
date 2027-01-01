@@ -77,6 +77,7 @@ export default function AddBusScreen() {
   const [timing, setTiming] = useState<string | null>(null);
   const [contact, setContact] = useState('');
   const [busNumber, setBusNumber] = useState('');
+  const [busPhone, setBusPhone] = useState('');
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -137,6 +138,7 @@ export default function AddBusScreen() {
         message: formatNewBus({
           busName,
           busNumber,
+          busPhone,
           busType,
           days,
           by,
@@ -237,17 +239,17 @@ export default function AddBusScreen() {
       <View style={{ flex: 1, backgroundColor: theme.bg }}>
         <BrandHeader title={t('addBusTitle')} />
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
-          <Animated.View entering={ZoomIn.springify()}>
+          <Animated.View entering={ZoomIn.duration(220)}>
             <BusMascot mood="happy" size={104} />
           </Animated.View>
-          <Animated.View entering={FadeInUp.delay(180).springify()} style={{ alignItems: 'center', alignSelf: 'stretch' }}>
-            <Txt variant="title" style={{ marginTop: 22, textAlign: 'center' }}>
+          <Animated.View entering={FadeInUp.delay(180).duration(220)} style={{ alignItems: 'center', alignSelf: 'stretch' }}>
+            <Txt variant="title" style={{ marginTop: 24, textAlign: 'center' }}>
               {t('addBusThanks')}
             </Txt>
             <Txt variant="label" dim style={{ marginTop: 8, textAlign: 'center', lineHeight: 22 }}>
               {t('addBusThanksHint')}
             </Txt>
-            <View style={{ marginTop: 22, gap: 10, alignSelf: 'stretch' }}>
+            <View style={{ marginTop: 24, gap: 10, alignSelf: 'stretch' }}>
               <PrimaryButton
                 gradient
                 icon="add"
@@ -256,6 +258,7 @@ export default function AddBusScreen() {
                   // the next bus on the same road: keep the places, ask for the new time
                   setBusName('');
                   setBusNumber('');
+                  setBusPhone('');
                   setDep(NO_TIME);
                   setArr(NO_TIME);
                   setMids(null);
@@ -356,6 +359,17 @@ export default function AddBusScreen() {
             <Animated.View entering={FadeInDown.duration(200)} style={{ gap: 12 }}>
               <TextInput value={busName} onChangeText={setBusName} placeholder={t('abNameOptional')} placeholderTextColor={theme.textFaint} maxLength={60} style={[input, { fontSize: 18 }]} />
               <TextInput value={busNumber} onChangeText={setBusNumber} placeholder={t('abNumberOptional')} placeholderTextColor={theme.textFaint} maxLength={15} autoCapitalize="characters" style={input} />
+              <TextInput
+                value={busPhone}
+                onChangeText={(v) => setBusPhone(v.replace(/[^\d+ ]/g, '').slice(0, 15))}
+                placeholder={t('abPhoneOptional')}
+                placeholderTextColor={theme.textFaint}
+                keyboardType="phone-pad"
+                style={input}
+              />
+              <Txt variant="caption" dim>
+                {t('abPhoneHint')}
+              </Txt>
               <View style={styles.wrap}>
                 {TYPES.map((x) => (
                   <Chip key={x} label={BUS_TYPE_LABEL[lang][x] ?? x} active={busType === x} onPress={() => setBusType(x)} />
@@ -491,17 +505,17 @@ export default function AddBusScreen() {
 }
 
 const styles = StyleSheet.create({
-  input: { borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.md, paddingHorizontal: 14, paddingVertical: 13, fontSize: 16 },
+  input: { borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.md, paddingHorizontal: 16, paddingVertical: 12, fontSize: 16 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   step: { width: 32, height: 32, borderRadius: 16, backgroundColor: palette.lime, alignItems: 'center', justifyContent: 'center' },
   place: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1.5, borderRadius: radius.lg, paddingHorizontal: 16, minHeight: 74 },
   bigDot: { width: 16, height: 16, borderRadius: 8 },
-  result: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: radius.md, paddingHorizontal: 14, minHeight: 58, paddingVertical: 8 },
-  pad: { borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.lg, padding: 14, gap: 10 },
+  result: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: radius.md, paddingHorizontal: 16, minHeight: 58, paddingVertical: 8 },
+  pad: { borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.lg, padding: 16, gap: 10 },
   period: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 48, borderRadius: radius.md, paddingHorizontal: 6 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   key: { width: '14.6%', minHeight: 46, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  summary: { borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.lg, padding: 14, gap: 4 },
+  summary: { borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.lg, padding: 16, gap: 4 },
   line: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 40 },
   dot: { width: 14, height: 14, borderRadius: 7, borderWidth: 3, backgroundColor: '#fff' },
   timeBtn: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 10 },

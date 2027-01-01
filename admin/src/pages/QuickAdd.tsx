@@ -88,6 +88,7 @@ export function QuickAdd() {
     if (!suggested) return;
     setBusName(suggested.busName);
     setBusNumber(suggested.busNumber);
+    setPhone(suggested.busPhone);
     setBusType(suggested.busType);
     setDays(suggested.days);
     setNewRoute(true);

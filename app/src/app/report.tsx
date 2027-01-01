@@ -65,17 +65,17 @@ export default function ReportScreen() {
       <BrandHeader title={t('reportTitle')} subtitle={params.context} />
       {done ? (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
-          <Animated.View entering={ZoomIn.springify()}>
+          <Animated.View entering={ZoomIn.duration(220)}>
             <BusMascot mood="happy" size={104} />
           </Animated.View>
-          <Animated.View entering={FadeInUp.delay(180).springify()}>
-            <Txt variant="title" style={{ marginTop: 22, textAlign: 'center' }}>
+          <Animated.View entering={FadeInUp.delay(180).duration(220)}>
+            <Txt variant="title" style={{ marginTop: 24, textAlign: 'center' }}>
               {t('thanks')}
             </Txt>
           </Animated.View>
         </View>
       ) : (
-        <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 18, paddingBottom: insets.bottom + 24, gap: 14 }} keyboardShouldPersistTaps="handled">
+        <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 20, paddingBottom: insets.bottom + 24, gap: 16 }} keyboardShouldPersistTaps="handled">
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
             {kinds.map((x) => (
               <Chip key={x.k} label={x.label} active={kind === x.k} onPress={() => setKind(x.k)} />
@@ -111,5 +111,5 @@ export default function ReportScreen() {
 }
 
 const styles = StyleSheet.create({
-  input: { borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.md, padding: 14, fontSize: 16, lineHeight: 24 },
+  input: { borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.md, padding: 16, fontSize: 16, lineHeight: 24 },
 });

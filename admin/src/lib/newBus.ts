@@ -4,6 +4,7 @@ import { BUS_TYPES, type BusType } from './types';
 export interface SuggestedBus {
   busName: string;
   busNumber: string;
+  busPhone: string;
   busType: BusType;
   days: number[];
   by: string;
@@ -30,6 +31,7 @@ export function parseSuggestedBus(message: string): SuggestedBus | null {
   return {
     busName: field('bus'),
     busNumber: field('number'),
+    busPhone: field('phone'),
     busType: (BUS_TYPES as readonly string[]).includes(type) ? (type as BusType) : 'ordinary',
     days,
     by: field('by'),

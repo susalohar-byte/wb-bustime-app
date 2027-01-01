@@ -36,7 +36,7 @@ export function TripCard({ r, now, onPress }: { r: SearchResult; now: number; on
           {saved ? <Ionicons name="heart" size={16} color={theme.accent} /> : null}
         </View>
 
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 3 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 3 }}>
           <Ionicons name="git-branch-outline" size={13} color={theme.textDim} />
           <Txt variant="caption" dim numberOfLines={2} style={{ flex: 1 }}>
             {routeLabel(r)}
@@ -88,11 +88,11 @@ const styles = StyleSheet.create({
   card: { flexDirection: 'row', overflow: 'hidden', marginBottom: 10 },
   busDot: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   accent: { width: 5 },
-  headerRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingTop: 14, gap: 8 },
-  timesRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingTop: 10, gap: 10 },
+  headerRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingTop: 16, gap: 8 },
+  timesRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingTop: 10, gap: 10 },
   middle: { flex: 1, alignItems: 'center', gap: 2 },
   lineWrap: { flexDirection: 'row', alignItems: 'center', width: '100%', gap: 4 },
   line: { flex: 1, height: 2, borderRadius: 1 },
   endDot: { width: 9, height: 9, borderRadius: 5, borderWidth: 2 },
-  footer: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingTop: 8, paddingBottom: 12 },
+  footer: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingTop: 8, paddingBottom: 12 },
 });

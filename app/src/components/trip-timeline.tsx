@@ -109,7 +109,7 @@ export function TripTimeline({
         const tm = !hasTime(s) ? null : i === 0 ? stopTime(s) : s.arr_min ?? s.dep_min;
         const halt = i > 0 && i < stops.length - 1 && s.arr_min != null && s.dep_min != null ? s.dep_min - s.arr_min : 0;
         return (
-          <Animated.View key={`${s.seq}-${s.stop.id}`} entering={FadeInLeft.delay(Math.min(i, 12) * 40).springify()}>
+          <Animated.View key={`${s.seq}-${s.stop.id}`} entering={FadeInLeft.delay(Math.min(i, 12) * 40).duration(220)}>
             <Pressable
               onPress={onStopPress ? () => onStopPress(s.stop.id) : undefined}
               style={({ pressed }) => [styles.row, { opacity: pressed ? 0.6 : 1 }]}

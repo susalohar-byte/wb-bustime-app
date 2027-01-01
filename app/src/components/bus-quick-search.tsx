@@ -36,7 +36,7 @@ export function BusQuickSearch() {
     <View>
       <SearchBox value={q} onChangeText={setQ} placeholder={t('searchByBusHint')} />
       {error ? (
-        <Pressable onPress={reload} style={{ paddingVertical: 14 }}>
+        <Pressable onPress={reload} style={{ paddingVertical: 16 }}>
           <Txt variant="label" color={theme.danger}>
             {t('errorHint')} {t('retry')}
           </Txt>
@@ -49,7 +49,7 @@ export function BusQuickSearch() {
           </Txt>
         </View>
       ) : list.length === 0 ? (
-        <Txt dim style={{ paddingTop: 14, paddingHorizontal: 2 }}>
+        <Txt dim style={{ paddingTop: 16, paddingHorizontal: 2 }}>
           {loading ? t('loadingBuses') : t('noResults')}
         </Txt>
       ) : (
@@ -98,6 +98,6 @@ export function BusQuickSearch() {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 11, borderBottomWidth: StyleSheet.hairlineWidth },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12, borderBottomWidth: StyleSheet.hairlineWidth },
   more: { alignItems: 'center', paddingTop: 12, paddingBottom: 2, borderRadius: radius.md },
 });

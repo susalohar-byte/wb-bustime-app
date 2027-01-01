@@ -77,7 +77,7 @@ export default function SearchScreen() {
               />
             </>
           }>
-        <Animated.View entering={FadeInDown.springify()}>
+        <Animated.View entering={FadeInDown.duration(220)}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
             <Txt variant="title" numberOfLines={1} style={{ flexShrink: 1 }}>
               {stopNameById(from)}
@@ -136,13 +136,13 @@ export default function SearchScreen() {
           contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 24 }}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={theme.primary} />}
           ListHeaderComponent={
-            <View style={{ marginHorizontal: -16, marginBottom: 14 }}>
+            <View style={{ marginHorizontal: -16, marginBottom: 16 }}>
               {header}
               <View style={{ paddingHorizontal: 16 }}>{stale ? <OfflineBanner /> : undefined}</View>
             </View>
           }
           renderItem={({ item, index }) => (
-            <Animated.View entering={FadeInDown.delay(Math.min(index, 8) * 60).springify()}>
+            <Animated.View entering={FadeInDown.delay(Math.min(index, 8) * 60).duration(220)}>
               <TripCard
                 r={item}
                 now={now}

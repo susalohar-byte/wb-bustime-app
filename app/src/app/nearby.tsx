@@ -84,15 +84,15 @@ export default function NearbyScreen() {
           contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 24 }}
           ListEmptyComponent={near.length === 0 ? <EmptyState mood="question" icon="location" title={t('noNearbyStops')} /> : undefined}
           ListHeaderComponent={
-            <View style={{ marginHorizontal: -16, marginBottom: 14 }}>
+            <View style={{ marginHorizontal: -16, marginBottom: 16 }}>
               {header}
               <View style={{ paddingHorizontal: 16 }}>{near[0] ? (
-              <Animated.View entering={FadeInDown.springify()}>
-                <View style={{ backgroundColor: palette.navy, borderRadius: radius.xl, padding: 18, marginBottom: 16 }}>
+              <Animated.View entering={FadeInDown.duration(220)}>
+                <View style={{ backgroundColor: palette.navy, borderRadius: radius.xl, padding: 20, marginBottom: 16 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                     <Ionicons name="navigate" size={14} color={palette.lime} />
-                    <Txt variant="caption" color={palette.lime} style={{ fontWeight: '800', letterSpacing: 0.5 }}>
-                      {t('nearestStop').toUpperCase()}
+                    <Txt variant="caption" color={palette.lime} style={{ fontWeight: '600' }}>
+                      {t('nearestStop')}
                     </Txt>
                   </View>
                   <Txt variant="display" color="#fff" numberOfLines={2} style={{ marginTop: 6 }}>
@@ -101,7 +101,7 @@ export default function NearbyScreen() {
                   <Txt variant="label" color="rgba(255,255,255,0.8)" style={{ marginTop: 2 }}>
                     {[settings.lang === 'bn' ? near[0].stop.name : near[0].stop.name_bn, districtName(near[0].stop.district), dist(near[0].km)].filter(Boolean).join(' • ')}
                   </Txt>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 16 }}>
                     <View style={{ flex: 1 }}>
                     <PrimaryButton
                       label={t('seeBuses')}
@@ -119,7 +119,7 @@ export default function NearbyScreen() {
                       accessibilityRole="button"
                       style={{ paddingHorizontal: 16, minHeight: 54, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.5)' }}>
                       <Txt variant="label" color="#fff">
-                        {t('from')} ✓
+                        {t('from')}
                       </Txt>
                     </PressableScale>
                   </View>

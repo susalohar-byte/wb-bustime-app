@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     elevation: 6,
   },
   roof: { position: 'absolute', top: 3, left: 14, right: 26, height: 3, borderRadius: 2, backgroundColor: 'rgba(29,22,64,0.18)' },
-  windows: { position: 'absolute', top: 10, left: 10, right: 8, flexDirection: 'row', gap: 5 },
+  windows: { position: 'absolute', top: 10, left: 10, right: 8, flexDirection: 'row', gap: 4 },
   window: { width: 21, height: 17, borderRadius: 5, backgroundColor: palette.navy },
   windshield: { flex: 1, height: 20, borderRadius: 5, borderTopRightRadius: 13, backgroundColor: '#DFF7FF' },
   stripe: { position: 'absolute', left: 10, right: 44, top: 34, height: 5, borderRadius: 3, backgroundColor: palette.pink },

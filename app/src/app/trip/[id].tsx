@@ -118,7 +118,7 @@ export default function TripScreen() {
                 <HeaderIcon icon="share-social-outline" label={t('share')} onPress={onShare} />
               </>
             }>
-          <Animated.View entering={FadeInDown.springify()}>
+          <Animated.View entering={FadeInDown.duration(220)}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
               <BusTypeBadge type={trip.bus_type} />
               <Txt variant="caption" dim numberOfLines={3} style={{ flexShrink: 1 }}>
@@ -141,7 +141,7 @@ export default function TripScreen() {
         </BrandHeader>
 
         <View style={{ paddingHorizontal: 16, marginTop: 10 }}>
-          <Animated.View entering={FadeInDown.delay(100).springify()}>
+          <Animated.View entering={FadeInDown.delay(100).duration(220)}>
             <Card style={{ borderRadius: radius.xl }}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <View style={{ flex: 1 }}>
@@ -186,7 +186,7 @@ export default function TripScreen() {
           {stale ? <View style={{ marginTop: 12 }}><OfflineBanner /></View> : null}
           {progress.state === 'unknown' ? (
             <Txt variant="caption" dim style={{ marginTop: 12 }}>
-              ℹ️ {t('timeUnknownHint')}
+              {t('timeUnknownHint')}
             </Txt>
           ) : null}
 
@@ -230,7 +230,7 @@ export default function TripScreen() {
           ) : null}
           {hasInferred ? (
             <Txt variant="caption" dim style={{ marginTop: 6, lineHeight: 18 }}>
-              〰 {t('inferredStopsNote')}
+              {t('inferredStopsNote')}
             </Txt>
           ) : null}
 
@@ -274,7 +274,7 @@ function InfoRow({ icon, label, value }: { icon: React.ComponentProps<typeof Ion
 }
 
 const styles = StyleSheet.create({
-  track: { height: 6, borderRadius: 3, marginTop: 14, overflow: 'hidden' },
+  track: { height: 6, borderRadius: 3, marginTop: 16, overflow: 'hidden' },
   trackFill: { height: 6, borderRadius: 3 },
   status: {
     flexDirection: 'row',
@@ -282,9 +282,9 @@ const styles = StyleSheet.create({
     gap: 8,
     alignSelf: 'flex-start',
     paddingHorizontal: 12,
-    paddingVertical: 7,
+    paddingVertical: 8,
     borderRadius: radius.pill,
-    marginTop: 14,
+    marginTop: 16,
   },
-  action: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 14, borderRadius: radius.md },
+  action: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 16, borderRadius: radius.md },
 });

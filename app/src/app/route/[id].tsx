@@ -73,7 +73,7 @@ export default function RouteScreen() {
               </View>
             ) : undefined
           }>
-          <Animated.View entering={FadeInDown.springify()}>
+          <Animated.View entering={FadeInDown.duration(220)}>
             <Txt variant="display" style={name.length > 26 ? { fontSize: 21, lineHeight: 31 } : { fontSize: 28, lineHeight: 40 }}>
               {name}
             </Txt>
@@ -98,7 +98,7 @@ export default function RouteScreen() {
           />
 
           {tab === 'stops' ? (
-            <Card style={{ marginTop: 14, paddingVertical: 6 }}>
+            <Card style={{ marginTop: 16, paddingVertical: 6 }}>
               {route.stops.map((s, i) => (
                 <Animated.View key={s.stop.id} entering={FadeInDown.delay(Math.min(i, 12) * 35)}>
                   <PressableScale
@@ -143,11 +143,11 @@ export default function RouteScreen() {
               }
             />
           ) : (
-            <View style={{ marginTop: 14 }}>
+            <View style={{ marginTop: 16 }}>
               {trips.map((trip, i) => {
                 const today = runsOn(trip.days, weekday);
                 return (
-                  <Animated.View key={trip.id} entering={FadeInDown.delay(Math.min(i, 10) * 50).springify()}>
+                  <Animated.View key={trip.id} entering={FadeInDown.delay(Math.min(i, 10) * 50).duration(220)}>
                     <ListCard
                       accent={busTypeColor[trip.bus_type] ?? theme.primary}
                       onPress={() => {

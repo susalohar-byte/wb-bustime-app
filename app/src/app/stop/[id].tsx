@@ -73,7 +73,7 @@ export default function StopScreen() {
               }
             />
           }>
-        <Animated.View entering={FadeInDown.springify()}>
+        <Animated.View entering={FadeInDown.duration(220)}>
           <Txt variant="display" numberOfLines={2} style={{ fontSize: 28, lineHeight: 40 }}>
             {stopName(stop) || '…'}
           </Txt>
@@ -105,7 +105,7 @@ export default function StopScreen() {
         </Animated.View>
       </BrandHeader>
 
-      <View style={{ paddingHorizontal: 16, paddingTop: 14 }}>
+      <View style={{ paddingHorizontal: 16, paddingTop: 16 }}>
         <Segmented
           value={tab}
           onChange={setTab}
@@ -148,13 +148,13 @@ export default function StopScreen() {
           contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 24 }}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={theme.primary} />}
           ListHeaderComponent={
-            <View style={{ marginHorizontal: -16, marginBottom: 14 }}>
+            <View style={{ marginHorizontal: -16, marginBottom: 16 }}>
               {header}
               <View style={{ paddingHorizontal: 16 }}>{stale ? <OfflineBanner /> : undefined}</View>
             </View>
           }
           renderItem={({ item, index }) => (
-            <Animated.View entering={FadeInDown.delay(Math.min(index, 8) * 50).springify()}>
+            <Animated.View entering={FadeInDown.delay(Math.min(index, 8) * 50).duration(220)}>
               <ListCard
                 style={{ padding: 12 }}
                 onPress={() => {
@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
     gap: 6,
     alignSelf: 'flex-start',
     backgroundColor: '#C6F432',
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: radius.pill,
     marginTop: 12,
