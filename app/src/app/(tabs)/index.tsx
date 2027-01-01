@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, useIsFocused } from 'expo-router';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Alert, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, FadeInRight, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -44,7 +44,15 @@ export default function Home() {
   }, [dataVersion, routes, stopNameById]);
   const rot = useSharedValue(0);
   const swapStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${rot.get()}deg` }] }));
-  const mapH = Math.round(Math.max(300, Math.min(win.height * 0.44, 440)));
+  // The first screenful is the map with the from / to card at its foot, just above the tab bar;
+  // everything else is below, reached by scrolling.
+  const CARD_H = 232;
+  const mapH = Math.round(Math.max(300, win.height - CARD_H - TAB_BAR_SPACE - insets.bottom + 30));
+  const scroller = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  // a stop list that opens inside the card needs room: bring the card up to the top
+  useEffect(() => {
+    if (openField) scroller.current?.scrollTo({ y: mapH - 90, animated: true });
+  }, [openField, mapH]);
 
   // tapping a stand on the map: first tap = from, second = to, a third starts over
   const pickOnMap = (id: string) => {
@@ -78,6 +86,7 @@ export default function Home() {
 
   return (
     <ScrollView
+      ref={scroller}
       style={{ flex: 1, backgroundColor: theme.bg }}
       contentContainerStyle={{ paddingBottom: TAB_BAR_SPACE + insets.bottom }}
       showsVerticalScrollIndicator={false}
