@@ -4,10 +4,9 @@ import React from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { HEADER_RADIUS } from '@/lib/theme';
 import { useApp } from '@/state/app-state';
 
-import { BusGlyph, Wordmark } from './brand';
+import { Wordmark } from './brand';
 import { IconButton, Txt } from './ui';
 
 const ON_HERO_DIM = 'rgba(255,255,255,0.86)';
@@ -69,26 +68,10 @@ export function ScreenHeader({
   );
 }
 
-/** Static soft circles behind every gradient header (cheap: no animation). */
-function HeaderDecor() {
-  return (
-    <View style={StyleSheet.absoluteFill} pointerEvents="none">
-      <View style={[styles.blob, { width: 190, height: 190, top: -80, right: -50, backgroundColor: 'rgba(255,255,255,0.09)' }]} />
-      <View style={[styles.blob, { width: 110, height: 110, top: -30, right: 40, backgroundColor: 'rgba(255,255,255,0.06)' }]} />
-      <View style={[styles.blob, { width: 130, height: 130, bottom: -70, left: -45, backgroundColor: 'rgba(198,244,50,0.16)' }]} />
-      {/* the bus's own colours as a small accent: lime + pink stripes along the bottom edge */}
-      <View style={{ position: 'absolute', left: 22, bottom: 9, flexDirection: 'row', gap: 5 }}>
-        <View style={{ width: 26, height: 4, borderRadius: 2, backgroundColor: '#C6F432' }} />
-        <View style={{ width: 10, height: 4, borderRadius: 2, backgroundColor: '#FF4D8D' }} />
-      </View>
-    </View>
-  );
-}
-
 /**
- * The branded header every screen uses: brand gradient, rounded bottom, soft blobs.
- *  - tab screens: `back={false}` → wordmark row + big title, with the logo bus parked on the right
- *  - inner screens: back button + title (or the wordmark when the screen draws its own hero in `children`)
+ * The header every screen uses: no coloured block — it sits straight on the page.
+ *  - tab screens: `back={false}` → a large title
+ *  - inner screens: a soft round back button + title; the screen can add its own content in `children`
  */
 export function BrandHeader({
   title,
@@ -103,7 +86,7 @@ export function BrandHeader({
   subtitle?: string;
   back?: boolean;
   right?: React.ReactNode;
-  /** extra content inside the gradient (search box, hero text…) */
+  /** extra content under the title row (search box, the stop's name…) */
   children?: React.ReactNode;
   style?: StyleProp<ViewStyle>;
   contentStyle?: StyleProp<ViewStyle>;
@@ -111,34 +94,27 @@ export function BrandHeader({
   const insets = useSafeAreaInsets();
   const { theme } = useApp();
   return (
-    <View style={[styles.header, { backgroundColor: theme.heroGradient[0] }, style]}>
-      <HeaderDecor />
+    <View style={[{ backgroundColor: theme.bg }, style]}>
       {back ? (
-        <ScreenHeader transparent light wordmark title={title} subtitle={subtitle} right={right} />
+        <ScreenHeader title={title} subtitle={subtitle} right={right} />
       ) : (
-        <View style={{ paddingTop: insets.top + 12, paddingHorizontal: 20 }}>
-          <View style={styles.tabTop}>
-            <Wordmark size={15} />
-            {right ? <View style={{ flexDirection: 'row', gap: 8 }}>{right}</View> : null}
+        <View style={[styles.tabTop, { paddingTop: insets.top + 14 }]}>
+          <View style={{ flex: 1 }}>
+            {title ? (
+              <Txt variant="display" numberOfLines={1} style={{ fontSize: 30, lineHeight: 42 }} accessibilityRole="header">
+                {title}
+              </Txt>
+            ) : null}
+            {subtitle ? (
+              <Txt variant="label" dim numberOfLines={1}>
+                {subtitle}
+              </Txt>
+            ) : null}
           </View>
-          <View style={styles.tabTitleRow}>
-            <View style={{ flex: 1 }}>
-              {title ? (
-                <Txt variant="display" color="#fff" numberOfLines={1} style={{ fontSize: 28, lineHeight: 40 }} accessibilityRole="header">
-                  {title}
-                </Txt>
-              ) : null}
-              {subtitle ? (
-                <Txt variant="label" color={ON_HERO_DIM} numberOfLines={1}>
-                  {subtitle}
-                </Txt>
-              ) : null}
-            </View>
-            <BusGlyph size={84} style={{ marginBottom: 2 }} />
-          </View>
+          {right ? <View style={{ flexDirection: 'row', gap: 8 }}>{right}</View> : null}
         </View>
       )}
-      {children ? <View style={[{ paddingHorizontal: back ? 20 : 16, paddingBottom: 18 }, contentStyle]}>{children}</View> : <View style={{ height: back ? 8 : 16 }} />}
+      {children ? <View style={[{ paddingHorizontal: 16, paddingBottom: 6, paddingTop: back ? 2 : 10 }, contentStyle]}>{children}</View> : null}
     </View>
   );
 }
@@ -170,8 +146,5 @@ export function HeaderIcon({
 }
 
 const styles = StyleSheet.create({
-  header: { borderBottomLeftRadius: HEADER_RADIUS, borderBottomRightRadius: HEADER_RADIUS, overflow: 'hidden' },
-  blob: { position: 'absolute', borderRadius: 999 },
-  tabTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 28 },
-  tabTitleRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 12, marginTop: 10, marginBottom: 12 },
+  tabTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 18 },
 });

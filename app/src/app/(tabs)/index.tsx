@@ -11,7 +11,7 @@ import { Wordmark } from '@/components/brand';
 import { currentVersionCode, SoftUpdateBanner } from '@/components/gates';
 import { GetAppBanner } from '@/components/get-app-banner';
 import { StopCombo } from '@/components/stop-combo';
-import { StopMap } from '@/components/stop-map';
+import { RealMap } from '@/components/real-map';
 import { TAB_BAR_SPACE } from '@/components/tab-bar';
 import { Chip, haptic, IconTile, OfflineBanner, PressableScale, PrimaryButton, SectionTitle, Skeleton, surface, Txt, type IconName } from '@/components/ui';
 import { palette, radius } from '@/lib/theme';
@@ -95,7 +95,7 @@ export default function Home() {
       }>
       {/* the map is the hero: every bus stand at its real place */}
       <View>
-        <StopMap height={mapH} fromId={fromId} toId={toId} onPick={pickOnMap} active={focused} />
+        <RealMap height={mapH} fromId={fromId} toId={toId} onPick={pickOnMap} active={focused} />
         <View style={[styles.mapTop, { top: insets.top + 10 }]} pointerEvents="box-none">
           <View style={styles.brandPill}>
             <Wordmark size={15} />

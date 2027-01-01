@@ -62,7 +62,7 @@ export default function RouteScreen() {
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
       <ScrollView
         contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor="#fff" />}>
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor="#6C4CF1" />}>
         <BrandHeader
           right={
             route.code ? (
@@ -74,7 +74,7 @@ export default function RouteScreen() {
             ) : undefined
           }>
           <Animated.View entering={FadeInDown.springify()}>
-            <Txt variant="display" color="#fff" style={name.length > 26 ? { fontSize: 21, lineHeight: 31 } : { fontSize: 28, lineHeight: 40 }}>
+            <Txt variant="display" style={name.length > 26 ? { fontSize: 21, lineHeight: 31 } : { fontSize: 28, lineHeight: 40 }}>
               {name}
             </Txt>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
@@ -189,8 +189,8 @@ export default function RouteScreen() {
 function Stat({ icon, value, label }: { icon: React.ComponentProps<typeof Ionicons>['name']; value: string; label: string }) {
   return (
     <View style={styles.stat}>
-      <Ionicons name={icon} size={14} color={palette.lime} />
-      <Txt variant="caption" color="#fff" style={{ fontWeight: '800' }}>
+      <Ionicons name={icon} size={14} color="#6C4CF1" />
+      <Txt variant="caption" color="#1D1640" style={{ fontWeight: '800' }}>
         {value} {label}
       </Txt>
     </View>
@@ -199,7 +199,7 @@ function Stat({ icon, value, label }: { icon: React.ComponentProps<typeof Ionico
 
 const styles = StyleSheet.create({
   code: { backgroundColor: palette.lime, paddingHorizontal: 12, paddingVertical: 4, borderRadius: 999 },
-  stat: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(21,18,43,0.28)', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999 },
+  stat: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#EFEBFF', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999 },
   stopRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 10, paddingHorizontal: 4 },
   dot: { width: 14, height: 14, borderRadius: 7, borderWidth: 3 },
   vline: { position: 'absolute', top: 24, width: 2, height: 40 },

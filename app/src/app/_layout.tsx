@@ -64,8 +64,8 @@ function Root() {
 
   return (
     <ThemeProvider value={navTheme}>
-      {/* every screen starts with the brand gradient header, so status-bar icons are always light */}
-      <StatusBar style="light" />
+      {/* headers sit on the page background now: dark icons on light, light icons on dark */}
+      <StatusBar style={theme.dark ? 'light' : 'dark'} />
       {Platform.OS === 'web' ? (
         // Website on a desktop screen: keep the phone-sized layout centred.
         <View style={{ flex: 1, alignItems: 'center', backgroundColor: theme.bgAlt }}>

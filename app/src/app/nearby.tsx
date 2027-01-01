@@ -56,7 +56,7 @@ export default function NearbyScreen() {
     <>
       <BrandHeader
         title={t('nearbyTitle')}
-        right={<HeaderIcon light icon="refresh" label={t('retry')} onPress={() => void locate()} />}
+        right={<HeaderIcon icon="refresh" label={t('retry')} onPress={() => void locate()} />}
       />
     </>
   );

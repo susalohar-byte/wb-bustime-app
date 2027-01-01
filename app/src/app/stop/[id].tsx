@@ -66,7 +66,6 @@ export default function StopScreen() {
       <BrandHeader
           right={
             <HeaderIcon
-              light
               icon="flag-outline"
               label={t('report')}
               onPress={() =>
@@ -75,10 +74,10 @@ export default function StopScreen() {
             />
           }>
         <Animated.View entering={FadeInDown.springify()}>
-          <Txt variant="display" color="#fff" numberOfLines={2} style={{ fontSize: 28, lineHeight: 40 }}>
+          <Txt variant="display" numberOfLines={2} style={{ fontSize: 28, lineHeight: 40 }}>
             {stopName(stop) || '…'}
           </Txt>
-          <Txt variant="label" color="rgba(255,255,255,0.85)" style={{ marginTop: 2 }}>
+          <Txt variant="label" dim style={{ marginTop: 2 }}>
             {[stop && stopArea(stop).block ? `${stopArea(stop).block} ${t('blockWord')}` : null, districtName(stop?.district)].filter(Boolean).join(' • ')}
           </Txt>
           <PressableScale
@@ -96,9 +95,9 @@ export default function StopScreen() {
             <PressableScale
               onPress={() => openDirections(stopCoord(stop), stop.name)}
               accessibilityRole="button"
-              style={[styles.fromBtn, { backgroundColor: 'rgba(255,255,255,0.2)' }]}>
-              <Ionicons name="navigate-circle" size={16} color="#fff" />
-              <Txt variant="label" color="#fff">
+              style={[styles.fromBtn, { backgroundColor: theme.cardAlt }]}>
+              <Ionicons name="navigate-circle" size={16} color={theme.primary} />
+              <Txt variant="label">
                 {t('directions')}
               </Txt>
             </PressableScale>

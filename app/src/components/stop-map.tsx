@@ -4,6 +4,7 @@ import { PanResponder, Pressable, StyleSheet, View, type LayoutChangeEvent } fro
 import Animated, { Easing, interpolate, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 
 import { distanceKm, stopCoord } from '@/lib/geo';
+import { pathBetween } from '@/lib/map-path';
 import { palette } from '@/lib/theme';
 import type { Stop } from '@/lib/types';
 import { useApp } from '@/state/app-state';
@@ -85,29 +86,8 @@ export function StopMap({
     return out;
   }, [routes, coordOf]);
 
-  // the road between the two chosen stands: the shortest of our routes that links them
-  const path = useMemo(() => {
-    const a = fromId ? coordOf.get(fromId) : undefined;
-    const b = toId ? coordOf.get(toId) : undefined;
-    if (!fromId || !toId || !a || !b) return null;
-    // candidates: every route of ours that links the two stands
-    const cands: { cs: Coord[]; km: number }[] = [];
-    for (const r of routes) {
-      const x = r.stop_ids.indexOf(fromId);
-      const y = r.stop_ids.indexOf(toId);
-      if (x < 0 || y < 0 || x === y) continue;
-      const ids = x < y ? r.stop_ids.slice(x, y + 1) : r.stop_ids.slice(y, x + 1).reverse();
-      const cs = ids.map((id) => coordOf.get(id)).filter((c): c is Coord => !!c);
-      if (cs.length < 2) continue;
-      let km = 0;
-      for (let i = 1; i < cs.length; i++) km += distanceKm(cs[i - 1]!, cs[i]!);
-      cands.push({ cs, km });
-    }
-    // the most detailed one (most stands on the way) that is not a long detour
-    const minKm = Math.min(...cands.map((c) => c.km));
-    const best = cands.filter((c) => c.km <= minKm * 1.35).sort((p, q) => q.cs.length - p.cs.length)[0]?.cs ?? null;
-    return best ?? [a, b];
-  }, [fromId, toId, routes, coordOf]);
+  // the road between the two chosen stands
+  const path = useMemo(() => pathBetween(fromId, toId, routes, coordOf), [fromId, toId, routes, coordOf]);
 
   // look at what was chosen: both ends -> fit the road; one end -> centre on it.
   // (state adjusted while rendering, when the choice changes — no effect needed)

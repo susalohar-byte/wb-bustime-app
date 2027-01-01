@@ -69,9 +69,8 @@ export default function SearchScreen() {
       <BrandHeader
           right={
             <>
-              <HeartButton light active={saved} label={saved ? t('savedTxt') : t('save')} onToggle={() => toggleSavedSearch(pair)} />
+              <HeartButton active={saved} label={saved ? t('savedTxt') : t('save')} onToggle={() => toggleSavedSearch(pair)} />
               <HeaderIcon
-                light
                 icon="swap-horizontal"
                 label={t('swap')}
                 onPress={() => router.replace({ pathname: '/search', params: { from: to, to: from } })}
@@ -80,18 +79,18 @@ export default function SearchScreen() {
           }>
         <Animated.View entering={FadeInDown.springify()}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-            <Txt variant="title" color="#fff" numberOfLines={1} style={{ flexShrink: 1 }}>
+            <Txt variant="title" numberOfLines={1} style={{ flexShrink: 1 }}>
               {stopNameById(from)}
             </Txt>
             <View style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: theme.highlight, alignItems: 'center', justifyContent: 'center' }}>
               <Ionicons name="arrow-forward" size={16} color={theme.onHighlight} />
             </View>
-            <Txt variant="title" color="#fff" numberOfLines={1} style={{ flexShrink: 1 }}>
+            <Txt variant="title" numberOfLines={1} style={{ flexShrink: 1 }}>
               {stopNameById(to)}
             </Txt>
           </View>
           {data ? (
-            <Txt variant="label" color="rgba(255,255,255,0.88)" style={{ marginTop: 4 }}>
+            <Txt variant="label" dim style={{ marginTop: 4 }}>
               {n(data.length)} {t('busesFound')}
             </Txt>
           ) : null}

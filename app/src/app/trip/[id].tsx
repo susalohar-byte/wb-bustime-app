@@ -95,13 +95,11 @@ export default function TripScreen() {
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
       <ScrollView
         contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor="#fff" />}>
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor="#6C4CF1" />}>
         <BrandHeader
-            contentStyle={{ paddingBottom: 60 }}
             right={
               <>
                 <HeartButton
-                  light
                   active={saved}
                   label={saved ? t('savedTxt') : t('save')}
                   onToggle={() =>
@@ -117,32 +115,32 @@ export default function TripScreen() {
                     })
                   }
                 />
-                <HeaderIcon light icon="share-social-outline" label={t('share')} onPress={onShare} />
+                <HeaderIcon icon="share-social-outline" label={t('share')} onPress={onShare} />
               </>
             }>
           <Animated.View entering={FadeInDown.springify()}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <BusTypeBadge type={trip.bus_type} onDark />
-              <Txt variant="caption" color="rgba(255,255,255,0.9)" numberOfLines={3} style={{ flexShrink: 1 }}>
+              <BusTypeBadge type={trip.bus_type} />
+              <Txt variant="caption" dim numberOfLines={3} style={{ flexShrink: 1 }}>
                 {daysLabel}
               </Txt>
             </View>
-            <Txt variant="display" color="#fff" style={{ marginTop: 8 }} numberOfLines={2}>
+            <Txt variant="display" style={{ marginTop: 8 }} numberOfLines={2}>
               {busLabel(trip)}
             </Txt>
             <PressableScale onPress={() => router.push({ pathname: '/route/[id]', params: { id: trip.route_id } })}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 }}>
-                <Ionicons name="git-branch-outline" size={14} color="rgba(255,255,255,0.85)" />
-                <Txt variant="label" color="rgba(255,255,255,0.9)">
+                <Ionicons name="git-branch-outline" size={14} color={theme.textDim} />
+                <Txt variant="label" dim>
                   {routeName}
                 </Txt>
-                <Ionicons name="chevron-forward" size={14} color="rgba(255,255,255,0.85)" />
+                <Ionicons name="chevron-forward" size={14} color={theme.textDim} />
               </View>
             </PressableScale>
           </Animated.View>
         </BrandHeader>
 
-        <View style={{ paddingHorizontal: 16, marginTop: -44 }}>
+        <View style={{ paddingHorizontal: 16, marginTop: 10 }}>
           <Animated.View entering={FadeInDown.delay(100).springify()}>
             <Card style={{ borderRadius: radius.xl }}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
