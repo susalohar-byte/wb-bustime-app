@@ -3,6 +3,7 @@ import { BUS_TYPES, type BusType } from './types';
 /** A bus suggested from the app's "Add a bus" form (sent as a missing_bus feedback message). */
 export interface SuggestedBus {
   busName: string;
+  busNumber: string;
   busType: BusType;
   days: number[];
   by: string;
@@ -28,6 +29,7 @@ export function parseSuggestedBus(message: string): SuggestedBus | null {
   const days = d === 'all' || !/^[0-6]+$/.test(d) ? [0, 1, 2, 3, 4, 5, 6] : Array.from(new Set(d.split('').map(Number))).sort();
   return {
     busName: field('bus'),
+    busNumber: field('number'),
     busType: (BUS_TYPES as readonly string[]).includes(type) ? (type as BusType) : 'ordinary',
     days,
     by: field('by'),

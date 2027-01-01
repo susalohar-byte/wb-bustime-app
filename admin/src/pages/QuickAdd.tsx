@@ -44,6 +44,9 @@ export function QuickAdd() {
   const [busName, setBusName] = useState('');
   const [busType, setBusType] = useState<BusType>('ordinary');
   const [operator, setOperator] = useState('Private');
+  const [busNumber, setBusNumber] = useState('');
+  const [fare, setFare] = useState('');
+  const [phone, setPhone] = useState('');
   const [days, setDays] = useState<number[]>(ALL_DAYS);
   const [reverse, setReverse] = useState(false);
   const [start, setStart] = useState('');
@@ -84,6 +87,7 @@ export function QuickAdd() {
   useEffect(() => {
     if (!suggested) return;
     setBusName(suggested.busName);
+    setBusNumber(suggested.busNumber);
     setBusType(suggested.busType);
     setDays(suggested.days);
     setNewRoute(true);
@@ -162,6 +166,9 @@ export function QuickAdd() {
       bus_name: busName.trim(),
       bus_type: busType,
       operator: operator.trim() || null,
+      bus_number: busNumber.trim() || null,
+      fare: fare.trim() ? Number(fare) : null,
+      contact_phone: phone.trim() || null,
       direction,
       days,
       stop_name: l.stop.name,
@@ -176,6 +183,7 @@ export function QuickAdd() {
     const used = lines.filter((l) => !l.skip);
     if (!routeChosen) return setError('Choose a route first.');
     if (!busName.trim()) return setError('Write the bus name.');
+    if (fare.trim() && !(Number(fare) >= 0)) return setError('Fare must be a number, e.g. 90.');
     if (days.length === 0) return setError('Choose at least one day.');
     if (used.length < 2) return setError('A bus needs at least two stops.');
     const parsed = used.map((l) => (l.time.trim() ? parseHHMM(l.time) : null));
@@ -218,6 +226,9 @@ export function QuickAdd() {
   const another = (keepRoute: boolean) => {
     setSaved(null);
     setBusName('');
+    setBusNumber('');
+    setFare('');
+    setPhone('');
     setStart('');
     setReturnStart('');
     setAddReturn(false);
@@ -371,6 +382,19 @@ export function QuickAdd() {
             <label className="field span-2">
               <span>Bus name (বাসের নাম) *</span>
               <input value={busName} onChange={(e) => setBusName(e.target.value)} placeholder="e.g. Maa Tara" />
+            </label>
+            <label className="field">
+              <span>Bus number (গাড়ির নম্বর)</span>
+              <input value={busNumber} onChange={(e) => setBusNumber(e.target.value.toUpperCase())} placeholder="WB67A1234" />
+            </label>
+            <label className="field">
+              <span>Full fare ₹ (পুরো পথের ভাড়া)</span>
+              <input value={fare} onChange={(e) => setFare(e.target.value)} inputMode="decimal" placeholder="90" />
+            </label>
+            <label className="field span-2">
+              <span>Contact phone (বাসের ফোন)</span>
+              <input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" placeholder="Optional" />
+              <small className="hint">অ্যাপে সবাই এই নম্বর দেখতে পাবে। মালিক রাজি থাকলে তবেই দিন।</small>
             </label>
             <div className="field span-2">
               <span>Type</span>

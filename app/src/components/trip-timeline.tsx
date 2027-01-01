@@ -11,7 +11,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { palette } from '@/lib/theme';
-import { DAY } from '@/lib/time';
+import { DAY, fmtDuration } from '@/lib/time';
 import type { TripStop } from '@/lib/types';
 import { useApp } from '@/state/app-state';
 
@@ -66,7 +66,7 @@ export function TripTimeline({
   toId?: string;
   onStopPress?: (stopId: string) => void;
 }) {
-  const { theme, time, stopName, t, districtName } = useApp();
+  const { theme, time, stopName, t, n, districtName } = useApp();
   const y = useSharedValue(Math.max(0, progress.pos) * ROW_H);
   const fill = useSharedValue(0);
   const pulse = useSharedValue(1);
@@ -107,6 +107,7 @@ export function TripTimeline({
         const inJourney = fromIdx >= 0 && toIdx >= 0 && i >= fromIdx && i <= toIdx;
         const isFromTo = i === fromIdx || i === toIdx;
         const tm = !hasTime(s) ? null : i === 0 ? stopTime(s) : s.arr_min ?? s.dep_min;
+        const halt = i > 0 && i < stops.length - 1 && s.arr_min != null && s.dep_min != null ? s.dep_min - s.arr_min : 0;
         return (
           <Animated.View key={`${s.seq}-${s.stop.id}`} entering={FadeInLeft.delay(Math.min(i, 12) * 40).springify()}>
             <Pressable
@@ -142,9 +143,9 @@ export function TripTimeline({
                   color={passed && !isFromTo ? theme.textDim : undefined}>
                   {stopName(s.stop)}
                 </Txt>
-                {s.stop.district || s.inferred ? (
+                {halt > 0 || s.stop.district || s.inferred ? (
                   <Txt variant="caption" dim numberOfLines={1}>
-                    {[districtName(s.stop.district), s.inferred ? t('onTheRoad') : null].filter(Boolean).join(' • ')}
+                    {[halt > 0 ? `${t('halts')} ${n(fmtDuration(halt))}, ${t('abLeaves')} ${time(s.dep_min)}` : districtName(s.stop.district), s.inferred ? t('onTheRoad') : null].filter(Boolean).join(' • ')}
                   </Txt>
                 ) : null}
               </View>

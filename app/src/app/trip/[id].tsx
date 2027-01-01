@@ -14,7 +14,7 @@ import { Card, ErrorState, HeartButton, OfflineBanner, PressableScale, SectionTi
 import { useFetch } from '@/hooks/use-fetch';
 import { useNow } from '@/hooks/use-now';
 import { fetchTrip } from '@/lib/api';
-import { WEEKDAYS } from '@/lib/i18n';
+import { BUS_TYPE_LABEL, WEEKDAYS } from '@/lib/i18n';
 import { palette, radius } from '@/lib/theme';
 import { distanceKm, stopCoord } from '@/lib/geo';
 import { estimateTimes, fillPath } from '@/lib/path';
@@ -198,7 +198,29 @@ export default function TripScreen() {
             </Txt>
           ) : null}
 
-          <SectionTitle icon="pulse" color={palette.pink} title={t('timeline')} />
+          <SectionTitle icon="bus" color={palette.violet} title={t('busDetails')} />
+          <Card style={{ gap: 12 }}>
+            <InfoRow icon="bus-outline" label={t('addBusName')} value={`${busLabel(trip)} • ${BUS_TYPE_LABEL[settings.lang][trip.bus_type] ?? trip.bus_type}`} />
+            {trip.operator ? <InfoRow icon="business-outline" label={t('operator')} value={trip.operator} /> : null}
+            {trip.bus_number ? <InfoRow icon="pricetag-outline" label={t('busNo')} value={trip.bus_number} /> : null}
+            {trip.fare != null ? <InfoRow icon="cash-outline" label={t('fare')} value={`₹${n(trip.fare)}`} /> : null}
+            <InfoRow icon="location-outline" label={t('totalStops')} value={n(pathStops.length)} />
+            <InfoRow icon="calendar-outline" label={t('runs')} value={daysLabel} />
+            {trip.notes ? <InfoRow icon="document-text-outline" label="" value={trip.notes} /> : null}
+            {trip.source ? <InfoRow icon="information-circle-outline" label="" value={trip.source} /> : null}
+            {trip.contact_phone ? (
+              <PressableScale
+                onPress={() => void Linking.openURL(`tel:${trip.contact_phone}`).catch(() => {})}
+                style={[styles.action, { backgroundColor: theme.success + '1A' }]}>
+                <Ionicons name="call" size={18} color={theme.successText} />
+                <Txt variant="label" color={theme.successText}>
+                  {t('call')} {trip.contact_phone}
+                </Txt>
+              </PressableScale>
+            ) : null}
+          </Card>
+
+          <SectionTitle icon="pulse" color={palette.pink} title={t('timelineFull')} />
           <Card style={{ paddingHorizontal: 6 }}>
             <TripTimeline
               stops={pathStops}
@@ -222,24 +244,6 @@ export default function TripScreen() {
 
           <AdBanner placement="trip" />
 
-          <Card style={{ marginTop: 12, gap: 12 }}>
-            {trip.operator ? <InfoRow icon="business-outline" label={t('operator')} value={trip.operator} /> : null}
-            {trip.bus_number ? <InfoRow icon="pricetag-outline" label={t('busNo')} value={trip.bus_number} /> : null}
-            {trip.fare != null ? <InfoRow icon="cash-outline" label={t('fare')} value={`₹${n(trip.fare)}`} /> : null}
-            <InfoRow icon="calendar-outline" label={t('runs')} value={daysLabel} />
-            {trip.notes ? <InfoRow icon="document-text-outline" label="" value={trip.notes} /> : null}
-            {trip.source ? <InfoRow icon="information-circle-outline" label="" value={trip.source} /> : null}
-            {trip.contact_phone ? (
-              <PressableScale
-                onPress={() => void Linking.openURL(`tel:${trip.contact_phone}`).catch(() => {})}
-                style={[styles.action, { backgroundColor: theme.success + '1A' }]}>
-                <Ionicons name="call" size={18} color={theme.successText} />
-                <Txt variant="label" color={theme.successText}>
-                  {t('call')} {trip.contact_phone}
-                </Txt>
-              </PressableScale>
-            ) : null}
-          </Card>
 
           <PressableScale
             onPress={() =>

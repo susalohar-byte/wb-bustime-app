@@ -436,6 +436,12 @@ interface ImportRow {
   pincode?: string | null;
   /** minutes after midnight; null/omitted = time not known for this stop */
   time_min?: number | null;
+  /** when the bus leaves this stop, if it halts there; defaults to time_min */
+  dep_min?: number | null;
+  // details of the bus itself, read from the trip's first row
+  bus_number?: string | null;
+  fare?: number | null;
+  contact_phone?: string | null;
   source?: string | null;
 }
 
@@ -477,6 +483,8 @@ adminApi.post('/import', async (c) => {
     if (!String(r.route_name ?? '').trim()) throw new HttpError(400, `Row ${i + 1}: route_name is required`);
     if (!String(r.stop_name ?? '').trim()) throw new HttpError(400, `Row ${i + 1}: stop_name is required`);
     if (r.time_min != null && (!Number.isInteger(r.time_min) || r.time_min < 0 || r.time_min > 4320)) throw new HttpError(400, `Row ${i + 1}: invalid time`);
+    if (r.dep_min != null && (!Number.isInteger(r.dep_min) || r.time_min == null || r.dep_min < r.time_min || r.dep_min > 4320)) throw new HttpError(400, `Row ${i + 1}: the leaving time must not be before the arrival time`);
+    if (r.fare != null && (typeof r.fare !== 'number' || !Number.isFinite(r.fare) || r.fare < 0)) throw new HttpError(400, `Row ${i + 1}: invalid fare`);
     if (r.bus_type && !BUS_TYPES.includes(r.bus_type as (typeof BUS_TYPES)[number])) throw new HttpError(400, `Row ${i + 1}: invalid bus_type`);
     const k = String(r.trip_key).trim();
     trips.set(k, [...(trips.get(k) ?? []), r]);
@@ -545,12 +553,13 @@ adminApi.post('/import', async (c) => {
       insertStmt(db, 'trips', {
         id: tripId, route_id: routeId, bus_name: first.bus_name?.trim() || null, operator: first.operator?.trim() || null,
         bus_type: first.bus_type || 'ordinary', direction, days: normDays(first.days),
+        bus_number: first.bus_number?.trim() || null, fare: first.fare ?? null, contact_phone: first.contact_phone?.trim() || null,
         source: first.source?.trim() || null,
       }),
     );
     summary.trips_created++;
     list.forEach((r, i) => {
-      stmts.push(insertStmt(db, 'trip_stops', { trip_id: tripId, seq: i + 1, stop_id: stopIdsForTrip[i], arr_min: r.time_min ?? null, dep_min: r.time_min ?? null }));
+      stmts.push(insertStmt(db, 'trip_stops', { trip_id: tripId, seq: i + 1, stop_id: stopIdsForTrip[i], arr_min: r.time_min ?? null, dep_min: r.dep_min ?? r.time_min ?? null }));
       summary.trip_stops_created++;
     });
   }

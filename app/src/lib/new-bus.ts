@@ -6,6 +6,8 @@ export interface NewBusStop {
 }
 export interface NewBus {
   busName: string;
+  /** registration number, or '' */
+  busNumber: string;
   busType: string;
   /** weekday numbers 0 (Sunday) – 6; all seven = every day */
   days: number[];
@@ -22,6 +24,7 @@ export function formatNewBus(b: NewBus): string {
   return [
     NEW_BUS_MARK,
     `Bus: ${b.busName.trim()}`,
+    ...(b.busNumber.trim() ? [`Number: ${b.busNumber.trim().toUpperCase()}`] : []),
     `Type: ${b.busType}`,
     `Days: ${b.days.length === 7 ? 'all' : b.days.join('')}`,
     `By: ${b.by}`,

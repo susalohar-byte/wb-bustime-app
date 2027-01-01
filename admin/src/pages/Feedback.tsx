@@ -50,6 +50,7 @@ export function FeedbackPage() {
         route_name: `${found[0]!.name} – ${found[found.length - 1]!.name}`,
         bus_name: bus.busName.trim(),
         bus_type: bus.busType,
+        bus_number: bus.busNumber || null,
         operator: 'Private',
         direction: 'up',
         days: bus.days,
@@ -170,6 +171,7 @@ export function FeedbackPage() {
                     <div className="suggested-bus">
                       <div className="row gap wrap">
                         <strong>🚌 {bus.busName || 'Unnamed bus'}</strong>
+                        {bus.busNumber && <span className="mono">{bus.busNumber}</span>}
                         <Badge tone="teal">{bus.busType}</Badge>
                         <Badge tone="gray">{bus.by === 'owner' ? 'from bus owner / staff' : 'from a passenger'}</Badge>
                       </div>

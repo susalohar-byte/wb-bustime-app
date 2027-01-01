@@ -61,6 +61,10 @@ function buildRows(trips: ParsedTrip[], existing: Stop[]): ImportRow[] {
         district,
         pincode: st.pincode,
         time_min: st.time,
+        dep_min: st.leave,
+        bus_number: t.bus_number,
+        fare: t.fare,
+        contact_phone: t.contact_phone,
       });
     }
   return rows;

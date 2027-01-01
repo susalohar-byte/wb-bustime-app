@@ -76,6 +76,7 @@ export default function AddBusScreen() {
   const [mids, setMids] = useState<Mid[] | null>(null);
   const [timing, setTiming] = useState<string | null>(null);
   const [contact, setContact] = useState('');
+  const [busNumber, setBusNumber] = useState('');
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -135,6 +136,7 @@ export default function AddBusScreen() {
         stop_id: from.id,
         message: formatNewBus({
           busName,
+          busNumber,
           busType,
           days,
           by,
@@ -253,6 +255,7 @@ export default function AddBusScreen() {
                 onPress={() => {
                   // the next bus on the same road: keep the places, ask for the new time
                   setBusName('');
+                  setBusNumber('');
                   setDep(NO_TIME);
                   setArr(NO_TIME);
                   setMids(null);
@@ -352,6 +355,7 @@ export default function AddBusScreen() {
           {step === 2 ? (
             <Animated.View entering={FadeInDown.duration(200)} style={{ gap: 12 }}>
               <TextInput value={busName} onChangeText={setBusName} placeholder={t('abNameOptional')} placeholderTextColor={theme.textFaint} maxLength={60} style={[input, { fontSize: 18 }]} />
+              <TextInput value={busNumber} onChangeText={setBusNumber} placeholder={t('abNumberOptional')} placeholderTextColor={theme.textFaint} maxLength={15} autoCapitalize="characters" style={input} />
               <View style={styles.wrap}>
                 {TYPES.map((x) => (
                   <Chip key={x} label={BUS_TYPE_LABEL[lang][x] ?? x} active={busType === x} onPress={() => setBusType(x)} />

@@ -132,6 +132,11 @@ export interface ImportRow {
   district: string | null;
   pincode?: string | null;
   time_min: number | null;
+  /** when the bus leaves, if it halts at this stop */
+  dep_min?: number | null;
+  bus_number?: string | null;
+  fare?: number | null;
+  contact_phone?: string | null;
 }
 
 export interface ImportResult {
