@@ -64,6 +64,17 @@ export default function SettingsTab() {
             />
           </View>
           <View style={{ gap: 10 }}>
+            <Label icon="location" text={t('stopNamesIn')} />
+            <Segmented
+              value={settings.stopLang ?? 'bn'}
+              onChange={(stopLang) => updateSettings({ stopLang })}
+              options={[
+                { value: 'bn', label: 'বাংলা' },
+                { value: 'en', label: 'English' },
+              ]}
+            />
+          </View>
+          <View style={{ gap: 10 }}>
             <Label icon="color-palette" text={t('theme')} />
             <Segmented<ThemeMode>
               value={settings.themeMode}

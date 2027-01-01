@@ -39,7 +39,7 @@ export function TripCard({ r, now, onPress }: { r: SearchResult; now: number; on
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 3 }}>
           <Ionicons name="git-branch-outline" size={13} color={theme.textDim} />
           <Txt variant="caption" dim numberOfLines={2} style={{ flex: 1 }}>
-            {routeLabel(r)}
+            {[r.bus_number, routeLabel(r)].filter(Boolean).join(' • ')}
           </Txt>
         </View>
 

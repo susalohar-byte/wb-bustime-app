@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import { AppState, useColorScheme } from 'react-native';
 
 import { fetchConfig, fetchRoutes, fetchStops } from '@/lib/api';
+import stopNamesBn from '@/data/stop-names-bn.json';
 import { DISTRICT_BN, dictionaries, localDigits, type Lang, type TKey } from '@/lib/i18n';
 import { getJSON, setJSON } from '@/lib/storage';
 import { darkTheme, lightTheme, type Theme } from '@/lib/theme';
@@ -12,6 +13,8 @@ export type ThemeMode = 'system' | 'light' | 'dark';
 
 export interface Settings {
   lang: Lang;
+  /** language of stop / place names — Bengali by default, whatever the app language is */
+  stopLang: Lang;
   themeMode: ThemeMode;
   use24: boolean;
   onboarded: boolean;
@@ -33,7 +36,10 @@ export interface SearchPair {
   to: string;
 }
 
-const DEFAULT_SETTINGS: Settings = { lang: 'bn', themeMode: 'system', use24: false, onboarded: false };
+/** Bengali spellings for stops whose database entry has none yet (transliterated; a name set in the admin panel wins). */
+const BN_NAMES = stopNamesBn as Record<string, string>;
+
+const DEFAULT_SETTINGS: Settings = { lang: 'bn', stopLang: 'bn', themeMode: 'system', use24: false, onboarded: false };
 const K = {
   settings: 'wbbt:settings',
   savedTrips: 'wbbt:savedTrips',
@@ -165,6 +171,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const dark = settings.themeMode === 'system' ? system === 'dark' : settings.themeMode === 'dark';
   const theme = dark ? darkTheme : lightTheme;
   const lang = settings.lang;
+  const stopLang: Lang = settings.stopLang ?? 'bn';
 
   const stopMap = useMemo(() => new Map(stops.map((s) => [s.id, s])), [stops]);
 
@@ -202,15 +209,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const stopName = useCallback(
     (s: (Pick<Stop, 'name' | 'name_bn'> & Partial<Pick<Stop, 'district' | 'pincode'>>) | null | undefined) => {
       if (!s) return '';
-      const base = lang === 'bn' && s.name_bn ? s.name_bn : s.name;
+      const bn = s.name_bn || BN_NAMES[s.name];
+      const base = stopLang === 'bn' && bn ? bn : s.name;
       const how = sharedNames.get(s.name.trim().toLowerCase());
       if (!how) return base;
-      const d = !s.district ? '' : lang === 'bn' ? (DISTRICT_BN[s.district] ?? s.district) : s.district;
-      const pin = s.pincode ? (lang === 'bn' ? localDigits(s.pincode, 'bn') : s.pincode) : '';
+      const d = !s.district ? '' : stopLang === 'bn' ? (DISTRICT_BN[s.district] ?? s.district) : s.district;
+      const pin = s.pincode ? (stopLang === 'bn' ? localDigits(s.pincode, 'bn') : s.pincode) : '';
       const extra = (how === 'pin' ? [d, pin] : [d || pin]).filter(Boolean).join(', ');
       return extra ? `${base} (${extra})` : base;
     },
-    [lang, sharedNames],
+    [stopLang, sharedNames],
   );
   const stopNameById = useCallback(
     (id: string | undefined | null) => (id ? stopName(stopMap.get(id)) : ''),
@@ -218,14 +226,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   );
 
   const bnByName = useMemo(() => {
-    const m = new Map<string, string>();
+    // the bundled transliterations first, then the database's own Bengali names (which win)
+    const m = new Map<string, string>(Object.entries(BN_NAMES).map(([en, bn]) => [en.toLowerCase(), bn]));
     for (const s of stops) if (s.name_bn) m.set(s.name.toLowerCase(), s.name_bn);
     return m;
   }, [stops]);
-  const place = useCallback(
-    (name: string | null | undefined) => {
+  const placeIn = useCallback(
+    (name: string | null | undefined, inLang: Lang) => {
       if (!name) return '';
-      if (lang !== 'bn') return name;
+      if (inLang !== 'bn') return name;
       const whole = bnByName.get(name.toLowerCase());
       if (whole) return whole;
       // composite names such as "Bankura – Medinipur (via Taldangra, Simlapal)"
@@ -234,15 +243,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         .map((part) => (part === ' (via ' ? ' (ভায়া ' : (bnByName.get(part.toLowerCase()) ?? part)))
         .join('');
     },
-    [lang, bnByName],
+    [bnByName],
   );
+  const place = useCallback((name: string | null | undefined) => placeIn(name, stopLang), [placeIn, stopLang]);
   const routeLabel = useCallback(
     (r: { name?: string | null; name_bn?: string | null; route_name?: string | null; route_name_bn?: string | null }) => {
       const en = r.name ?? r.route_name ?? '';
       const bn = r.name_bn ?? r.route_name_bn;
-      return lang === 'bn' ? bn || place(en) : en;
+      return lang === 'bn' ? bn || placeIn(en, 'bn') : en;
     },
-    [lang, place],
+    [lang, placeIn],
   );
   const busLabel = useCallback(
     (b: { bus_name?: string | null; operator?: string | null }) => {

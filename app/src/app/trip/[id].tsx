@@ -137,6 +137,29 @@ export default function TripScreen() {
                 <Ionicons name="chevron-forward" size={14} color={theme.textDim} />
               </View>
             </PressableScale>
+            {/* the two things people ask for first: the vehicle number and a number to call */}
+            {trip.bus_number || trip.contact_phone ? (
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: 12 }}>
+                {trip.bus_number ? (
+                  <View style={[styles.plate, { borderColor: theme.text }]}>
+                    <Txt variant="mono" style={{ fontSize: 15, letterSpacing: 1 }}>
+                      {trip.bus_number}
+                    </Txt>
+                  </View>
+                ) : null}
+                {trip.contact_phone ? (
+                  <PressableScale
+                    onPress={() => void Linking.openURL(`tel:${trip.contact_phone}`).catch(() => {})}
+                    accessibilityRole="button"
+                    style={[styles.callBtn, { backgroundColor: theme.primary }]}>
+                    <Ionicons name="call" size={16} color="#fff" />
+                    <Txt variant="label" color="#fff">
+                      {t('call')} {trip.contact_phone}
+                    </Txt>
+                  </PressableScale>
+                ) : null}
+              </View>
+            ) : null}
           </Animated.View>
         </BrandHeader>
 
@@ -274,6 +297,8 @@ function InfoRow({ icon, label, value }: { icon: React.ComponentProps<typeof Ion
 }
 
 const styles = StyleSheet.create({
+  plate: { borderWidth: 1.5, borderRadius: 8, paddingHorizontal: 12, paddingVertical: 4 },
+  callBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, minHeight: 40, borderRadius: 12 },
   track: { height: 6, borderRadius: 3, marginTop: 16, overflow: 'hidden' },
   trackFill: { height: 6, borderRadius: 3 },
   status: {
