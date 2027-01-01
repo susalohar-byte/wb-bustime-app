@@ -54,7 +54,7 @@ export default function StopsTab() {
   // The header scrolls away with the list (it is the list's header) instead of staying pinned.
   const header = (
     <>
-      <TabHeader title={t('busStands')} subtitle={`${n(stops.length)} ${t('stopsCount')} • ${t('standsSub')}`}>
+      <TabHeader title={t('busStands')}>
         <SearchBox value={q} onChangeText={setQ} placeholder={t('searchStops')} />
       </TabHeader>
       {districts.length > 1 ? (

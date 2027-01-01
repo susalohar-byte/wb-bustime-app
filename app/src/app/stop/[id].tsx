@@ -22,7 +22,7 @@ import { useApp } from '@/state/app-state';
 
 export default function StopScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { theme, t, n, time, stopMap, stopName, stopNameById, settings, setFromId, routes, place, routeLabel, busLabel, districtName } = useApp();
+  const { theme, t, n, time, stopMap, stopName, stopNameById, setFromId, routes, place, routeLabel, busLabel, districtName } = useApp();
   const routesHere = useMemo(() => routes.filter((r) => r.stop_ids.includes(id)).slice(0, 60), [routes, id]);
   const [tab, setTab] = useState<'buses' | 'routes'>('buses');
   const { maybeShowInterstitial } = useAds();
@@ -46,7 +46,6 @@ export default function StopScreen() {
     return rows;
   }, [data, dest, onlyUpcoming, now, weekday, tab]);
 
-  const secondary = stop ? (settings.lang === 'bn' ? stop.name : stop.name_bn) : null;
 
   const routeCards = routesHere.map((r) => (
               <ListCard key={r.id} onPress={() => router.push({ pathname: '/route/[id]', params: { id: r.id } })}>
@@ -76,16 +75,11 @@ export default function StopScreen() {
             />
           }>
         <Animated.View entering={FadeInDown.springify()}>
-          <Txt variant="caption" color="rgba(255,255,255,0.88)" style={{ fontWeight: '800', letterSpacing: 1 }}>
-            {t('departures').toUpperCase()}
-          </Txt>
           <Txt variant="display" color="#fff" numberOfLines={2} style={{ fontSize: 28, lineHeight: 40 }}>
             {stopName(stop) || '…'}
           </Txt>
           <Txt variant="label" color="rgba(255,255,255,0.85)" style={{ marginTop: 2 }}>
-            {[secondary, stop && stopArea(stop).block ? `${stopArea(stop).block} ${t('blockWord')}` : null, districtName(stop?.district), stop && stopArea(stop).pincode ? n(stopArea(stop).pincode ?? '') : null]
-              .filter(Boolean)
-              .join(' • ')}
+            {[stop && stopArea(stop).block ? `${stopArea(stop).block} ${t('blockWord')}` : null, districtName(stop?.district)].filter(Boolean).join(' • ')}
           </Txt>
           <PressableScale
             onPress={() => {

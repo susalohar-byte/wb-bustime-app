@@ -1,6 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Application from 'expo-application';
-import { LinearGradient } from 'expo-linear-gradient';
 import React, { useState } from 'react';
 import { Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
@@ -29,9 +28,9 @@ function FullScreen({ children }: { children: React.ReactNode }) {
   const { theme } = useApp();
   const insets = useSafeAreaInsets();
   return (
-    <LinearGradient colors={theme.heroGradient} style={{ flex: 1, paddingTop: insets.top, paddingBottom: insets.bottom + 16 }}>
+    <View style={{ flex: 1, backgroundColor: theme.heroGradient[0], paddingTop: insets.top, paddingBottom: insets.bottom + 16 }}>
       {children}
-    </LinearGradient>
+    </View>
   );
 }
 

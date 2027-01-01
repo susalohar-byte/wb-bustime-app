@@ -1,5 +1,4 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
@@ -112,7 +111,7 @@ export function BrandHeader({
   const insets = useSafeAreaInsets();
   const { theme } = useApp();
   return (
-    <LinearGradient colors={theme.heroGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.header, style]}>
+    <View style={[styles.header, { backgroundColor: theme.heroGradient[0] }, style]}>
       <HeaderDecor />
       {back ? (
         <ScreenHeader transparent light wordmark title={title} subtitle={subtitle} right={right} />
@@ -140,7 +139,7 @@ export function BrandHeader({
         </View>
       )}
       {children ? <View style={[{ paddingHorizontal: back ? 20 : 16, paddingBottom: 18 }, contentStyle]}>{children}</View> : <View style={{ height: back ? 8 : 16 }} />}
-    </LinearGradient>
+    </View>
   );
 }
 

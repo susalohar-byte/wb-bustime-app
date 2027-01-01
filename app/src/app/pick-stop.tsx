@@ -30,7 +30,7 @@ export default function PickStop() {
   // The header scrolls away with the list (it is the list's header) instead of staying pinned.
   const header = (
     <>
-      <BrandHeader title={field === 'to' ? t('to') : t('from')} subtitle={t('selectStop')} contentStyle={{ paddingHorizontal: 16 }}>
+      <BrandHeader title={field === 'to' ? t('to') : t('from')} contentStyle={{ paddingHorizontal: 16 }}>
         <SearchBox value={q} onChangeText={setQ} placeholder={t('searchStops')} autoFocus />
       </BrandHeader>
     </>

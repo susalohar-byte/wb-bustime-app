@@ -1,5 +1,4 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { LinearGradient } from 'expo-linear-gradient';
 import * as Application from 'expo-application';
 import { router } from 'expo-router';
 import * as StoreReview from 'expo-store-review';
@@ -120,20 +119,17 @@ export default function SettingsTab() {
         ) : null}
 
         {/* brand footer: the logo bus + wordmark + version */}
-        <LinearGradient colors={theme.heroGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.brand}>
+        <View style={[styles.brand, { backgroundColor: theme.heroGradient[0] }]}>
           <View style={styles.brandBlobA} />
           <View style={styles.brandBlobB} />
           <BusGlyph size={104} />
           <View style={{ flex: 1, gap: 2 }}>
             <Wordmark size={20} />
-            <Txt variant="caption" color="rgba(255,255,255,0.9)" style={{ marginTop: 4 }}>
-              {t('tagline')}
-            </Txt>
             <Txt variant="caption" color="rgba(255,255,255,0.9)" style={{ fontWeight: '700' }}>
               {t('version')} {Application.nativeApplicationVersion ?? '1.0.0'} ({Application.nativeBuildVersion ?? '1'})
             </Txt>
           </View>
-        </LinearGradient>
+        </View>
         <View style={{ alignItems: 'center', marginTop: 14, gap: 4 }}>
           {!isConfigured ? (
             <Txt variant="caption" color={theme.warningText} style={{ textAlign: 'center' }}>

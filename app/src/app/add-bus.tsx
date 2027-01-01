@@ -308,7 +308,7 @@ export default function AddBusScreen() {
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: theme.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
-        <BrandHeader title={t('addBusTitle')} subtitle={t('addBusSub')} />
+        <BrandHeader title={t('addBusTitle')} />
         <View style={{ padding: 16, gap: 12 }}>
           {/* progress */}
           <View style={{ flexDirection: 'row', gap: 6 }}>

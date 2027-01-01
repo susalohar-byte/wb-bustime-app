@@ -12,7 +12,7 @@ import { radius } from '@/lib/theme';
 import { useApp } from '@/state/app-state';
 
 export default function RoutesTab() {
-  const { theme, t, n, routes, stopMap, stopNameById, loadingData, dataError, dataStale, reload, routeLabel } = useApp();
+  const { theme, t, n, routes, stopMap, loadingData, dataError, dataStale, reload, routeLabel } = useApp();
   const insets = useSafeAreaInsets();
   const [q, setQ] = useState('');
   const [refreshing, setRefreshing] = useState(false);
@@ -36,7 +36,7 @@ export default function RoutesTab() {
   // The header scrolls away with the list (it is the list's header) instead of staying pinned.
   const header = (
     <>
-      <TabHeader title={t('routes')} subtitle={`${n(routes.length)} ${t('routesCount')}`}>
+      <TabHeader title={t('routes')}>
         <SearchBox value={q} onChangeText={setQ} placeholder={t('searchRoutes')} />
       </TabHeader>
     </>
@@ -78,25 +78,17 @@ export default function RoutesTab() {
           }
           ListEmptyComponent={<EmptyState mood="question" title={t('noResults')} />}
           renderItem={({ item, index }) => {
-            const first = item.stop_ids[0];
-            const last = item.stop_ids[item.stop_ids.length - 1];
-            const via = item.stop_ids.slice(1, -1).map((id) => stopNameById(id)).filter(Boolean);
             return (
               <Animated.View entering={FadeInDown.delay(Math.min(index, 10) * 45).springify()}>
                 <ListCard onPress={() => router.push({ pathname: '/route/[id]', params: { id: item.id } })}>
                   <IconTile icon={item.is_featured ? 'flame' : 'bus'} tone={item.is_featured ? 'pink' : 'lime'} />
                   <View style={{ flex: 1, gap: 1 }}>
-                    <Txt variant="heading" numberOfLines={3}>
+                    <Txt variant="heading" numberOfLines={2}>
                       {routeLabel(item)}
                     </Txt>
-                    <Txt variant="label" dim numberOfLines={1}>
-                      {stopNameById(first)} → {stopNameById(last)}
+                    <Txt variant="caption" dim numberOfLines={1}>
+                      {n(item.stop_ids.length)} {t('stops')}
                     </Txt>
-                    {via.length > 0 ? (
-                      <Txt variant="caption" dim numberOfLines={1}>
-                        {t('via')}: {via.join(' • ')}
-                      </Txt>
-                    ) : null}
                   </View>
                   <View style={{ alignItems: 'flex-end', gap: 4 }}>
                     {item.code ? (
@@ -106,9 +98,6 @@ export default function RoutesTab() {
                         </Txt>
                       </View>
                     ) : null}
-                    <Txt variant="caption" dim>
-                      {n(item.stop_ids.length)} {t('stops')}
-                    </Txt>
                   </View>
                 </ListCard>
               </Animated.View>

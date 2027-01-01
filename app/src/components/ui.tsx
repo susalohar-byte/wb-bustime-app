@@ -1,6 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Haptics from 'expo-haptics';
-import { LinearGradient } from 'expo-linear-gradient';
 import React, { useEffect } from 'react';
 import {
   ActivityIndicator,
@@ -356,11 +355,11 @@ export function Skeleton({ height = 80, style }: { height?: number; style?: Styl
     p.set(withRepeat(withTiming(1, { duration: 1300, easing: Easing.inOut(Easing.quad) }), -1, false));
   }, [p]);
   const a = useAnimatedStyle(() => ({ transform: [{ translateX: -160 + p.get() * 760 }, { skewX: '-18deg' }] }));
-  const shine = theme.dark ? 'rgba(255,255,255,0.07)' : 'rgba(255,255,255,0.75)';
+  const shine = theme.dark ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.5)';
   return (
     <View style={[{ height, borderRadius: radius.lg, backgroundColor: theme.cardAlt, overflow: 'hidden' }, style]}>
       <Animated.View style={[{ position: 'absolute', top: 0, bottom: 0, width: 140 }, a]}>
-        <LinearGradient colors={['transparent', shine, 'transparent']} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={{ flex: 1 }} />
+        <View style={{ flex: 1, backgroundColor: shine }} />
       </Animated.View>
     </View>
   );
@@ -556,12 +555,7 @@ export function PrimaryButton({
         style,
       ]}>
       {gradient ? (
-        <LinearGradient
-          colors={[palette.violet, palette.violet, palette.violetDeep]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={[StyleSheet.absoluteFill, { borderRadius: radius.md }]}
-        />
+        <View style={[StyleSheet.absoluteFill, { borderRadius: radius.md, backgroundColor: palette.violet }]} />
       ) : null}
       {loading ? (
         <ActivityIndicator color="#fff" />

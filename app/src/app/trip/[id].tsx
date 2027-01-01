@@ -1,5 +1,4 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useMemo } from 'react';
 import { Linking, RefreshControl, ScrollView, Share, StyleSheet, View } from 'react-native';
@@ -174,12 +173,7 @@ export default function TripScreen() {
               </View>
               {today && progress.state === 'running' && stops.length > 1 ? (
                 <View style={[styles.track, { backgroundColor: theme.cardAlt }]}>
-                  <LinearGradient
-                    colors={[theme.primary, palette.lime]}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 0 }}
-                    style={[styles.trackFill, { width: `${Math.max(4, Math.min(100, (progress.pos / (stops.length - 1)) * 100))}%` }]}
-                  />
+                  <View style={[styles.trackFill, { backgroundColor: theme.primary, width: `${Math.max(4, Math.min(100, (progress.pos / (stops.length - 1)) * 100))}%` }]} />
                 </View>
               ) : null}
               <View style={[styles.status, { backgroundColor: status.color + '1A' }]}>
