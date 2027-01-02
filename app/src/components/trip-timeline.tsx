@@ -143,9 +143,9 @@ export function TripTimeline({
                   color={passed && !isFromTo ? theme.textDim : undefined}>
                   {stopName(s.stop)}
                 </Txt>
-                {halt > 0 || s.stop.district || s.inferred ? (
+                {halt > 0 || s.stop.district ? (
                   <Txt variant="caption" dim numberOfLines={1}>
-                    {[halt > 0 ? `${t('halts')} ${n(fmtDuration(halt))}, ${t('abLeaves')} ${time(s.dep_min)}` : districtName(s.stop.district), s.inferred ? t('onTheRoad') : null].filter(Boolean).join(' • ')}
+                    {[halt > 0 ? `${t('halts')} ${n(fmtDuration(halt))}, ${t('abLeaves')} ${time(s.dep_min)}` : districtName(s.stop.district)].filter(Boolean).join(' • ')}
                   </Txt>
                 ) : null}
               </View>

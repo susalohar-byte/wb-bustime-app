@@ -1,37 +1,4 @@
-import type { RouteSummary, Stop, TripStop } from './types';
-
-const MAX_GAP = 14;
-
-/**
- * Official timetables often list only the start, the end and one "via" town. To show the
- * whole journey, fill each gap between two listed stops with the intermediate stoppages of
- * a road route in our database that connects them (shortest match wins). Filled-in stops
- * are flagged `inferred` and carry no times.
- */
-export function fillPath(stops: TripStop[], routes: RouteSummary[], stopMap: Map<string, Stop>): TripStop[] {
-  if (stops.length < 2) return stops;
-  const have = new Set(stops.map((s) => s.stop.id));
-  const out: TripStop[] = [stops[0]];
-  for (let i = 1; i < stops.length; i++) {
-    const a = stops[i - 1].stop.id;
-    const b = stops[i].stop.id;
-    let best: string[] | null = null;
-    for (const r of routes) {
-      const x = r.stop_ids.indexOf(a);
-      const y = r.stop_ids.indexOf(b);
-      if (x < 0 || y < 0 || Math.abs(x - y) < 2) continue;
-      const mid = x < y ? r.stop_ids.slice(x + 1, y) : r.stop_ids.slice(y + 1, x).reverse();
-      if (mid.length > MAX_GAP || mid.some((id) => have.has(id))) continue;
-      if (!best || mid.length < best.length) best = mid;
-    }
-    for (const id of best ?? []) {
-      const stop = stopMap.get(id);
-      if (stop) out.push({ seq: 0, stop, arr_min: null, dep_min: null, inferred: true });
-    }
-    out.push(stops[i]);
-  }
-  return out.map((s, i) => ({ ...s, seq: i + 1 }));
-}
+import type { Stop, TripStop } from './types';
 
 const ROAD_FACTOR = 1.25; // road distance ≈ straight-line distance × 1.25
 const AVG_KMH = 32; // typical bus speed including halts
