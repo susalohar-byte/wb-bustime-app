@@ -11,14 +11,14 @@ export interface MapStop {
   lng: number;
 }
 
-export function mapHtml(stops: MapStop[], dark: boolean): string {
+export function mapHtml(stops: MapStop[], dark: boolean, bottomInset = 38): string {
   const data = JSON.stringify(stops.map((s) => [s.id, Math.round(s.lng * 1e5) / 1e5, Math.round(s.lat * 1e5) / 1e5]));
   return `<!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <style>
 html,body,#m{margin:0;height:100%;width:100%;background:${dark ? '#171332' : '#ECE8FB'};-webkit-tap-highlight-color:transparent}
-.maplibregl-ctrl-bottom-right{bottom:38px}.maplibregl-ctrl-bottom-left{bottom:34px}
+.maplibregl-ctrl-bottom-right{bottom:${bottomInset}px}.maplibregl-ctrl-bottom-left{bottom:${bottomInset - 4}px}
 .maplibregl-ctrl-group{border-radius:12px!important;overflow:hidden}
 .tag{font:700 12px system-ui,sans-serif;color:#fff;background:#1D1640;padding:3px 8px;border-radius:9px;white-space:nowrap;transform:translateY(-16px)}
 .bus{width:30px;height:30px;border-radius:50%;background:#C6F432;border:2px solid #1D1640;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
@@ -52,7 +52,7 @@ function apply(m){
   if(sel.from&&pos[sel.from])tag(pos[sel.from],m.fromName||'');
   if(sel.to&&pos[sel.to])tag(pos[sel.to],m.toName||'');
   runBus(m.path);
-  if(m.path&&m.path.length>1){var b=new maplibregl.LngLatBounds();m.path.forEach(function(c){b.extend(c)});map.fitBounds(b,{padding:{top:90,bottom:70,left:50,right:50},maxZoom:12,duration:700});}
+  if(m.path&&m.path.length>1){var b=new maplibregl.LngLatBounds();m.path.forEach(function(c){b.extend(c)});map.fitBounds(b,{padding:{top:90,bottom:${bottomInset + 40},left:50,right:50},maxZoom:12,duration:700});}
   else if(sel.from&&pos[sel.from])map.easeTo({center:pos[sel.from],zoom:Math.max(map.getZoom(),9),duration:600});
 }
 var pending=null;

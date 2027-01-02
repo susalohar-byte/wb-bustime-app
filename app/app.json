@@ -2,7 +2,7 @@
   "expo": {
     "name": "Bus Asche",
     "slug": "wb-bustime",
-    "version": "1.5.3",
+    "version": "1.6.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "wbbustime",
@@ -18,7 +18,7 @@
     },
     "android": {
       "package": "in.wbbustime.app",
-      "versionCode": 22,
+      "versionCode": 23,
       "adaptiveIcon": {
         "backgroundColor": "#6C4CF1",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -29,7 +29,8 @@
         "INTERNET",
         "ACCESS_NETWORK_STATE",
         "ACCESS_COARSE_LOCATION",
-        "ACCESS_FINE_LOCATION"
+        "ACCESS_FINE_LOCATION",
+        "RECORD_AUDIO"
       ],
       "blockedPermissions": [
         "android.permission.READ_PHONE_STATE",

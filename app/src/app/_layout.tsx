@@ -58,6 +58,7 @@ function Root() {
         <Stack.Screen name="stop/[id]" />
         <Stack.Screen name="pick-stop" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="add-bus" />
+        <Stack.Screen name="voice" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="report" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
       </Stack>
     );

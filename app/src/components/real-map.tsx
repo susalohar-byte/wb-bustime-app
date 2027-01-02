@@ -19,7 +19,22 @@ type WebHandle = { postMessage: (data: string) => void };
  * Needs the internet for the map itself — without it (or if it fails to load) the built-in
  * drawn map of the stands is shown instead, so the screen always works.
  */
-export function RealMap({ height, fromId, toId, onPick, active = true }: { height: number; fromId: string | null; toId: string | null; onPick: (stopId: string) => void; active?: boolean }) {
+export function RealMap({
+  height,
+  fromId,
+  toId,
+  onPick,
+  active = true,
+  bottomInset = 38,
+}: {
+  height: number;
+  fromId: string | null;
+  toId: string | null;
+  onPick: (stopId: string) => void;
+  active?: boolean;
+  /** px kept clear at the bottom (for whatever floats over the map there) */
+  bottomInset?: number;
+}) {
   const { theme, stops, routes, stopNameById } = useApp();
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
   const web = useRef<WebHandle | null>(null);
@@ -34,7 +49,7 @@ export function RealMap({ height, fromId, toId, onPick, active = true }: { heigh
     return out;
   }, [stops]);
   const coordOf = useMemo(() => new Map<string, Coord>(located.map((s) => [s.id, { lat: s.lat, lng: s.lng }])), [located]);
-  const html = useMemo(() => (located.length ? mapHtml(located, theme.dark) : null), [located, theme.dark]);
+  const html = useMemo(() => (located.length ? mapHtml(located, theme.dark, bottomInset) : null), [located, theme.dark, bottomInset]);
 
   // web only: the page is served from a blob: address, which keeps this site's origin (an inline
   // srcdoc frame has none, and the map's tile requests then never complete)
@@ -95,7 +110,7 @@ export function RealMap({ height, fromId, toId, onPick, active = true }: { heigh
     return () => window.removeEventListener('message', on);
   }, []);
 
-  if (state === 'failed' || !html) return <StopMap height={height} fromId={fromId} toId={toId} onPick={onPick} active={active} />;
+  if (state === 'failed' || !html) return <StopMap height={height} fromId={fromId} toId={toId} onPick={onPick} active={active} bottomInset={bottomInset} />;
 
   return (
     <View style={{ height, backgroundColor: theme.dark ? '#171332' : '#ECE8FB', overflow: 'hidden' }}>

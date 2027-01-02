@@ -33,12 +33,14 @@ export function StopMap({
   toId,
   onPick,
   active = true,
+  bottomInset = 38,
 }: {
   height: number;
   fromId: string | null;
   toId: string | null;
   onPick: (stopId: string) => void;
   active?: boolean;
+  bottomInset?: number;
 }) {
   const { theme, stops, routes, stopName } = useApp();
   const [w, setW] = useState(360);
@@ -268,7 +270,7 @@ export function StopMap({
         ) : null}
       </Animated.View>
 
-      <View style={styles.zoom}>
+      <View style={[styles.zoom, { bottom: bottomInset + 6 }]}>
         <Pressable onPress={() => zoom(0.65)} accessibilityRole="button" accessibilityLabel="Zoom in" style={[styles.zoomBtn, { backgroundColor: theme.card }]}>
           <Ionicons name="add" size={20} color={theme.text} />
         </Pressable>
@@ -276,7 +278,7 @@ export function StopMap({
           <Ionicons name="remove" size={20} color={theme.text} />
         </Pressable>
       </View>
-      <Txt variant="caption" faint style={styles.credit} pointerEvents="none">
+      <Txt variant="caption" faint style={[styles.credit, { bottom: bottomInset - 4 }]} pointerEvents="none">
         © OpenStreetMap
       </Txt>
     </View>
