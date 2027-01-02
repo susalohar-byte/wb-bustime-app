@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api, qs } from '../lib/api';
 import { errorMessage } from '../lib/errors';
 import { formatDuration, formatTime12 } from '../lib/time';
-import { daysLabel } from '../lib/util';
+import { daysLabel, useDebounced } from '../lib/util';
 import { BUS_TYPE_LABELS, type RouteRow, type TripRow as ApiTripRow } from '../lib/types';
 import { Badge, Empty, ErrorBox, Loading, PageHeader } from '../components/States';
 import { DuplicateTripModal } from '../components/DuplicateTripModal';
@@ -31,6 +31,10 @@ export function TripsPage() {
   const [error, setError] = useState<string | null>(null);
   const [dirFilter, setDirFilter] = useState<'all' | 'up' | 'down'>('all');
   const [dup, setDup] = useState<TripRow | null>(null);
+  // find a bus anywhere, without choosing its route first
+  const [q, setQ] = useState(params.get('q') ?? '');
+  const term = useDebounced(q.trim(), 350);
+  const searching = term.length >= 2;
 
   useEffect(() => {
     api
@@ -40,7 +44,7 @@ export function TripsPage() {
   }, []);
 
   const load = useCallback(async () => {
-    if (!routeId) {
+    if (!routeId && !searching) {
       setTrips(null);
       return;
     }
@@ -48,7 +52,7 @@ export function TripsPage() {
     setError(null);
     let list: ApiTripRow[];
     try {
-      list = await api.get<ApiTripRow[]>(`/api/admin/trips${qs({ route_id: routeId })}`);
+      list = await api.get<ApiTripRow[]>(`/api/admin/trips${qs(searching ? { q: term } : { route_id: routeId })}`);
     } catch (err) {
       setError(errorMessage(err));
       setTrips([]);
@@ -63,9 +67,10 @@ export function TripsPage() {
       stopCount: trip.stop_count,
     }));
     const sortKey = (r: TripRow) => (r.first === null ? Number.POSITIVE_INFINITY : r.first % 1440);
-    rows.sort((a, b) => sortKey(a) - sortKey(b));
+    // one route: by departure time; a search: keep the server's order (by bus name)
+    if (!searching) rows.sort((a, b) => sortKey(a) - sortKey(b));
     setTrips(rows);
-  }, [routeId]);
+  }, [routeId, searching, term]);
 
   useEffect(() => {
     void load();
@@ -116,6 +121,16 @@ export function TripsPage() {
       />
       <div className="card">
         <div className="toolbar">
+          <input
+            className="search"
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search bus: name, number, phone or stop…"
+            aria-label="Search buses"
+          />
+        </div>
+        <div className="toolbar">
           {routesError ? (
             <ErrorBox message={routesError} />
           ) : (
@@ -135,7 +150,7 @@ export function TripsPage() {
               ))}
             </select>
           )}
-          {routeId && (
+          {(routeId || searching) && (
             <select value={dirFilter} onChange={(e) => setDirFilter(e.target.value as typeof dirFilter)}>
               <option value="all">Both directions</option>
               <option value="up">Up only</option>
@@ -149,12 +164,20 @@ export function TripsPage() {
           )}
         </div>
 
-        {!routeId ? (
-          <Empty title="Choose a route">Select a route above to see and manage its buses.</Empty>
+        {searching && trips && !error ? (
+          <p className="muted small" style={{ margin: '0 0 10px' }}>
+            {trips.length === 0 ? 'No bus found' : `${trips.length}${trips.length >= 300 ? '+' : ''} bus${trips.length === 1 ? '' : 'es'} found`} for “{term}”
+            {routeId ? ' — in all routes' : ''}
+          </p>
+        ) : null}
+        {!routeId && !searching ? (
+          <Empty title="Find a bus">বাসের নাম, গাড়ির নম্বর, ফোন বা স্টপের নাম লিখে খুঁজুন, অথবা উপরে একটা রুট বেছে নিন।</Empty>
         ) : error ? (
           <ErrorBox message={error} onRetry={() => void load()} />
         ) : trips === null ? (
           <Loading />
+        ) : visible.length === 0 && searching ? (
+          <Empty title="No bus found">অন্য বানানে বা নামের একটা অংশ লিখে দেখুন।</Empty>
         ) : visible.length === 0 ? (
           <Empty title="No trips on this route yet">
             <Link to={`/trips/new?route=${routeId}`} className="btn btn-primary btn-sm">
@@ -189,9 +212,10 @@ export function TripsPage() {
                     </td>
                     <td>
                       <strong>{t.bus_name || <span className="muted">Unnamed bus</span>}</strong>
-                      {(t.bus_number || t.operator) && (
-                        <div className="muted small">{[t.bus_number, t.operator].filter(Boolean).join(' · ')}</div>
+                      {(t.bus_number || t.operator || t.contact_phone) && (
+                        <div className="muted small">{[t.bus_number, t.operator, t.contact_phone].filter(Boolean).join(' · ')}</div>
                       )}
+                      {searching && <div className="muted small">{t.route_name}</div>}
                     </td>
                     <td>
                       <Badge tone={t.direction === 'up' ? 'blue' : 'teal'}>{t.direction === 'up' ? '↑ Up' : '↓ Down'}</Badge>

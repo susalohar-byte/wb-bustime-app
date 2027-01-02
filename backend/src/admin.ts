@@ -233,6 +233,11 @@ const TRIP: Spec = {
 
 adminApi.get('/trips', async (c) => {
   const routeId = c.req.query('route_id');
+  const q = (c.req.query('q') ?? '').trim().toLowerCase().slice(0, 60);
+  const SEARCH = `WHERE lower(coalesce(t.bus_name, '')) LIKE ?1 OR lower(coalesce(t.operator, '')) LIKE ?1 OR lower(r.name) LIKE ?1
+      OR coalesce(t.contact_phone, '') LIKE ?1
+      OR replace(replace(replace(lower(coalesce(t.bus_number, '')), ' ', ''), '-', ''), '/', '') LIKE ?2
+      OR EXISTS (SELECT 1 FROM trip_stops x JOIN stops s ON s.id = x.stop_id WHERE x.trip_id = t.id AND (lower(s.name) LIKE ?1 OR s.name_bn LIKE ?1))`;
   const db = c.env.DB;
   const sql = `SELECT t.*, r.name AS route_name,
       (SELECT COUNT(*) FROM trip_stops WHERE trip_id = t.id) AS stop_count,
@@ -241,9 +246,12 @@ adminApi.get('/trips', async (c) => {
       (SELECT s.name FROM trip_stops x JOIN stops s ON s.id = x.stop_id WHERE x.trip_id = t.id ORDER BY x.seq ASC LIMIT 1) AS origin_name,
       (SELECT s.name FROM trip_stops x JOIN stops s ON s.id = x.stop_id WHERE x.trip_id = t.id ORDER BY x.seq DESC LIMIT 1) AS destination_name
     FROM trips t JOIN routes r ON r.id = t.route_id
-    ${routeId ? 'WHERE t.route_id = ?1' : ''}
-    ORDER BY r.name, t.direction, first_min IS NULL, first_min % 1440`;
-  const stmt = routeId ? db.prepare(sql).bind(routeId) : db.prepare(sql);
+    ${routeId ? 'WHERE t.route_id = ?1' : q ? SEARCH : ''}
+    ORDER BY ${q ? 't.bus_name IS NULL, lower(t.bus_name), ' : ''}r.name, t.direction, first_min IS NULL, first_min % 1440
+    ${q && !routeId ? 'LIMIT 300' : ''}`;
+  // ?q= finds buses anywhere: by bus name, vehicle number (spaces and dashes ignored), operator, phone,
+  // route name, or the name of any stop the bus calls at
+  const stmt = routeId ? db.prepare(sql).bind(routeId) : q ? db.prepare(sql).bind(`%${q}%`, `%${q.replace(/[\s\-\/]/g, '')}%`) : db.prepare(sql);
   return c.json(outAll((await stmt.all()).results));
 });
 
