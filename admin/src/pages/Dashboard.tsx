@@ -106,6 +106,13 @@ export function Dashboard() {
             <span>একসাথে অনেক বাস তুলুন</span>
           </div>
         </Link>
+        <Link to="/bus-details" className="action-tile">
+          <div className="action-icon lime">📞</div>
+          <div>
+            <strong>Numbers &amp; phones</strong>
+            <span>গাড়ির নম্বর আর ফোন একসাথে বসান</span>
+          </div>
+        </Link>
         <Link to="/settings" className="action-tile">
           <div className="action-icon pink">⚙️</div>
           <div>

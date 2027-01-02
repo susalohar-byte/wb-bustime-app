@@ -4,6 +4,7 @@ import { ConfirmProvider } from './components/Confirm';
 import { Layout } from './components/Layout';
 import { Loading } from './components/States';
 import { ToastProvider } from './components/Toast';
+import { BusDetailsPage } from './pages/BusDetails';
 import { Dashboard } from './pages/Dashboard';
 import { FeedbackPage } from './pages/Feedback';
 import { ImportPage } from './pages/Import';
@@ -68,6 +69,7 @@ function Gate() {
         <Route path="trips/new" element={<TripEditKeyed />} />
         <Route path="trips/:id" element={<TripEditKeyed />} />
         <Route path="import" element={<ImportPage />} />
+        <Route path="bus-details" element={<BusDetailsPage />} />
         <Route path="feedback" element={<FeedbackPage />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

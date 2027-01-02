@@ -217,7 +217,24 @@ export default function TripScreen() {
           <Card style={{ gap: 12 }}>
             <InfoRow icon="bus-outline" label={t('addBusName')} value={`${busLabel(trip)} • ${BUS_TYPE_LABEL[settings.lang][trip.bus_type] ?? trip.bus_type}`} />
             {trip.operator ? <InfoRow icon="business-outline" label={t('operator')} value={trip.operator} /> : null}
-            {trip.bus_number ? <InfoRow icon="pricetag-outline" label={t('busNo')} value={trip.bus_number} /> : null}
+            <InfoRow icon="pricetag-outline" label={t('vehicleNo')} value={trip.bus_number || t('notAddedYet')} muted={!trip.bus_number} />
+            <InfoRow icon="call-outline" label={t('contactNo')} value={trip.contact_phone || t('notAddedYet')} muted={!trip.contact_phone} />
+            {!trip.bus_number || !trip.contact_phone ? (
+              <PressableScale
+                onPress={() =>
+                  router.push({
+                    pathname: '/report',
+                    params: { kind: 'other', tripId: trip.id, context: `${trip.bus_name ?? ''} • ${t('vehicleNo')} / ${t('contactNo')}` },
+                  })
+                }
+                accessibilityRole="button"
+                style={[styles.action, { backgroundColor: theme.tint }]}>
+                <Ionicons name="add-circle-outline" size={18} color={theme.primary} />
+                <Txt variant="label" color={theme.primary}>
+                  {t('sendBusDetails')}
+                </Txt>
+              </PressableScale>
+            ) : null}
             {trip.fare != null ? <InfoRow icon="cash-outline" label={t('fare')} value={`₹${n(trip.fare)}`} /> : null}
             <InfoRow icon="location-outline" label={t('totalStops')} value={n(pathStops.length)} />
             <InfoRow icon="calendar-outline" label={t('runs')} value={daysLabel} />
@@ -279,17 +296,17 @@ export default function TripScreen() {
   );
 }
 
-function InfoRow({ icon, label, value }: { icon: React.ComponentProps<typeof Ionicons>['name']; label: string; value: string }) {
+function InfoRow({ icon, label, value, muted }: { icon: React.ComponentProps<typeof Ionicons>['name']; label: string; value: string; muted?: boolean }) {
   const { theme } = useApp();
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
       <Ionicons name={icon} size={18} color={theme.primary} />
       {label ? (
-        <Txt dim style={{ width: 90 }}>
+        <Txt dim style={{ width: 112 }}>
           {label}
         </Txt>
       ) : null}
-      <Txt variant="label" style={{ flex: 1 }}>
+      <Txt variant={muted ? 'body' : 'label'} dim={muted} style={{ flex: 1 }}>
         {value}
       </Txt>
     </View>

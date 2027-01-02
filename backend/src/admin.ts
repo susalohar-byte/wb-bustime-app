@@ -294,6 +294,70 @@ adminApi.patch('/trips/:id', async (c) => {
   return c.json((await tripDetail(c.env.DB, id)).trip);
 });
 
+/** One line per bus (its trips grouped by bus name), for the "fill in vehicle numbers and phones" sheet. */
+adminApi.get('/bus-sheet', async (c) => {
+  const rs = await c.env.DB.prepare(
+    `SELECT t.bus_name AS bus_name, COUNT(*) AS trips, MAX(t.operator) AS operator,
+            MAX(t.bus_number) AS bus_number, MAX(t.contact_phone) AS contact_phone, MAX(t.fare) AS fare,
+            (SELECT GROUP_CONCAT(name, ' | ') FROM (SELECT DISTINCT r.name AS name FROM trips x JOIN routes r ON r.id = x.route_id
+               WHERE lower(trim(x.bus_name)) = lower(trim(t.bus_name)) LIMIT 4)) AS routes
+     FROM trips t WHERE t.bus_name IS NOT NULL AND trim(t.bus_name) <> ''
+     GROUP BY lower(trim(t.bus_name)) ORDER BY lower(trim(t.bus_name))`,
+  ).all();
+  return c.json(rs.results);
+});
+
+interface BusDetailRow {
+  bus_name?: string;
+  bus_number?: string | null;
+  contact_phone?: string | null;
+  fare?: number | null;
+}
+
+/**
+ * Set the vehicle number, contact phone and/or fare of buses, by bus name: each row updates every trip
+ * of that bus. An empty cell leaves that field as it is (nothing is ever wiped). All-or-nothing.
+ */
+adminApi.post('/bus-details', async (c) => {
+  const body = (await json(c)) as { rows?: BusDetailRow[] };
+  const rows = Array.isArray(body.rows) ? body.rows : [];
+  if (!rows.length) throw new HttpError(400, 'No rows');
+  if (rows.length > 5000) throw new HttpError(400, 'Too many rows (max 5,000)');
+  const db = c.env.DB;
+  const known = new Map<string, number>(
+    ((await db.prepare(`SELECT lower(trim(bus_name)) AS k, COUNT(*) AS n FROM trips WHERE bus_name IS NOT NULL GROUP BY k`).all()).results as { k: string; n: number }[]).map((r) => [r.k, r.n]),
+  );
+  const stmts: D1PreparedStatement[] = [];
+  const unmatched: string[] = [];
+  let buses = 0;
+  let trips = 0;
+  rows.forEach((r, i) => {
+    const name = String(r.bus_name ?? '').trim();
+    if (!name) throw new HttpError(400, `Row ${i + 1}: bus_name is required`);
+    const number = String(r.bus_number ?? '').trim().toUpperCase();
+    const phone = String(r.contact_phone ?? '').trim();
+    const fare = r.fare == null || (r.fare as unknown) === '' ? null : Number(r.fare);
+    if (number.length > 20) throw new HttpError(400, `Row ${i + 1}: the vehicle number is too long`);
+    if (phone && !/^\+?[\d ]{8,15}$/.test(phone)) throw new HttpError(400, `Row ${i + 1}: "${phone}" is not a phone number`);
+    if (fare !== null && !(fare >= 0)) throw new HttpError(400, `Row ${i + 1}: invalid fare`);
+    if (!number && !phone && fare === null) return;
+    const n = known.get(name.toLowerCase());
+    if (!n) return void unmatched.push(name);
+    buses++;
+    trips += n;
+    stmts.push(
+      db
+        .prepare(
+          `UPDATE trips SET bus_number = COALESCE(?2, bus_number), contact_phone = COALESCE(?3, contact_phone), fare = COALESCE(?4, fare), updated_at = ?5
+           WHERE lower(trim(bus_name)) = ?1`,
+        )
+        .bind(name.toLowerCase(), number || null, phone || null, fare, now()),
+    );
+  });
+  if (stmts.length) await write(db, stmts);
+  return c.json({ ok: true, buses_updated: buses, trips_updated: trips, unmatched });
+});
+
 adminApi.delete('/trips/:id', async (c) => {
   await write(c.env.DB, [c.env.DB.prepare('DELETE FROM trips WHERE id = ?1').bind(c.req.param('id'))]);
   return c.json({ ok: true });

@@ -9,6 +9,7 @@ const NAV = [
   { to: '/routes', label: 'Routes', bn: 'রুট', icon: '🛣️' },
   { to: '/stops', label: 'Stops', bn: 'স্টপ', icon: '📍' },
   { to: '/import', label: 'Excel / CSV import', bn: 'একসাথে অনেক বাস', icon: '📄' },
+  { to: '/bus-details', label: 'Numbers & phones', bn: 'গাড়ির নম্বর ও ফোন', icon: '📞' },
   { to: '/feedback', label: 'Feedback', bn: 'ইউজারের মতামত', icon: '💬' },
   { to: '/settings', label: 'App settings', bn: 'অ্যাড ও অ্যাপ সেটিংস', icon: '⚙️' },
 ];
